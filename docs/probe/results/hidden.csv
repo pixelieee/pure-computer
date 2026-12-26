@@ -1,0 +1,1295 @@
+label	kind	state	action	method	rep	result	callMs	effectMs	foreground	raised	popup	cursor	userActive	visible	note
+hidden-full	electron	start	coldread	uia	0	ok	210.9		0	0	0	0	0		1 empty reads first
+hidden-full	electron	covered	read	uia	0	ok	109.8		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	1	ok	91.5		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	2	ok	149.7		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	3	ok	100.9		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	4	ok	97.2		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	5	ok	105.2		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	6	ok	102.3		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	7	ok	151.1		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	8	ok	105.2		0	0	0	0	0		219 elements
+hidden-full	electron	covered	read	uia	9	ok	107.7		0	0	0	0	0		219 elements
+hidden-full	electron	covered	picture	printwindow	0	ok	36.4		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	1	ok	15.4		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	2	ok	16.8		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	3	ok	15.1		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	4	ok	15.7		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	5	ok	15.4		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	6	ok	15.1		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	7	ok	13.3		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	8	ok	13.6		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	printwindow	9	ok	11.4		0	0	0	0	0		460x640
+hidden-full	electron	covered	picture	wgc	0	fail	358.4		0	0	0	0	0		want 103050 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	1	fail	4.8		0	0	0	0	0		want 1b4d57 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	2	fail	5.5		0	0	0	0	0		want 266a5e got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	3	fail	3.1		0	0	0	0	0		want 318765 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	4	fail	4.8		0	0	0	0	0		want 3ca46c got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	5	fail	3.8		0	0	0	0	0		want 47c173 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	6	fail	3.1		0	0	0	0	0		want 52de7a got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	7	fail	4.7		0	0	0	0	0		want 5dfb81 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	8	fail	3.9		0	0	0	0	0		want 691888 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	picture	wgc	9	fail	3.7		0	0	0	0	0		want 74358f got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	covered	click	uia-invoke	0	ok	28.3	30	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	1	ok	24.4	25	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	2	ok	28.2	28	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	3	ok	24.5	25	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	4	ok	31.6	32	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	5	ok	25.2	25	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	6	ok	24.4	25	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	7	ok	23.9	25	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	8	ok	23.5	24	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	uia-invoke	9	ok	22.3	23	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	set	uia-value	0	ok	23.2	23	0	0	0	0	0	0/25	field|ta100
+hidden-full	electron	covered	set	uia-value	1	ok	29.9	30	0	0	0	0	0	0/25	field|tb101
+hidden-full	electron	covered	set	uia-value	2	ok	24.2	25	0	0	0	0	0	0/25	field|tc102
+hidden-full	electron	covered	set	uia-value	3	ok	23.7	24	0	0	0	0	0	0/25	field|td103
+hidden-full	electron	covered	set	uia-value	4	ok	23.6	24	0	0	0	0	0	0/25	field|te104
+hidden-full	electron	covered	set	uia-value	5	ok	27.9	28	0	0	0	0	0	0/25	field|tf105
+hidden-full	electron	covered	set	uia-value	6	ok	26.6	26	0	0	0	0	0	0/25	field|tg106
+hidden-full	electron	covered	set	uia-value	7	ok	33.3	34	0	0	0	0	0	0/25	field|th107
+hidden-full	electron	covered	set	uia-value	8	ok	24.0	24	0	0	0	0	0	0/25	field|ti108
+hidden-full	electron	covered	set	uia-value	9	ok	24.0	24	0	0	0	0	0	0/25	field|tj109
+hidden-full	electron	covered	type	uia-value	0	fail	23.4		0	0	0	0	0	0/25	saw: ack|42
+hidden-full	electron	covered	type	uia-value	1	fail	23.3		0	0	0	0	0	0/25	saw: ack|44
+hidden-full	electron	covered	type	uia-value	2	fail	34.7		0	0	0	0	0	0/25	saw: ack|46
+hidden-full	electron	covered	type	uia-value	3	fail	61.2		0	0	0	0	0	0/25	saw: ack|48
+hidden-full	electron	covered	type	uia-value	4	fail	27.8		0	0	0	0	0	0/25	saw: ack|50
+hidden-full	electron	covered	type	uia-value	5	fail	23.9		0	0	0	0	0	0/25	saw: ack|52
+hidden-full	electron	covered	type	uia-value	6	fail	26.4		0	0	0	0	0	0/25	saw: ack|54
+hidden-full	electron	covered	type	uia-value	7	fail	28.9		0	0	0	0	0	0/25	saw: ack|56
+hidden-full	electron	covered	type	uia-value	8	fail	25.1		0	0	0	0	0	0/25	saw: ack|58
+hidden-full	electron	covered	type	uia-value	9	fail	26.8		0	0	0	0	0	0/25	saw: ack|60
+hidden-full	electron	covered	type	uia-legacy-value	0	fail	19.6		0	0	0	0	0	0/25	saw: ack|62
+hidden-full	electron	covered	type	uia-legacy-value	1	fail	16.8		0	0	0	0	0	0/25	saw: ack|64
+hidden-full	electron	covered	type	uia-legacy-value	2	fail	16.6		0	0	0	0	0	0/25	saw: ack|66
+hidden-full	electron	covered	type	uia-legacy-value	3	fail	15.1		0	0	0	0	0	0/25	saw: ack|68
+hidden-full	electron	covered	type	uia-legacy-value	4	fail	14.6		0	0	0	0	0	0/25	saw: ack|70
+hidden-full	electron	covered	type	uia-legacy-value	5	fail	14.8		0	0	0	0	0	0/25	saw: ack|72
+hidden-full	electron	covered	type	uia-legacy-value	6	fail	16.4		0	0	0	0	0	0/25	saw: ack|74
+hidden-full	electron	covered	type	uia-legacy-value	7	fail	13.9		0	0	0	0	0	0/25	saw: ack|76
+hidden-full	electron	covered	type	uia-legacy-value	8	fail	15.9		0	0	0	0	0	0/25	saw: ack|78
+hidden-full	electron	covered	type	uia-legacy-value	9	fail	16.2		0	0	0	0	0	0/25	saw: ack|80
+hidden-full	electron	covered	ctrl+a	uia-textrange	0	ok	19.7	29	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	1	ok	17.9	18	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	2	ok	14.9	16	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	3	ok	19.3	20	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	4	ok	15.8	15	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	5	ok	18.4	19	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	6	ok	19.6	21	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	7	ok	18.3	18	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	8	ok	13.1	13	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	uia-textrange	9	ok	17.7	18	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	toggle	uia-toggle	0	ok	20.4	21	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	1	ok	19.5	20	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	2	ok	16.9	16	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	3	ok	19.2	19	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	4	ok	19.2	19	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	5	ok	19.0	19	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	6	ok	18.1	18	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	7	ok	21.5	22	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	8	ok	18.2	18	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	uia-toggle	9	ok	22.2	22	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	select	uia-item	0	refused	25.0		0	0	0	0	0	0/25	element not in tree: Beta
+hidden-full	electron	covered	select	uia-value	0	fail	19.7		0	0	0	0	0	0/25	saw: ack|103
+hidden-full	electron	covered	select	uia-value	1	fail	18.6		0	0	0	0	0	0/25	saw: ack|105
+hidden-full	electron	covered	select	uia-value	2	fail	20.1		0	0	0	0	0	0/25	saw: ack|107
+hidden-full	electron	covered	select	uia-value	3	fail	20.4		0	0	0	0	0	0/25	saw: ack|109
+hidden-full	electron	covered	select	uia-value	4	fail	25.7		0	0	0	0	0	0/25	saw: ack|111
+hidden-full	electron	covered	select	uia-value	5	fail	23.4		0	0	0	0	0	0/25	saw: ack|113
+hidden-full	electron	covered	select	uia-value	6	fail	17.1		0	0	0	0	0	0/25	saw: ack|115
+hidden-full	electron	covered	select	uia-value	7	fail	19.4		0	0	0	0	0	0/25	saw: ack|117
+hidden-full	electron	covered	select	uia-value	8	fail	22.5		0	0	0	0	0	0/25	saw: ack|119
+hidden-full	electron	covered	select	uia-value	9	fail	24.9		0	0	0	0	0	0/25	saw: ack|121
+hidden-full	electron	covered	select	uia-expand+item	0	refused	217.8		0	0	0	0	0	0/25	element not in tree: Beta
+hidden-full	electron	covered	scroll	uia-scroll	0	ok	162.9	163	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	1	ok	26.9	37	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	2	ok	22.8	23	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	3	ok	78.2	78	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	4	ok	32.2	33	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	5	ok	40.9	41	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	6	ok	84.1	87	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	7	ok	35.7	36	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	8	ok	40.3	41	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scroll	9	ok	39.9	40	0	0	0	0	0	0/25	scroll|1540
+hidden-full	electron	covered	scroll	uia-scrollitem	0	ok	30.1	30	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	1	ok	20.9	21	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	2	ok	36.5	37	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	3	ok	48.3	49	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	4	ok	38.8	39	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	5	ok	24.2	25	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	6	ok	29.2	29	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	7	ok	25.0	26	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	8	ok	25.2	26	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	scroll	uia-scrollitem	9	ok	34.2	35	0	0	0	0	0	0/25	scroll|2348
+hidden-full	electron	covered	click	post-click	0	ok	93.9	52	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	1	ok	91.8	24	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	2	ok	106.2	33	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	3	ok	103.9	31	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	4	ok	90.4	26	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	5	ok	93.6	23	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	6	ok	92.1	33	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	7	ok	90.5	23	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	8	ok	93.0	27	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	click	post-click	9	ok	91.8	26	0	0	0	0	0	0/25	click|btn trusted=true
+hidden-full	electron	covered	set	post-click+chars	0	ok	79.8	89	0	0	0	0	0	0/25	field|seedta100
+hidden-full	electron	covered	set	post-click+chars	1	ok	93.0	96	0	0	0	0	0	0/25	field|seedtb101
+hidden-full	electron	covered	set	post-click+chars	2	ok	91.4	93	0	0	0	0	0	0/25	field|seedtc102
+hidden-full	electron	covered	set	post-click+chars	3	ok	92.1	95	0	0	0	0	0	0/25	field|seedtd103
+hidden-full	electron	covered	set	post-click+chars	4	ok	91.8	96	0	0	0	0	0	0/25	field|seedte104
+hidden-full	electron	covered	set	post-click+chars	5	ok	78.0	83	0	0	0	0	0	0/25	field|seedtf105
+hidden-full	electron	covered	set	post-click+chars	6	ok	92.0	95	0	0	0	0	0	0/25	field|seedtg106
+hidden-full	electron	covered	set	post-click+chars	7	ok	92.1	96	0	0	0	0	0	0/25	field|seedth107
+hidden-full	electron	covered	set	post-click+chars	8	ok	92.9	97	0	0	0	0	0	0/25	field|seedti108
+hidden-full	electron	covered	set	post-click+chars	9	ok	92.3	95	0	0	0	0	0	0/25	field|seedtj109
+hidden-full	electron	covered	type	post-click+keys	0	ok	92.1	105	0	0	0	0	0	0/25	rich|seed richta100
+hidden-full	electron	covered	type	post-click+keys	1	ok	77.3	82	0	0	0	0	0	0/25	rich|seed richtb101
+hidden-full	electron	covered	type	post-click+keys	2	ok	92.4	100	0	0	0	0	0	0/25	rich|seed richtc102
+hidden-full	electron	covered	type	post-click+keys	3	ok	95.1	101	0	0	0	0	0	0/25	rich|seed richtd103
+hidden-full	electron	covered	type	post-click+keys	4	ok	77.3	82	0	0	0	0	0	0/25	rich|seed richte104
+hidden-full	electron	covered	type	post-click+keys	5	ok	94.5	100	0	0	0	0	0	0/25	rich|seed richtf105
+hidden-full	electron	covered	type	post-click+keys	6	ok	93.1	99	0	0	0	0	0	0/25	rich|seed richtg106
+hidden-full	electron	covered	type	post-click+keys	7	ok	91.1	98	0	0	0	0	0	0/25	rich|seed richth107
+hidden-full	electron	covered	type	post-click+keys	8	ok	92.7	98	0	0	0	0	0	0/25	rich|seed richti108
+hidden-full	electron	covered	type	post-click+keys	9	ok	92.0	98	0	0	0	0	0	0/25	rich|seed richtj109
+hidden-full	electron	covered	type	post-click+chars	0	ok	76.3	78	0	0	0	0	0	0/25	rich|seed richta100
+hidden-full	electron	covered	type	post-click+chars	1	ok	92.9	96	0	0	0	0	0	0/25	rich|seed richtb101
+hidden-full	electron	covered	type	post-click+chars	2	ok	76.6	79	0	0	0	0	0	0/25	rich|seed richtc102
+hidden-full	electron	covered	type	post-click+chars	3	ok	78.1	83	0	0	0	0	0	0/25	rich|seed richtd103
+hidden-full	electron	covered	type	post-click+chars	4	ok	77.0	80	0	0	0	0	0	0/25	rich|seed richte104
+hidden-full	electron	covered	type	post-click+chars	5	ok	90.8	94	0	0	0	0	0	0/25	rich|seed richtf105
+hidden-full	electron	covered	type	post-click+chars	6	ok	76.8	79	0	0	0	0	0	0/25	rich|seed richtg106
+hidden-full	electron	covered	type	post-click+chars	7	ok	77.0	80	0	0	0	0	0	0/25	rich|seed richth107
+hidden-full	electron	covered	type	post-click+chars	8	ok	92.0	95	0	0	0	0	0	0/25	rich|seed richti108
+hidden-full	electron	covered	type	post-click+chars	9	ok	90.9	95	0	0	0	0	0	0/25	rich|seed richtj109
+hidden-full	electron	covered	enter	post-click+key	0	ok	93.2	94	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	1	ok	77.5	78	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	2	ok	77.2	78	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	3	ok	78.0	79	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	4	ok	77.1	77	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	5	ok	92.2	93	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	6	ok	109.1	113	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	7	ok	139.3	141	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	8	ok	121.4	123	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	enter	post-click+key	9	ok	111.0	122	0	0	0	0	0	0/25	key|Enter on=rich
+hidden-full	electron	covered	ctrl+a	post-click+keys	0	fail	108.1		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|194
+hidden-full	electron	covered	ctrl+a	post-click+keys	1	fail	93.9		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|196
+hidden-full	electron	covered	ctrl+a	post-click+keys	2	fail	92.0		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|198
+hidden-full	electron	covered	ctrl+a	post-click+keys	3	fail	93.5		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|200
+hidden-full	electron	covered	ctrl+a	post-click+keys	4	fail	93.4		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|202
+hidden-full	electron	covered	ctrl+a	post-click+keys	5	fail	93.5		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|204
+hidden-full	electron	covered	ctrl+a	post-click+keys	6	fail	93.0		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|206
+hidden-full	electron	covered	ctrl+a	post-click+keys	7	fail	91.0		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|208
+hidden-full	electron	covered	ctrl+a	post-click+keys	8	fail	91.9		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|210
+hidden-full	electron	covered	ctrl+a	post-click+keys	9	fail	95.2		0	0	0	0	0	0/25	saw: key|Control on=rich ; key|a on=rich ; rich|seed richa ; ack|212
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	0	ok	155.4	97	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	1	ok	168.0	95	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	2	ok	166.0	94	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	3	ok	153.0	93	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	4	ok	167.8	95	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	5	ok	137.3	79	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	6	ok	152.7	93	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	7	ok	138.8	79	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	8	ok	152.0	93	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	ctrl+a	post+queue-ctrl	9	ok	154.8	95	0	0	0	0	0	0/25	selall|rich
+hidden-full	electron	covered	toggle	post-click	0	ok	91.6	18	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	1	ok	90.9	18	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	2	ok	78.4	13	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	3	ok	77.5	15	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	4	ok	77.1	13	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	5	ok	77.9	13	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	6	ok	75.8	13	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	7	ok	75.8	15	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	8	ok	76.2	12	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	toggle	post-click	9	ok	92.7	21	0	0	0	0	0	0/25	check|true
+hidden-full	electron	covered	scroll	post-wheel	0	fail	13.0		0	0	0	0	0	0/25	saw: ack|234
+hidden-full	electron	covered	scroll	post-wheel	1	fail	17.1		0	0	0	0	0	0/25	saw: ack|236
+hidden-full	electron	covered	scroll	post-wheel	2	fail	16.0		0	0	0	0	0	0/25	saw: ack|238
+hidden-full	electron	covered	scroll	post-wheel	3	fail	18.6		0	0	0	0	0	0/25	saw: ack|240
+hidden-full	electron	covered	scroll	post-wheel	4	fail	17.1		0	0	0	0	0	0/25	saw: ack|242
+hidden-full	electron	covered	scroll	post-wheel	5	fail	13.5		0	0	0	0	0	0/25	saw: ack|244
+hidden-full	electron	covered	scroll	post-wheel	6	fail	12.3		0	0	0	0	0	0/25	saw: ack|246
+hidden-full	electron	covered	scroll	post-wheel	7	fail	13.1		0	0	0	0	0	0/25	saw: ack|248
+hidden-full	electron	covered	scroll	post-wheel	8	fail	17.4		0	0	0	0	0	0/25	saw: ack|250
+hidden-full	electron	covered	scroll	post-wheel	9	fail	22.6		0	0	0	0	0	0/25	saw: ack|252
+hidden-full	electron	covered	select	post-click+keys	0	ok	275.8	219	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	1	ok	292.6	235	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	2	ok	276.9	216	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	3	ok	276.2	219	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	4	ok	289.8	231	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	5	ok	293.5	236	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	6	ok	293.7	237	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	7	ok	280.6	221	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	8	ok	294.9	235	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	covered	select	post-click+keys	9	ok	280.2	222	0	0	1	0	0	0/25	pick|Beta
+hidden-full	electron	min	read	uia	0	ok	75.1		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	1	ok	69.5		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	2	ok	69.8		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	3	ok	68.6		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	4	ok	71.7		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	5	ok	71.4		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	6	ok	68.8		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	7	ok	73.4		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	8	ok	89.0		0	0	0	0	0		219 elements
+hidden-full	electron	min	read	uia	9	ok	83.7		0	0	0	0	0		219 elements
+hidden-full	electron	min	picture	printwindow	0	fail	6.2		0	0	0	0	0		want 103050 got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	1	fail	3.3		0	0	0	0	0		want 1b4d57 got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	2	fail	8.7		0	0	0	0	0		want 266a5e got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	3	fail	6.3		0	0	0	0	0		want 318765 got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	4	fail	9.2		0	0	0	0	0		want 3ca46c got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	5	fail	15.9		0	0	0	0	0		want 47c173 got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	6	fail	8.1		0	0	0	0	0		want 52de7a got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	7	fail	11.7		0	0	0	0	0		want 5dfb81 got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	8	fail	8.4		0	0	0	0	0		want 691888 got ffffffff 160x28
+hidden-full	electron	min	picture	printwindow	9	fail	10.3		0	0	0	0	0		want 74358f got ffffffff 160x28
+hidden-full	electron	min	picture	wgc	0	fail	6.9		0	0	0	0	0		want 103050 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	1	fail	2.0		0	0	0	0	0		want 1b4d57 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	2	fail	2.7		0	0	0	0	0		want 266a5e got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	3	fail	2.3		0	0	0	0	0		want 318765 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	4	fail	2.0		0	0	0	0	0		want 3ca46c got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	5	fail	2.1		0	0	0	0	0		want 47c173 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	6	fail	2.4		0	0	0	0	0		want 52de7a got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	7	fail	2.5		0	0	0	0	0		want 5dfb81 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	8	fail	2.5		0	0	0	0	0		want 691888 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	picture	wgc	9	fail	2.2		0	0	0	0	0		want 74358f got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	electron	min	click	uia-invoke	0	ok	15.7	16	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	1	ok	12.5	13	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	2	ok	12.8	13	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	3	ok	12.9	13	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	4	ok	18.0	18	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	5	ok	17.8	18	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	6	ok	16.5	17	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	7	ok	20.6	21	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	8	ok	18.5	19	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	click	uia-invoke	9	ok	18.8	19	0	0	0	0	0	25/25	click|btn trusted=true
+hidden-full	electron	min	set	uia-value	0	ok	15.5	16	0	0	0	0	0	25/25	field|ta100
+hidden-full	electron	min	set	uia-value	1	ok	19.1	20	0	0	0	0	0	25/25	field|tb101
+hidden-full	electron	min	set	uia-value	2	ok	16.1	17	0	0	0	0	0	25/25	field|tc102
+hidden-full	electron	min	set	uia-value	3	ok	14.7	15	0	0	0	0	0	25/25	field|td103
+hidden-full	electron	min	set	uia-value	4	ok	17.8	18	0	0	0	0	0	25/25	field|te104
+hidden-full	electron	min	set	uia-value	5	ok	15.1	16	0	0	0	0	0	25/25	field|tf105
+hidden-full	electron	min	set	uia-value	6	ok	15.5	16	0	0	0	0	0	25/25	field|tg106
+hidden-full	electron	min	set	uia-value	7	ok	19.0	20	0	0	0	0	0	25/25	field|th107
+hidden-full	electron	min	set	uia-value	8	ok	23.5	29	0	0	0	0	0	25/25	field|ti108
+hidden-full	electron	min	set	uia-value	9	ok	23.8	25	0	0	0	0	0	25/25	field|tj109
+hidden-full	electron	min	type	uia-value	0	fail	19.7		0	0	0	0	0	25/25	saw: ack|304
+hidden-full	electron	min	type	uia-value	1	fail	25.6		0	0	0	0	0	25/25	saw: ack|306
+hidden-full	electron	min	type	uia-value	2	fail	29.9		0	0	0	0	0	25/25	saw: ack|308
+hidden-full	electron	min	type	uia-value	3	fail	22.4		0	0	0	0	0	25/25	saw: ack|310
+hidden-full	electron	min	type	uia-value	4	fail	19.6		0	0	0	0	0	25/25	saw: ack|312
+hidden-full	electron	min	type	uia-value	5	fail	17.9		0	0	0	0	0	25/25	saw: ack|314
+hidden-full	electron	min	type	uia-value	6	fail	19.5		0	0	0	0	0	25/25	saw: ack|316
+hidden-full	electron	min	type	uia-value	7	fail	19.3		0	0	0	0	0	25/25	saw: ack|318
+hidden-full	electron	min	type	uia-value	8	fail	15.9		0	0	0	0	0	25/25	saw: ack|320
+hidden-full	electron	min	type	uia-value	9	fail	14.4		0	0	0	0	0	25/25	saw: ack|322
+hidden-full	electron	min	type	uia-legacy-value	0	fail	24.0		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	1	fail	18.4		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	2	fail	15.0		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	3	fail	17.1		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	4	fail	16.9		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	5	fail	15.9		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	6	fail	18.6		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	7	fail	20.7		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	8	fail	27.4		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	type	uia-legacy-value	9	fail	31.2		0	0	0	0	0	25/25	COMException Exception from HRESULT: 0x80040200
+hidden-full	electron	min	ctrl+a	uia-textrange	0	fail	28.4		0	0	0	0	0	25/25	saw: ack|344
+hidden-full	electron	min	ctrl+a	uia-textrange	1	fail	25.7		0	0	0	0	0	25/25	saw: ack|346
+hidden-full	electron	min	ctrl+a	uia-textrange	2	fail	28.6		0	0	0	0	0	25/25	saw: ack|348
+hidden-full	electron	min	ctrl+a	uia-textrange	3	fail	35.9		0	0	0	0	0	25/25	saw: ack|350
+hidden-full	electron	min	ctrl+a	uia-textrange	4	fail	27.2		0	0	0	0	0	25/25	saw: ack|352
+hidden-full	electron	min	ctrl+a	uia-textrange	5	fail	22.6		0	0	0	0	0	25/25	saw: ack|354
+hidden-full	electron	min	ctrl+a	uia-textrange	6	fail	22.8		0	0	0	0	0	25/25	saw: ack|356
+hidden-full	electron	min	ctrl+a	uia-textrange	7	fail	22.7		0	0	0	0	0	25/25	saw: ack|358
+hidden-full	electron	min	ctrl+a	uia-textrange	8	fail	29.1		0	0	0	0	0	25/25	saw: ack|360
+hidden-full	electron	min	ctrl+a	uia-textrange	9	fail	29.1		0	0	0	0	0	25/25	saw: ack|362
+hidden-full	electron	min	toggle	uia-toggle	0	ok	28.2	30	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	1	ok	20.7	22	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	2	ok	18.9	19	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	3	ok	22.3	23	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	4	ok	21.1	21	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	5	ok	23.4	25	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	6	ok	60.2	71	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	7	ok	44.1	46	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	8	ok	30.1	31	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	toggle	uia-toggle	9	ok	22.8	23	0	0	0	0	0	25/25	check|true
+hidden-full	electron	min	select	uia-item	0	refused	59.2		0	0	0	0	0	25/25	element not in tree: Beta
+hidden-full	electron	min	select	uia-value	0	fail	24.3		0	0	0	0	0	25/25	saw: ack|375
+hidden-full	electron	min	select	uia-value	1	fail	22.5		0	0	0	0	0	25/25	saw: ack|377
+hidden-full	electron	min	select	uia-value	2	fail	19.8		0	0	0	0	0	25/25	saw: ack|379
+hidden-full	electron	min	select	uia-value	3	fail	23.7		0	0	0	0	0	25/25	saw: ack|381
+hidden-full	electron	min	select	uia-value	4	fail	20.3		0	0	0	0	0	25/25	saw: ack|383
+hidden-full	electron	min	select	uia-value	5	fail	20.6		0	0	0	0	0	25/25	saw: ack|385
+hidden-full	electron	min	select	uia-value	6	fail	25.5		0	0	0	0	0	25/25	saw: ack|387
+hidden-full	electron	min	select	uia-value	7	fail	31.7		0	0	0	0	0	25/25	saw: ack|389
+hidden-full	electron	min	select	uia-value	8	fail	28.7		0	0	0	0	0	25/25	saw: ack|391
+hidden-full	electron	min	select	uia-value	9	fail	22.6		0	0	0	0	0	25/25	saw: ack|393
+hidden-full	electron	min	select	uia-expand+item	0	refused	188.5		0	0	0	0	0	25/25	element not in tree: Beta
+hidden-full	electron	min	scroll	uia-scroll	0	ok	22.4		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	1	ok	23.2		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	2	ok	38.3		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	3	ok	22.0		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	4	ok	20.6		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	5	ok	27.1		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	6	ok	128.7		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	7	ok	28.0		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	8	ok	30.4		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scroll	9	ok	29.0		0	0	0	0	0	25/25	state only, no event: scroll|1540
+hidden-full	electron	min	scroll	uia-scrollitem	0	ok	28.2		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	1	ok	25.0		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	2	ok	22.1		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	3	ok	22.2		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	4	ok	80.0		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	5	ok	44.7		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	6	ok	28.6		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	7	ok	31.1		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	8	ok	34.4		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	scroll	uia-scrollitem	9	ok	31.2		0	0	0	0	0	25/25	state only, no event: scroll|2348
+hidden-full	electron	min	click	post-click	0	refused	25.3		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	set	post-click+chars	0	refused	34.3		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	type	post-click+keys	0	refused	38.2		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	type	post-click+chars	0	refused	39.6		0	0	0	0	1	25/25	no screen position
+hidden-full	electron	min	enter	post-click+key	0	refused	65.8		0	0	0	0	1	25/25	no screen position
+hidden-full	electron	min	ctrl+a	post-click+keys	0	refused	33.7		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	ctrl+a	post+queue-ctrl	0	refused	26.0		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	toggle	post-click	0	refused	22.6		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	scroll	post-wheel	0	refused	24.1		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	select	post-click+keys	0	refused	28.5		0	0	0	0	0	25/25	no screen position
+hidden-full	electron	min	reveal	behind+minimise	0	fail	505.7		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	1	fail	456.9		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	2	fail	443.8		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	3	fail	447.1		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	4	fail	441.9		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	5	fail	428.9		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	6	fail	429.3		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	7	fail	441.5		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	8	fail	441.5		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	electron	min	reveal	behind+minimise	9	fail	474.4		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	start	coldread	uia	0	ok	191.0		0	0	0	0	0		0 empty reads first
+hidden-full	winforms	covered	read	uia	0	ok	494.7		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	1	ok	266.6		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	2	ok	279.5		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	3	ok	335.2		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	4	ok	225.5		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	5	ok	240.0		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	6	ok	281.2		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	7	ok	235.9		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	8	ok	231.6		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	read	uia	9	ok	252.7		0	0	0	0	0		219 elements
+hidden-full	winforms	covered	picture	printwindow	0	ok	20.2		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	1	ok	29.4		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	2	ok	18.4		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	3	ok	18.3		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	4	ok	14.8		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	5	ok	29.1		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	6	ok	38.2		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	7	ok	24.1		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	8	ok	27.1		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	printwindow	9	ok	22.5		0	0	0	0	0		460x640
+hidden-full	winforms	covered	picture	wgc	0	fail	19.3		0	0	0	0	0		want 103050 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	1	fail	3.6		0	0	0	0	0		want 1b4d57 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	2	fail	9.0		0	0	0	0	0		want 266a5e got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	3	fail	4.1		0	0	0	0	0		want 318765 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	4	fail	9.6		0	0	0	0	0		want 3ca46c got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	5	fail	12.3		0	0	0	0	0		want 47c173 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	6	fail	58.6		0	0	0	0	0		want 52de7a got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	7	fail	14.6		0	0	0	0	0		want 5dfb81 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	8	fail	5.4		0	0	0	0	0		want 691888 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	picture	wgc	9	fail	9.3		0	0	0	0	0		want 74358f got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	covered	click	uia-invoke	0	ok	354.3	353	0	0	0	0	1	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	1	ok	134.2	134	0	0	0	0	1	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	2	ok	106.7	106	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	3	ok	252.1	251	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	4	ok	161.1	160	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	5	ok	216.1	215	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	6	ok	111.2	106	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	7	ok	140.8	137	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	8	ok	97.3	93	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	uia-invoke	9	ok	83.8	83	0	0	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	set	uia-value	0	ok	88.6	86	0	0	0	0	0	0/25	field|ta100
+hidden-full	winforms	covered	set	uia-value	1	ok	197.6	198	0	0	0	0	0	0/25	field|tb101
+hidden-full	winforms	covered	set	uia-value	2	ok	81.9	81	0	0	0	0	0	0/25	field|tc102
+hidden-full	winforms	covered	set	uia-value	3	ok	161.0	160	0	0	0	0	0	0/25	field|td103
+hidden-full	winforms	covered	set	uia-value	4	ok	132.3	132	0	0	0	0	0	0/25	field|te104
+hidden-full	winforms	covered	set	uia-value	5	ok	155.5	151	0	0	0	0	0	0/25	field|tf105
+hidden-full	winforms	covered	set	uia-value	6	ok	89.1	89	0	0	0	0	0	0/25	field|tg106
+hidden-full	winforms	covered	set	uia-value	7	ok	83.1	83	0	0	0	0	0	0/25	field|th107
+hidden-full	winforms	covered	set	uia-value	8	ok	89.5	90	0	0	0	0	0	0/25	field|ti108
+hidden-full	winforms	covered	set	uia-value	9	ok	96.4	95	0	0	0	0	0	0/25	field|tj109
+hidden-full	winforms	covered	type	uia-value	0	ok	171.1	171	0	0	0	0	0	0/25	rich|ta100
+hidden-full	winforms	covered	type	uia-value	1	ok	86.1	86	0	0	0	0	0	0/25	rich|tb101
+hidden-full	winforms	covered	type	uia-value	2	ok	158.0	158	0	0	0	0	0	0/25	rich|tc102
+hidden-full	winforms	covered	type	uia-value	3	ok	95.1	95	0	0	0	0	0	0/25	rich|td103
+hidden-full	winforms	covered	type	uia-value	4	ok	83.9	83	0	0	0	0	0	0/25	rich|te104
+hidden-full	winforms	covered	type	uia-value	5	ok	78.5	78	0	0	0	0	0	0/25	rich|tf105
+hidden-full	winforms	covered	type	uia-value	6	ok	69.4	69	0	0	0	0	0	0/25	rich|tg106
+hidden-full	winforms	covered	type	uia-value	7	ok	80.8	81	0	0	0	0	0	0/25	rich|th107
+hidden-full	winforms	covered	type	uia-value	8	ok	85.2	85	0	0	0	0	0	0/25	rich|ti108
+hidden-full	winforms	covered	type	uia-value	9	ok	78.1	77	0	0	0	0	0	0/25	rich|tj109
+hidden-full	winforms	covered	type	uia-legacy-value	0	ok	94.1	89	0	0	0	0	0	0/25	rich|ta100
+hidden-full	winforms	covered	type	uia-legacy-value	1	ok	95.7	95	0	0	0	0	0	0/25	rich|tb101
+hidden-full	winforms	covered	type	uia-legacy-value	2	ok	82.7	82	0	0	0	0	0	0/25	rich|tc102
+hidden-full	winforms	covered	type	uia-legacy-value	3	ok	98.3	99	0	0	0	0	0	0/25	rich|td103
+hidden-full	winforms	covered	type	uia-legacy-value	4	ok	369.6	380	0	0	0	0	0	0/25	rich|te104
+hidden-full	winforms	covered	type	uia-legacy-value	5	ok	105.8	105	0	0	0	0	0	0/25	rich|tf105
+hidden-full	winforms	covered	type	uia-legacy-value	6	ok	173.2	172	0	0	0	0	0	0/25	rich|tg106
+hidden-full	winforms	covered	type	uia-legacy-value	7	ok	116.5	115	0	0	0	0	0	0/25	rich|th107
+hidden-full	winforms	covered	type	uia-legacy-value	8	ok	132.7	133	0	0	0	0	0	0/25	rich|ti108
+hidden-full	winforms	covered	type	uia-legacy-value	9	ok	111.0	107	0	0	0	0	0	0/25	rich|tj109
+hidden-full	winforms	covered	ctrl+a	uia-textrange	0	ok	138.4	154	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	1	ok	184.1	191	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	2	ok	125.0	150	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	3	ok	83.2	87	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	4	ok	92.5	120	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	5	ok	132.9	145	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	6	ok	265.6	274	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	7	ok	172.7	173	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	8	ok	156.8	163	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	uia-textrange	9	ok	123.5	130	0	0	0	0	0	0/25	selall|rich
+hidden-full	winforms	covered	toggle	uia-toggle	0	ok	198.9	189	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	1	ok	132.1	131	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	2	ok	95.7	94	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	3	ok	156.0	154	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	4	ok	94.0	92	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	5	ok	114.1	111	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	6	ok	92.4	91	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	7	ok	97.9	97	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	8	ok	150.8	140	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	toggle	uia-toggle	9	ok	122.2	121	0	0	0	0	0	0/25	check|True
+hidden-full	winforms	covered	select	uia-item	0	refused	99.2		0	0	0	0	0	0/25	element not in tree: Beta
+hidden-full	winforms	covered	select	uia-value	0	fail	128.9		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	1	fail	171.7		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	2	fail	109.5		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	3	fail	137.2		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	4	fail	92.6		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	5	fail	84.6		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	6	fail	139.5		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	7	fail	150.1		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	8	fail	109.8		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-value	9	fail	168.9		0	0	0	0	0	0/25	saw: 
+hidden-full	winforms	covered	select	uia-expand+item	0	refused	198.2		0	0	0	0	0	0/25	no pattern 10005
+hidden-full	winforms	covered	scroll	uia-scroll	0	ok	105.4	116	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	1	ok	122.7	123	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	2	ok	152.6	170	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	3	ok	105.5	110	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	4	ok	176.0	181	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	5	ok	130.4	135	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	6	ok	93.6	96	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	7	ok	113.4	113	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	8	ok	152.9	176	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scroll	9	ok	113.5	113	0	0	0	0	0	0/25	scroll|95
+hidden-full	winforms	covered	scroll	uia-scrollitem	0	refused	130.6		0	0	0	0	0	0/25	no pattern 10017
+hidden-full	winforms	covered	click	post-click	0	ok	177.0	161	0	1	0	0	0	0/25	click|btn
+hidden-full	winforms	covered	click	post-click	1	ok	176.7	105	0	0	1	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	2	ok	203.6	144	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	3	ok	172.8	105	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	4	ok	168.9	106	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	5	ok	163.1	99	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	6	ok	190.4	124	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	7	ok	155.3	95	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	8	ok	159.5	99	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	click	post-click	9	ok	169.8	102	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	covered	set	post-click+chars	0	ok	194.5	204	0	0	0	0	0	25/25	field|seedta100
+hidden-full	winforms	covered	set	post-click+chars	1	ok	238.9	243	0	0	0	0	0	25/25	field|seedtb101
+hidden-full	winforms	covered	set	post-click+chars	2	ok	167.3	180	0	0	0	0	0	25/25	field|seedtc102
+hidden-full	winforms	covered	set	post-click+chars	3	ok	190.5	196	0	0	0	0	0	25/25	field|seedtd103
+hidden-full	winforms	covered	set	post-click+chars	4	ok	153.8	160	0	0	0	0	0	25/25	field|seedte104
+hidden-full	winforms	covered	set	post-click+chars	5	ok	166.8	180	0	0	0	0	0	25/25	field|seedtf105
+hidden-full	winforms	covered	set	post-click+chars	6	ok	154.8	168	0	0	0	0	0	25/25	field|seedtg106
+hidden-full	winforms	covered	set	post-click+chars	7	ok	138.0	142	0	0	0	0	0	25/25	field|seedth107
+hidden-full	winforms	covered	set	post-click+chars	8	ok	259.0	267	0	0	0	0	0	25/25	field|seedti108
+hidden-full	winforms	covered	set	post-click+chars	9	ok	164.9	169	0	0	0	0	0	25/25	field|seedtj109
+hidden-full	winforms	covered	type	post-click+keys	0	ok	165.5	204	0	0	0	0	0	25/25	rich|seed richta100
+hidden-full	winforms	covered	type	post-click+keys	1	ok	203.3	210	0	0	0	0	0	25/25	rich|seed richtb101
+hidden-full	winforms	covered	type	post-click+keys	2	ok	149.4	157	0	0	0	0	0	25/25	rich|seed richtc102
+hidden-full	winforms	covered	type	post-click+keys	3	ok	183.2	194	0	0	0	0	0	25/25	rich|seed richtd103
+hidden-full	winforms	covered	type	post-click+keys	4	ok	157.4	165	0	0	0	0	0	25/25	rich|seed richte104
+hidden-full	winforms	covered	type	post-click+keys	5	ok	185.8	194	0	0	0	0	0	25/25	rich|seed richtf105
+hidden-full	winforms	covered	type	post-click+keys	6	ok	171.3	177	0	0	0	0	0	25/25	rich|seed richtg106
+hidden-full	winforms	covered	type	post-click+keys	7	ok	167.0	173	0	0	0	0	0	25/25	rich|seed richth107
+hidden-full	winforms	covered	type	post-click+keys	8	ok	136.5	141	0	0	0	0	0	25/25	rich|seed richti108
+hidden-full	winforms	covered	type	post-click+keys	9	ok	155.8	162	0	0	0	0	0	25/25	rich|seed richtj109
+hidden-full	winforms	covered	type	post-click+chars	0	ok	153.9	159	0	0	0	0	0	25/25	rich|seed richta100
+hidden-full	winforms	covered	type	post-click+chars	1	ok	154.1	158	0	0	0	0	0	25/25	rich|seed richtb101
+hidden-full	winforms	covered	type	post-click+chars	2	ok	152.6	157	0	0	0	0	0	25/25	rich|seed richtc102
+hidden-full	winforms	covered	type	post-click+chars	3	ok	216.3	220	0	0	0	0	0	25/25	rich|seed richtd103
+hidden-full	winforms	covered	type	post-click+chars	4	ok	168.0	172	0	0	0	0	0	25/25	rich|seed richte104
+hidden-full	winforms	covered	type	post-click+chars	5	ok	197.6	207	0	0	0	0	0	25/25	rich|seed richtf105
+hidden-full	winforms	covered	type	post-click+chars	6	ok	169.0	172	0	0	0	0	0	25/25	rich|seed richtg106
+hidden-full	winforms	covered	type	post-click+chars	7	ok	139.0	142	0	0	0	0	0	25/25	rich|seed richth107
+hidden-full	winforms	covered	type	post-click+chars	8	ok	168.2	175	0	0	0	0	0	25/25	rich|seed richti108
+hidden-full	winforms	covered	type	post-click+chars	9	ok	155.1	161	0	0	0	0	0	25/25	rich|seed richtj109
+hidden-full	winforms	covered	enter	post-click+key	0	ok	142.3	143	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	1	ok	138.2	140	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	2	ok	183.5	183	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	3	ok	152.8	154	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	4	ok	138.8	139	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	5	ok	135.4	135	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	6	ok	137.9	138	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	7	ok	123.7	124	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	8	ok	139.0	138	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	enter	post-click+key	9	ok	138.9	139	0	0	0	0	0	25/25	key|Return
+hidden-full	winforms	covered	ctrl+a	post-click+keys	0	fail	139.6		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	1	fail	144.4		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	2	fail	138.7		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	3	fail	137.5		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	4	fail	123.1		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	5	fail	137.9		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	6	fail	155.6		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	7	fail	140.5		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	8	fail	123.3		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post-click+keys	9	fail	136.8		0	0	0	0	0	25/25	saw: key|ControlKey ; key|A ; rich|seed richa
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	0	ok	183.7	127	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	1	ok	183.5	152	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	2	ok	186.2	138	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	3	ok	183.3	137	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	4	ok	213.9	143	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	5	ok	201.1	155	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	6	ok	200.0	154	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	7	ok	214.9	153	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	8	ok	188.1	140	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	ctrl+a	post+queue-ctrl	9	ok	183.4	137	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	covered	toggle	post-click	0	ok	139.9	70	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	1	ok	135.6	61	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	2	ok	137.4	73	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	3	ok	121.8	55	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	4	ok	121.8	61	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	5	ok	121.8	56	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	6	ok	136.9	63	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	7	ok	122.3	60	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	8	ok	122.7	59	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	toggle	post-click	9	ok	122.5	58	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	covered	scroll	post-wheel	0	ok	104.7	107	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	1	ok	61.4	77	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	2	ok	56.5	79	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	3	ok	56.7	62	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	4	ok	67.0	78	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	5	ok	99.4	106	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	6	ok	90.0	104	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	7	ok	78.1	85	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	8	ok	91.0	118	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	scroll	post-wheel	9	ok	144.8	166	0	0	0	0	0	25/25	scroll|9
+hidden-full	winforms	covered	select	post-click+keys	0	ok	365.2	300	0	0	1	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	1	ok	452.6	358	0	0	1	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	2	ok	568.1	465	0	0	1	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	3	ok	633.1	526	0	0	1	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	4	ok	578.1	504	0	0	1	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	5	ok	486.1	383	0	0	1	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	6	ok	549.2	465	0	0	1	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	7	ok	702.9	606	0	0	1	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	8	ok	468.6	374	0	0	1	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-click+keys	9	ok	486.4	382	0	0	1	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	0	ok	212.2	213	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	1	ok	115.7	117	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	2	ok	114.9	116	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	3	ok	136.2	138	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	4	ok	172.0	174	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	5	ok	172.1	173	0	0	0	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	6	ok	99.6	100	0	0	0	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	7	ok	124.9	125	0	0	0	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	8	ok	205.8	207	0	0	0	0	1	25/25	pick|Beta
+hidden-full	winforms	covered	select	post-keys	9	ok	481.6	482	0	0	0	0	1	25/25	pick|Beta
+hidden-full	winforms	min	read	uia	0	ok	382.2		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	1	ok	255.7		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	2	ok	272.1		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	3	ok	317.1		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	4	ok	277.6		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	5	ok	270.7		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	6	ok	341.6		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	7	ok	238.2		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	8	ok	264.3		0	0	0	0	0		219 elements
+hidden-full	winforms	min	read	uia	9	ok	554.1		0	0	0	0	0		219 elements
+hidden-full	winforms	min	picture	printwindow	0	fail	28.1		0	0	0	0	0		want 103050 got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	1	fail	23.9		0	0	0	0	0		want 1b4d57 got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	2	fail	22.5		0	0	0	0	0		want 266a5e got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	3	fail	22.4		0	0	0	0	0		want 318765 got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	4	fail	17.8		0	0	0	0	0		want 3ca46c got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	5	fail	23.8		0	0	0	0	0		want 47c173 got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	6	fail	18.7		0	0	0	0	0		want 52de7a got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	7	fail	14.4		0	0	0	0	0		want 5dfb81 got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	8	fail	11.9		0	0	0	0	0		want 691888 got ffffffff 160x28
+hidden-full	winforms	min	picture	printwindow	9	fail	9.9		0	0	0	0	0		want 74358f got ffffffff 160x28
+hidden-full	winforms	min	picture	wgc	0	fail	18.6		0	0	0	0	0		want 103050 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	1	fail	4.4		0	0	0	0	0		want 1b4d57 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	2	fail	4.1		0	0	0	0	0		want 266a5e got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	3	fail	3.5		0	0	0	0	0		want 318765 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	4	fail	4.4		0	0	0	0	0		want 3ca46c got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	5	fail	3.4		0	0	0	0	0		want 47c173 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	6	fail	2.8		0	0	0	0	0		want 52de7a got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	7	fail	4.6		0	0	0	0	0		want 5dfb81 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	8	fail	2.9		0	0	0	0	0		want 691888 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	picture	wgc	9	fail	2.4		0	0	0	0	0		want 74358f got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	winforms	min	click	uia-invoke	0	ok	114.3	114	0	0	0	0	1	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	1	ok	63.1	62	0	0	0	0	1	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	2	ok	66.4	66	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	3	ok	59.6	59	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	4	ok	54.8	54	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	5	ok	65.4	64	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	6	ok	63.0	63	0	0	0	0	0	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	7	ok	71.8	71	0	0	0	0	1	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	8	ok	81.5	81	0	0	0	0	1	25/25	click|btn
+hidden-full	winforms	min	click	uia-invoke	9	ok	69.8	70	0	0	0	0	1	25/25	click|btn
+hidden-full	winforms	min	set	uia-value	0	ok	71.0	70	0	0	0	0	1	25/25	field|ta100
+hidden-full	winforms	min	set	uia-value	1	ok	110.6	111	0	0	0	0	1	25/25	field|tb101
+hidden-full	winforms	min	set	uia-value	2	ok	349.7	349	0	0	0	0	1	25/25	field|tc102
+hidden-full	winforms	min	set	uia-value	3	ok	391.4	387	0	0	0	0	1	25/25	field|td103
+hidden-full	winforms	min	set	uia-value	4	ok	739.2	739	0	0	0	0	1	25/25	field|te104
+hidden-full	winforms	min	set	uia-value	5	ok	339.0	338	0	0	0	0	1	25/25	field|tf105
+hidden-full	winforms	min	set	uia-value	6	ok	514.6	515	0	0	0	0	1	25/25	field|tg106
+hidden-full	winforms	min	set	uia-value	7	ok	74.2	73	0	0	0	0	0	25/25	field|th107
+hidden-full	winforms	min	set	uia-value	8	ok	99.1	98	0	0	0	0	0	25/25	field|ti108
+hidden-full	winforms	min	set	uia-value	9	ok	95.1	94	0	0	0	0	0	25/25	field|tj109
+hidden-full	winforms	min	type	uia-value	0	ok	67.6	68	0	0	0	0	0	25/25	rich|ta100
+hidden-full	winforms	min	type	uia-value	1	ok	55.6	55	0	0	0	0	0	25/25	rich|tb101
+hidden-full	winforms	min	type	uia-value	2	ok	119.2	119	0	0	0	0	0	25/25	rich|tc102
+hidden-full	winforms	min	type	uia-value	3	ok	60.9	61	0	0	0	0	0	25/25	rich|td103
+hidden-full	winforms	min	type	uia-value	4	ok	56.7	57	0	0	0	0	0	25/25	rich|te104
+hidden-full	winforms	min	type	uia-value	5	ok	78.4	78	0	0	0	0	0	25/25	rich|tf105
+hidden-full	winforms	min	type	uia-value	6	ok	60.6	61	0	0	0	0	0	25/25	rich|tg106
+hidden-full	winforms	min	type	uia-value	7	ok	75.3	75	0	0	0	0	0	25/25	rich|th107
+hidden-full	winforms	min	type	uia-value	8	ok	62.2	61	0	0	0	0	0	25/25	rich|ti108
+hidden-full	winforms	min	type	uia-value	9	ok	53.5	53	0	0	0	0	0	25/25	rich|tj109
+hidden-full	winforms	min	type	uia-legacy-value	0	ok	66.5	65	0	0	0	0	0	25/25	rich|ta100
+hidden-full	winforms	min	type	uia-legacy-value	1	ok	64.3	64	0	0	0	0	0	25/25	rich|tb101
+hidden-full	winforms	min	type	uia-legacy-value	2	ok	62.3	61	0	0	0	0	0	25/25	rich|tc102
+hidden-full	winforms	min	type	uia-legacy-value	3	ok	63.8	64	0	0	0	0	0	25/25	rich|td103
+hidden-full	winforms	min	type	uia-legacy-value	4	ok	56.5	56	0	0	0	0	0	25/25	rich|te104
+hidden-full	winforms	min	type	uia-legacy-value	5	ok	64.8	62	0	0	0	0	0	25/25	rich|tf105
+hidden-full	winforms	min	type	uia-legacy-value	6	ok	55.5	55	0	0	0	0	0	25/25	rich|tg106
+hidden-full	winforms	min	type	uia-legacy-value	7	ok	55.3	55	0	0	0	0	0	25/25	rich|th107
+hidden-full	winforms	min	type	uia-legacy-value	8	ok	62.8	62	0	0	0	0	0	25/25	rich|ti108
+hidden-full	winforms	min	type	uia-legacy-value	9	ok	62.2	62	0	0	0	0	0	25/25	rich|tj109
+hidden-full	winforms	min	ctrl+a	uia-textrange	0	ok	88.7	93	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	1	ok	60.5	61	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	2	ok	64.6	76	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	3	ok	77.5	92	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	4	ok	88.8	92	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	5	ok	67.8	91	0	0	0	0	1	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	6	ok	102.1	107	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	7	ok	88.5	92	0	0	0	0	0	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	8	ok	87.7	106	0	0	0	0	1	25/25	selall|rich
+hidden-full	winforms	min	ctrl+a	uia-textrange	9	ok	207.2	215	0	0	0	0	1	25/25	selall|rich
+hidden-full	winforms	min	toggle	uia-toggle	0	ok	116.3	107	0	0	0	0	1	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	1	ok	69.1	69	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	2	ok	135.7	134	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	3	ok	76.4	76	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	4	ok	120.5	120	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	5	ok	171.8	171	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	6	ok	130.6	130	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	7	ok	151.0	150	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	8	ok	112.4	112	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	toggle	uia-toggle	9	ok	142.4	142	0	0	0	0	0	25/25	check|True
+hidden-full	winforms	min	select	uia-item	0	refused	252.3		0	0	0	0	0	25/25	element not in tree: Beta
+hidden-full	winforms	min	select	uia-value	0	fail	93.4		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	1	fail	292.2		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	2	fail	223.2		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	3	fail	151.1		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	4	fail	284.5		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	5	fail	167.6		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	6	fail	237.3		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	7	fail	172.9		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	8	fail	229.2		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-value	9	fail	325.2		0	0	0	0	0	25/25	saw: 
+hidden-full	winforms	min	select	uia-expand+item	0	refused	1250.2		0	0	0	0	0	25/25	no pattern 10005
+hidden-full	winforms	min	scroll	uia-scroll	0	ok	217.5	229	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	1	ok	100.0	114	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	2	ok	97.0	102	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	3	ok	152.2	163	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	4	ok	135.9	144	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	5	ok	118.0	139	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	6	ok	802.8	807	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	7	ok	94.3	107	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	8	ok	99.8	107	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scroll	9	ok	176.1	180	0	0	0	0	0	25/25	scroll|95
+hidden-full	winforms	min	scroll	uia-scrollitem	0	refused	102.2		0	0	0	0	0	25/25	no pattern 10017
+hidden-full	winforms	min	click	post-click	0	refused	83.7		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	set	post-click+chars	0	refused	188.3		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	type	post-click+keys	0	refused	157.8		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	type	post-click+chars	0	refused	81.7		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	enter	post-click+key	0	refused	97.4		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	ctrl+a	post-click+keys	0	refused	98.9		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	ctrl+a	post+queue-ctrl	0	refused	111.9		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	toggle	post-click	0	refused	107.2		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	scroll	post-wheel	0	refused	96.6		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	select	post-click+keys	0	refused	121.3		0	0	0	0	0	25/25	no screen position
+hidden-full	winforms	min	select	post-keys	0	ok	188.5	188	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	1	ok	76.2	76	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	2	ok	103.9	105	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	3	ok	103.6	104	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	4	ok	87.3	87	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	5	ok	100.1	100	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	6	ok	74.6	75	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	7	ok	125.9	126	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	8	ok	354.1	354	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	select	post-keys	9	ok	392.9	393	0	0	0	0	0	25/25	pick|Beta
+hidden-full	winforms	min	reveal	behind+minimise	0	fail	502.2		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	1	fail	475.7		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	2	fail	473.5		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	3	fail	522.0		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	4	fail	457.3		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	5	fail	506.5		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	6	fail	458.1		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	7	fail	457.5		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	8	fail	446.1		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	winforms	min	reveal	behind+minimise	9	fail	448.5		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 74358f
+hidden-full	wpf	start	coldread	uia	0	ok	111.2		0	0	0	0	0		0 empty reads first
+hidden-full	wpf	covered	read	uia	0	ok	137.6		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	1	ok	79.1		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	2	ok	95.0		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	3	ok	99.2		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	4	ok	124.2		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	5	ok	100.5		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	6	ok	86.8		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	7	ok	88.1		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	8	ok	85.0		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	read	uia	9	ok	130.6		0	0	0	0	0		31 elements
+hidden-full	wpf	covered	picture	printwindow	0	fail	11.5		0	0	0	0	0		want 103050 got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	1	fail	23.2		0	0	0	0	0		want 1b4d57 got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	2	fail	20.7		0	0	0	0	0		want 266a5e got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	3	fail	19.3		0	0	0	0	0		want 318765 got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	4	fail	13.8		0	0	0	0	0		want 3ca46c got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	5	fail	13.9		0	0	0	0	0		want 47c173 got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	6	fail	11.0		0	0	0	0	0		want 52de7a got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	7	fail	10.0		0	0	0	0	0		want 5dfb81 got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	8	fail	20.9		0	0	0	0	0		want 691888 got ffffff 460x640
+hidden-full	wpf	covered	picture	printwindow	9	fail	21.8		0	0	0	0	0		want 74358f got ffffff 460x640
+hidden-full	wpf	covered	picture	wgc	0	fail	23.1		0	0	0	0	0		want 103050 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	1	fail	3.7		0	0	0	0	0		want 1b4d57 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	2	fail	5.1		0	0	0	0	0		want 266a5e got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	3	fail	5.5		0	0	0	0	0		want 318765 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	4	fail	5.3		0	0	0	0	0		want 3ca46c got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	5	fail	5.0		0	0	0	0	0		want 47c173 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	6	fail	4.2		0	0	0	0	0		want 52de7a got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	7	fail	4.6		0	0	0	0	0		want 5dfb81 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	8	fail	4.7		0	0	0	0	0		want 691888 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	picture	wgc	9	fail	4.5		0	0	0	0	0		want 74358f got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	covered	click	uia-invoke	0	ok	47.2	46	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	1	ok	41.4	41	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	2	ok	61.9	62	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	3	ok	38.8	40	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	4	ok	45.8	45	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	5	ok	51.4	52	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	6	ok	43.8	43	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	7	ok	41.9	42	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	8	ok	40.5	40	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	click	uia-invoke	9	ok	49.7	50	0	0	0	0	0	0/25	click|btn
+hidden-full	wpf	covered	set	uia-value	0	ok	38.4	37	0	0	0	0	0	0/25	field|ta100
+hidden-full	wpf	covered	set	uia-value	1	ok	34.0	33	0	0	0	0	0	0/25	field|tb101
+hidden-full	wpf	covered	set	uia-value	2	ok	37.3	34	0	0	0	0	0	0/25	field|tc102
+hidden-full	wpf	covered	set	uia-value	3	ok	85.1	84	0	0	0	0	0	0/25	field|td103
+hidden-full	wpf	covered	set	uia-value	4	ok	37.6	37	0	0	0	0	0	0/25	field|te104
+hidden-full	wpf	covered	set	uia-value	5	ok	39.2	39	0	0	0	0	0	0/25	field|tf105
+hidden-full	wpf	covered	set	uia-value	6	ok	40.4	40	0	0	0	0	1	0/25	field|tg106
+hidden-full	wpf	covered	set	uia-value	7	ok	68.2	67	0	0	0	0	0	0/25	field|th107
+hidden-full	wpf	covered	set	uia-value	8	ok	34.8	34	0	0	0	0	0	0/25	field|ti108
+hidden-full	wpf	covered	set	uia-value	9	ok	42.5	42	0	0	0	0	0	0/25	field|tj109
+hidden-full	wpf	covered	type	uia-value	0	refused	37.2		0	0	0	0	0	0/25	no pattern 10002
+hidden-full	wpf	covered	type	uia-legacy-value	0	fail	43.0		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	1	fail	45.6		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	2	fail	54.7		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	3	fail	42.9		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	4	fail	36.7		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	5	fail	50.4		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	6	fail	45.1		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	7	fail	33.2		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	8	fail	38.9		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	type	uia-legacy-value	9	fail	40.0		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	covered	ctrl+a	uia-textrange	0	ok	82.9	78	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	1	ok	49.9	45	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	2	ok	64.1	64	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	3	ok	42.7	41	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	4	ok	38.6	37	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	5	ok	42.7	42	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	6	ok	42.5	42	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	7	ok	37.5	37	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	8	ok	36.9	36	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	ctrl+a	uia-textrange	9	ok	39.4	39	0	0	0	0	0	0/25	selall|rich
+hidden-full	wpf	covered	toggle	uia-toggle	0	ok	53.3	53	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	1	ok	42.8	43	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	2	ok	47.0	45	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	3	ok	35.2	35	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	4	ok	53.2	52	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	5	ok	44.9	44	0	0	0	0	1	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	6	ok	44.7	44	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	7	ok	54.2	54	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	8	ok	37.9	37	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	toggle	uia-toggle	9	ok	51.5	51	0	0	0	0	0	0/25	check|True
+hidden-full	wpf	covered	select	uia-item	0	refused	71.2		0	0	0	0	0	0/25	element not in tree: Beta
+hidden-full	wpf	covered	select	uia-value	0	refused	30.4		0	0	0	0	0	0/25	no pattern 10002
+hidden-full	wpf	covered	select	uia-expand+item	0	ok	461.2	340	0	0	1	0	1	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	1	ok	338.0	227	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	2	ok	367.9	255	0	0	1	0	1	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	3	ok	369.8	251	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	4	ok	373.5	258	0	0	1	0	1	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	5	ok	343.0	234	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	6	ok	383.3	270	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	7	ok	353.9	238	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	8	ok	369.7	264	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	uia-expand+item	9	ok	369.2	254	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	scroll	uia-scroll	0	ok	40.6	44	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	1	ok	58.2	57	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	2	ok	43.7	44	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	3	ok	43.7	43	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	4	ok	58.0	58	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	5	ok	43.5	44	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	6	ok	40.5	41	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	7	ok	48.5	49	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	8	ok	50.6	50	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scroll	9	ok	41.4	42	0	0	0	0	0	0/25	scroll|97.5
+hidden-full	wpf	covered	scroll	uia-scrollitem	0	refused	67.4		0	0	0	0	0	0/25	element not in tree: Row 150
+hidden-full	wpf	covered	click	post-click	0	fail	107.5		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	1	fail	122.7		0	0	0	0	1	0/25	saw: winfocus|1
+hidden-full	wpf	covered	click	post-click	2	fail	124.0		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	3	fail	124.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	4	fail	124.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	5	fail	93.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	6	fail	106.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	7	fail	153.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	8	fail	123.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	post-click	9	fail	123.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	0	fail	108.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	1	fail	124.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	2	fail	132.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	3	fail	122.7		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	4	fail	153.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	5	fail	134.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	6	fail	129.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	7	fail	240.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	8	fail	133.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	set	post-click+chars	9	fail	133.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	0	fail	177.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	1	fail	214.5		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	2	fail	137.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	3	fail	136.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	4	fail	120.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	5	fail	121.7		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	6	fail	133.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	7	fail	168.7		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	8	fail	134.8		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+keys	9	fail	138.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	0	fail	170.9		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	1	fail	151.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	2	fail	138.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	3	fail	151.1		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	4	fail	138.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	5	fail	138.9		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	6	fail	136.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	7	fail	291.9		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	8	fail	152.2		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	post-click+chars	9	fail	261.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	0	fail	292.4		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	1	fail	125.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	2	fail	140.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	3	fail	153.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	4	fail	137.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	5	fail	123.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	6	fail	168.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	7	fail	121.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	8	fail	137.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	post-click+key	9	fail	197.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	0	fail	124.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	1	fail	123.5		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	2	fail	123.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	3	fail	154.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	4	fail	154.5		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	5	fail	140.0		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	6	fail	168.8		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	7	fail	169.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	8	fail	152.7		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post-click+keys	9	fail	107.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	0	fail	182.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	1	fail	184.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	2	fail	197.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	3	fail	185.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	4	fail	183.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	5	fail	182.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	6	fail	213.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	7	fail	170.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	8	fail	184.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	ctrl+a	post+queue-ctrl	9	fail	170.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	0	fail	106.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	1	fail	137.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	2	fail	107.9		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	3	fail	105.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	4	fail	107.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	5	fail	152.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	6	fail	137.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	7	fail	137.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	8	fail	121.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	post-click	9	fail	137.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	scroll	post-wheel	0	ok	68.3	83	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	1	ok	69.7	70	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	2	ok	70.8	72	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	3	ok	89.5	90	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	4	ok	97.0	98	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	5	ok	147.5	148	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	6	ok	116.0	116	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	7	ok	99.3	101	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	8	ok	177.6	178	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	scroll	post-wheel	9	ok	829.0	830	0	0	0	0	0	0/25	scroll|3
+hidden-full	wpf	covered	select	post-click+keys	0	ok	719.7	1044	0	0	1	0	0	0/25	pick|Beta
+hidden-full	wpf	covered	select	post-click+keys	1	fail	532.5		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	2	fail	399.5		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	3	fail	504.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	4	fail	399.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	5	fail	422.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	6	fail	651.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	7	fail	351.8		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	8	fail	324.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	select	post-click+keys	9	fail	384.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	0	fail	169.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	1	fail	200.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	2	fail	137.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	3	fail	138.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	4	fail	137.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	5	fail	169.2		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	6	fail	125.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	7	fail	459.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	8	fail	228.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	click	borrowed-capture	9	fail	167.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	0	fail	140.0		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	1	fail	137.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	2	fail	137.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	3	fail	123.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	4	fail	123.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	5	fail	157.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	6	fail	139.5		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	7	fail	123.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	8	fail	124.4		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	toggle	borrowed-capture	9	fail	139.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	0	fail	109.0		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	1	fail	152.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	2	fail	138.9		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	3	fail	122.6		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	4	fail	109.5		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	5	fail	107.6		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	6	fail	109.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	7	fail	139.7		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	8	fail	122.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	type	borrowed-capture+chars	9	fail	109.2		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	0	fail	107.6		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	1	fail	107.8		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	2	fail	139.2		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	3	fail	111.7		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	4	fail	123.7		0	0	0	0	1	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	5	fail	121.9		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	6	fail	107.3		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	7	fail	139.1		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	8	fail	122.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	covered	enter	borrowed-capture+key	9	fail	126.2		0	0	0	0	0	0/25	saw: 
+hidden-full	wpf	min	read	uia	0	ok	126.7		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	1	ok	97.0		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	2	ok	94.6		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	3	ok	104.1		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	4	ok	90.4		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	5	ok	97.1		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	6	ok	89.8		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	7	ok	150.4		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	8	ok	102.5		0	0	0	0	0		59 elements
+hidden-full	wpf	min	read	uia	9	ok	120.0		0	0	0	0	0		59 elements
+hidden-full	wpf	min	picture	printwindow	0	fail	7.0		0	0	0	0	0		want 103050 got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	1	fail	20.6		0	0	0	0	0		want 1b4d57 got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	2	fail	17.1		0	0	0	0	0		want 266a5e got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	3	fail	15.6		0	0	0	0	0		want 318765 got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	4	fail	11.4		0	0	0	0	0		want 3ca46c got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	5	fail	8.0		0	0	0	0	0		want 47c173 got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	6	fail	8.6		0	0	0	0	0		want 52de7a got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	7	fail	19.4		0	0	0	0	0		want 5dfb81 got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	8	fail	18.5		0	0	0	0	0		want 691888 got ffffffff 160x28
+hidden-full	wpf	min	picture	printwindow	9	fail	14.4		0	0	0	0	0		want 74358f got ffffffff 160x28
+hidden-full	wpf	min	picture	wgc	0	fail	11.4		0	0	0	0	0		want 103050 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	1	fail	3.7		0	0	0	0	0		want 1b4d57 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	2	fail	3.8		0	0	0	0	0		want 266a5e got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	3	fail	4.1		0	0	0	0	0		want 318765 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	4	fail	4.9		0	0	0	0	0		want 3ca46c got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	5	fail	3.0		0	0	0	0	0		want 47c173 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	6	fail	4.5		0	0	0	0	0		want 52de7a got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	7	fail	3.7		0	0	0	0	0		want 5dfb81 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	8	fail	5.0		0	0	0	0	0		want 691888 got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	picture	wgc	9	fail	6.9		0	0	0	0	0		want 74358f got ffffffff ArgumentException The parameter is incorrect.
+
+The parameter is incorrect.
+
+hidden-full	wpf	min	click	uia-invoke	0	ok	86.9	87	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	1	ok	230.4	231	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	2	ok	143.6	143	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	3	ok	191.9	192	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	4	ok	159.3	159	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	5	ok	232.5	233	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	6	ok	107.7	108	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	7	ok	103.3	103	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	8	ok	107.0	107	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	click	uia-invoke	9	ok	141.6	142	0	0	0	0	0	25/25	click|btn
+hidden-full	wpf	min	set	uia-value	0	ok	107.2	77	0	0	0	0	0	25/25	field|ta100
+hidden-full	wpf	min	set	uia-value	1	ok	137.7	137	0	0	0	0	0	25/25	field|tb101
+hidden-full	wpf	min	set	uia-value	2	ok	113.5	113	0	0	0	0	0	25/25	field|tc102
+hidden-full	wpf	min	set	uia-value	3	ok	67.7	67	0	0	0	0	0	25/25	field|td103
+hidden-full	wpf	min	set	uia-value	4	ok	168.5	168	0	0	0	0	0	25/25	field|te104
+hidden-full	wpf	min	set	uia-value	5	ok	132.1	131	0	0	0	0	1	25/25	field|tf105
+hidden-full	wpf	min	set	uia-value	6	ok	74.8	74	0	0	0	0	0	25/25	field|tg106
+hidden-full	wpf	min	set	uia-value	7	ok	82.6	82	0	0	0	0	0	25/25	field|th107
+hidden-full	wpf	min	set	uia-value	8	ok	82.3	82	0	0	0	0	0	25/25	field|ti108
+hidden-full	wpf	min	set	uia-value	9	ok	92.2	90	0	0	0	0	0	25/25	field|tj109
+hidden-full	wpf	min	type	uia-value	0	refused	94.0		0	0	0	0	0	25/25	no pattern 10002
+hidden-full	wpf	min	type	uia-legacy-value	0	fail	82.3		0	0	0	0	1	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	1	fail	81.1		0	0	0	0	0	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	2	fail	61.1		0	0	0	0	0	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	3	fail	64.9		0	0	0	0	1	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	4	fail	54.6		0	0	0	0	0	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	5	fail	59.6		0	0	0	0	0	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	6	fail	54.2		0	0	0	0	1	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	7	fail	86.2		0	0	0	0	0	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	8	fail	93.4		0	0	0	0	0	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	type	uia-legacy-value	9	fail	91.7		0	0	0	0	1	25/25	NotImplementedException The method or operation is not implemented.
+hidden-full	wpf	min	ctrl+a	uia-textrange	0	ok	66.2	65	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	1	ok	57.4	56	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	2	ok	87.2	86	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	3	ok	57.0	57	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	4	ok	69.3	68	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	5	ok	69.8	69	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	6	ok	110.9	110	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	7	ok	91.4	90	0	0	0	0	1	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	8	ok	110.6	110	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	ctrl+a	uia-textrange	9	ok	86.6	86	0	0	0	0	0	25/25	selall|rich
+hidden-full	wpf	min	toggle	uia-toggle	0	ok	79.7	79	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	1	ok	66.2	66	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	2	ok	85.8	85	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	3	ok	69.4	69	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	4	ok	95.6	95	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	5	ok	58.3	57	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	6	ok	76.2	76	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	7	ok	54.3	52	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	8	ok	107.0	106	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	toggle	uia-toggle	9	ok	81.4	79	0	0	0	0	0	25/25	check|True
+hidden-full	wpf	min	select	uia-item	0	ok	77.6	76	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	1	ok	76.4	76	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	2	ok	60.7	60	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	3	ok	57.9	58	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	4	ok	50.9	50	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	5	ok	75.9	75	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	6	ok	54.3	54	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	7	ok	68.5	68	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	8	ok	52.6	52	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-item	9	ok	68.6	68	0	0	0	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-value	0	refused	68.1		0	0	0	0	0	25/25	no pattern 10002
+hidden-full	wpf	min	select	uia-expand+item	0	ok	423.6	410	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	1	ok	298.1	290	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	2	ok	407.3	299	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	3	ok	312.3	276	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	4	ok	334.9	328	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	5	ok	287.5	280	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	6	ok	355.5	346	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	7	ok	539.6	511	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	8	ok	643.5	612	0	0	1	0	1	25/25	pick|Beta
+hidden-full	wpf	min	select	uia-expand+item	9	ok	657.4	644	0	0	1	0	0	25/25	pick|Beta
+hidden-full	wpf	min	scroll	uia-scroll	0	ok	368.2	369	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	1	ok	152.5	152	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	2	ok	233.4	235	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	3	ok	217.2	218	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	4	ok	253.9	254	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	5	ok	247.2	247	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	6	ok	231.0	232	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	7	ok	526.9	528	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	8	ok	170.2	170	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scroll	9	ok	109.1	109	0	0	0	0	0	25/25	scroll|97.5
+hidden-full	wpf	min	scroll	uia-scrollitem	0	refused	130.0		0	0	0	0	0	25/25	element not in tree: Row 150
+hidden-full	wpf	min	click	post-click	0	refused	352.1		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	set	post-click+chars	0	refused	333.1		0	0	0	0	1	25/25	no screen position
+hidden-full	wpf	min	type	post-click+keys	0	refused	115.5		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	type	post-click+chars	0	refused	92.3		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	enter	post-click+key	0	refused	167.9		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	ctrl+a	post-click+keys	0	refused	128.1		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	ctrl+a	post+queue-ctrl	0	refused	209.0		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	toggle	post-click	0	refused	85.1		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	scroll	post-wheel	0	refused	125.1		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	select	post-click+keys	0	refused	131.9		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	click	borrowed-capture	0	refused	222.7		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	toggle	borrowed-capture	0	refused	73.1		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	type	borrowed-capture+chars	0	refused	69.0		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	enter	borrowed-capture+key	0	refused	94.7		0	0	0	0	0	25/25	no screen position
+hidden-full	wpf	min	reveal	behind+minimise	0	fail	572.2		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	1	fail	548.8		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	2	fail	548.3		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	3	fail	537.6		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	4	fail	533.5		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	5	fail	543.0		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	6	fail	537.7		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	7	fail	550.0		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	8	fail	546.0		0	0	0	0	0	25/25	restored: rank 3 of 4, pixel 000000
+hidden-full	wpf	min	reveal	behind+minimise	9	fail	543.9		0	0	0	0	1	25/25	restored: rank 3 of 4, pixel 000000

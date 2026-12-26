@@ -1,0 +1,2 @@
+const fs=require('fs');const [f]=process.argv.slice(2);const g={};for(const l of fs.readFileSync(f,'utf8').split(/\r?\n/).slice(1)){const c=l.split('\t');if(c.length<9)continue;const k=[c[1],c[2],c[3],c[4]].join(' ');(g[k]??={ok:0,n:0,m:[],e:[]});g[k].n++;if(c[6]==='ok'){g[k].ok++;g[k].m.push(+c[7]);if(c[8]!=='')g[k].e.push(+c[8])}}
+const md=a=>{a.sort((x,y)=>x-y);return a.length?a[a.length>>1]+' (max '+a[a.length-1]+')':'-'};for(const k in g)if(g[k].ok)console.log(k.padEnd(46),g[k].ok+'/'+g[k].n,'call',md(g[k].m),'effect',md(g[k].e));

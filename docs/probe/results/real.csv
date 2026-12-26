@@ -1,0 +1,1062 @@
+label	kind	state	action	method	rep	result	callMs	effectMs	foreground	raised	popup	cursor	userActive	visible	note
+real-full	winforms	start	coldread	uia	0	ok	120.0		0	0	0	0	0		0 empty reads first
+real-full	winforms	covered	read	uia	0	ok	207.0		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	1	ok	186.1		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	2	ok	170.4		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	3	ok	200.1		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	4	ok	209.8		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	5	ok	213.3		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	6	ok	187.4		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	7	ok	175.0		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	8	ok	190.2		0	0	0	0	0		219 elements
+real-full	winforms	covered	read	uia	9	ok	176.6		0	0	0	0	0		219 elements
+real-full	winforms	covered	picture	printwindow	0	ok	20.3		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	1	ok	15.7		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	2	ok	27.2		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	3	ok	22.3		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	4	ok	14.9		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	5	ok	14.3		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	6	ok	11.9		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	7	ok	24.8		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	8	ok	19.9		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	printwindow	9	ok	32.4		0	0	0	0	0		460x640
+real-full	winforms	covered	picture	wgc	0	ok	313.1		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	1	ok	31.4		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	2	ok	30.7		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	3	ok	30.8		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	4	ok	31.7		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	5	ok	32.0		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	6	ok	31.3		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	7	ok	29.8		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	8	ok	31.1		0	0	0	0	0		446x633
+real-full	winforms	covered	picture	wgc	9	ok	31.1		0	0	0	0	0		446x633
+real-full	winforms	covered	click	uia-invoke	0	ok	63.8	63	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	1	ok	53.6	53	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	2	ok	56.3	56	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	3	ok	45.5	45	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	4	ok	53.7	53	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	5	ok	54.4	54	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	6	ok	54.9	54	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	7	ok	47.6	47	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	8	ok	63.8	63	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	click	uia-invoke	9	ok	49.2	49	0	0	0	0	0	0/25	click|btn
+real-full	winforms	covered	set	uia-value	0	ok	67.2	67	0	0	0	0	0	0/25	field|ta100
+real-full	winforms	covered	set	uia-value	1	ok	65.0	64	0	0	0	0	0	0/25	field|tb101
+real-full	winforms	covered	set	uia-value	2	ok	53.7	54	0	0	0	0	0	0/25	field|tc102
+real-full	winforms	covered	set	uia-value	3	ok	55.2	55	0	0	0	0	0	0/25	field|td103
+real-full	winforms	covered	set	uia-value	4	ok	68.6	68	0	0	0	0	0	0/25	field|te104
+real-full	winforms	covered	set	uia-value	5	ok	66.4	66	0	0	0	0	0	0/25	field|tf105
+real-full	winforms	covered	set	uia-value	6	ok	55.2	55	0	0	0	0	0	0/25	field|tg106
+real-full	winforms	covered	set	uia-value	7	ok	53.0	52	0	0	0	0	0	0/25	field|th107
+real-full	winforms	covered	set	uia-value	8	ok	50.7	51	0	0	0	0	0	0/25	field|ti108
+real-full	winforms	covered	set	uia-value	9	ok	47.2	47	0	0	0	0	0	0/25	field|tj109
+real-full	winforms	covered	type	uia-value	0	ok	51.4	49	0	0	0	0	0	0/25	rich|ta100
+real-full	winforms	covered	type	uia-value	1	ok	51.2	51	0	0	0	0	0	0/25	rich|tb101
+real-full	winforms	covered	type	uia-value	2	ok	55.1	54	0	0	0	0	0	0/25	rich|tc102
+real-full	winforms	covered	type	uia-value	3	ok	61.3	60	0	0	0	0	0	0/25	rich|td103
+real-full	winforms	covered	type	uia-value	4	ok	57.4	56	0	0	0	0	0	0/25	rich|te104
+real-full	winforms	covered	type	uia-value	5	ok	50.8	50	0	0	0	0	0	0/25	rich|tf105
+real-full	winforms	covered	type	uia-value	6	ok	41.7	41	0	0	0	0	0	0/25	rich|tg106
+real-full	winforms	covered	type	uia-value	7	ok	51.8	51	0	0	0	0	0	0/25	rich|th107
+real-full	winforms	covered	type	uia-value	8	ok	54.1	54	0	0	0	0	0	0/25	rich|ti108
+real-full	winforms	covered	type	uia-value	9	ok	51.2	51	0	0	0	0	0	0/25	rich|tj109
+real-full	winforms	covered	type	uia-legacy-value	0	ok	51.9	51	0	0	0	0	0	0/25	rich|ta100
+real-full	winforms	covered	type	uia-legacy-value	1	ok	48.1	47	0	0	0	0	0	0/25	rich|tb101
+real-full	winforms	covered	type	uia-legacy-value	2	ok	48.2	48	0	0	0	0	0	0/25	rich|tc102
+real-full	winforms	covered	type	uia-legacy-value	3	ok	48.3	48	0	0	0	0	0	0/25	rich|td103
+real-full	winforms	covered	type	uia-legacy-value	4	ok	39.4	39	0	0	0	0	0	0/25	rich|te104
+real-full	winforms	covered	type	uia-legacy-value	5	ok	47.2	47	0	0	0	0	0	0/25	rich|tf105
+real-full	winforms	covered	type	uia-legacy-value	6	ok	49.7	49	0	0	0	0	0	0/25	rich|tg106
+real-full	winforms	covered	type	uia-legacy-value	7	ok	44.5	44	0	0	0	0	0	0/25	rich|th107
+real-full	winforms	covered	type	uia-legacy-value	8	ok	45.1	44	0	0	0	0	0	0/25	rich|ti108
+real-full	winforms	covered	type	uia-legacy-value	9	ok	45.3	45	0	0	0	0	0	0/25	rich|tj109
+real-full	winforms	covered	ctrl+a	uia-textrange	0	ok	50.5	62	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	1	ok	52.8	76	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	2	ok	54.3	63	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	3	ok	52.0	62	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	4	ok	42.4	48	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	5	ok	44.7	47	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	6	ok	39.0	60	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	7	ok	35.5	46	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	8	ok	44.8	46	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	ctrl+a	uia-textrange	9	ok	43.2	46	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	covered	toggle	uia-toggle	0	ok	52.4	51	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	1	ok	39.5	38	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	2	ok	41.8	41	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	3	ok	41.2	39	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	4	ok	56.1	55	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	5	ok	39.4	38	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	6	ok	37.1	36	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	7	ok	40.4	39	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	8	ok	49.2	47	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	toggle	uia-toggle	9	ok	44.1	42	0	0	0	0	0	0/25	check|True
+real-full	winforms	covered	select	uia-item	0	refused	58.4		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	winforms	covered	select	uia-value	0	fail	53.3		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	1	fail	42.9		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	2	fail	43.9		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	3	fail	39.2		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	4	fail	40.5		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	5	fail	40.3		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	6	fail	48.9		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	7	fail	43.9		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	8	fail	53.5		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-value	9	fail	45.2		0	0	0	0	0	0/25	saw: 
+real-full	winforms	covered	select	uia-expand+item	0	refused	39.1		0	0	0	0	0	0/25	no pattern 10005
+real-full	winforms	covered	scroll	uia-scroll	0	ok	57.3	62	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	1	ok	52.5	61	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	2	ok	47.4	47	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	3	ok	49.2	62	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	4	ok	43.6	48	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	5	ok	54.0	63	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	6	ok	43.4	46	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	7	ok	50.7	63	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	8	ok	51.5	61	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scroll	9	ok	57.4	63	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	covered	scroll	uia-scrollitem	0	refused	39.5		0	0	0	0	0	0/25	no pattern 10017
+real-full	winforms	min	read	uia	0	ok	130.9		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	1	ok	165.1		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	2	ok	128.3		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	3	ok	146.3		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	4	ok	128.5		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	5	ok	129.1		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	6	ok	138.3		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	7	ok	125.5		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	8	ok	133.0		0	0	0	0	0		219 elements
+real-full	winforms	min	read	uia	9	ok	120.5		0	0	0	0	0		219 elements
+real-full	winforms	min	picture	printwindow	0	fail	8.1		0	0	0	0	0		want 103050 got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	1	fail	19.7		0	0	0	0	0		want 1b4d57 got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	2	fail	16.3		0	0	0	0	0		want 266a5e got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	3	fail	14.7		0	0	0	0	0		want 318765 got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	4	fail	10.6		0	0	0	0	0		want 3ca46c got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	5	fail	6.5		0	0	0	0	0		want 47c173 got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	6	fail	20.1		0	0	0	0	0		want 52de7a got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	7	fail	17.3		0	0	0	0	0		want 5dfb81 got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	8	fail	17.6		0	0	0	0	0		want 691888 got ffffffff 160x28
+real-full	winforms	min	picture	printwindow	9	fail	15.7		0	0	0	0	0		want 74358f got ffffffff 160x28
+real-full	winforms	min	picture	wgc	0	fail	1016.2		0	0	0	0	0		want 103050 got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	1	fail	1016.8		0	0	0	0	0		want 1b4d57 got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	2	fail	1028.2		0	0	0	0	0		want 266a5e got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	3	fail	1019.3		0	0	0	0	0		want 318765 got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	4	fail	1010.5		0	0	0	0	0		want 3ca46c got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	5	fail	1016.1		0	0	0	0	0		want 47c173 got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	6	fail	1012.5		0	0	0	0	0		want 52de7a got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	7	fail	1011.9		0	0	0	0	0		want 5dfb81 got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	8	fail	1012.5		0	0	0	0	0		want 691888 got ffffffff Exception no frame in 1 s
+real-full	winforms	min	picture	wgc	9	fail	1013.4		0	0	0	0	0		want 74358f got ffffffff Exception no frame in 1 s
+real-full	winforms	min	click	uia-invoke	0	ok	56.2	55	0	0	0	0	0	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	1	ok	53.6	53	0	0	0	0	0	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	2	ok	65.5	65	0	0	0	0	0	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	3	ok	55.4	55	0	0	0	0	0	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	4	ok	54.4	53	0	0	0	0	0	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	5	ok	61.3	61	0	0	0	0	1	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	6	ok	74.1	74	0	0	0	1	1	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	7	ok	74.3	74	0	0	0	1	1	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	8	ok	61.4	61	0	0	0	0	1	0/25	click|btn
+real-full	winforms	min	click	uia-invoke	9	ok	78.1	78	0	0	0	0	1	0/25	click|btn
+real-full	winforms	min	set	uia-value	0	ok	92.8	92	0	0	0	0	1	0/25	field|ta100
+real-full	winforms	min	set	uia-value	1	ok	96.8	96	0	0	0	0	1	0/25	field|tb101
+real-full	winforms	min	set	uia-value	2	ok	66.4	66	0	0	0	1	1	0/25	field|tc102
+real-full	winforms	min	set	uia-value	3	ok	49.4	49	0	0	0	0	1	0/25	field|td103
+real-full	winforms	min	set	uia-value	4	ok	52.1	52	0	0	0	0	0	0/25	field|te104
+real-full	winforms	min	set	uia-value	5	ok	48.4	48	0	0	0	0	0	0/25	field|tf105
+real-full	winforms	min	set	uia-value	6	ok	53.8	52	0	0	0	0	0	0/25	field|tg106
+real-full	winforms	min	set	uia-value	7	ok	57.8	57	0	0	0	0	0	0/25	field|th107
+real-full	winforms	min	set	uia-value	8	ok	48.9	49	0	0	0	0	0	0/25	field|ti108
+real-full	winforms	min	set	uia-value	9	ok	53.7	53	0	0	0	0	0	0/25	field|tj109
+real-full	winforms	min	type	uia-value	0	ok	52.7	52	0	0	0	0	0	0/25	rich|ta100
+real-full	winforms	min	type	uia-value	1	ok	45.7	45	0	0	0	0	0	0/25	rich|tb101
+real-full	winforms	min	type	uia-value	2	ok	45.2	45	0	0	0	0	0	0/25	rich|tc102
+real-full	winforms	min	type	uia-value	3	ok	52.9	52	0	0	0	0	0	0/25	rich|td103
+real-full	winforms	min	type	uia-value	4	ok	40.3	40	0	0	0	0	0	0/25	rich|te104
+real-full	winforms	min	type	uia-value	5	ok	48.1	48	0	0	0	0	0	0/25	rich|tf105
+real-full	winforms	min	type	uia-value	6	ok	41.9	41	0	0	0	0	0	0/25	rich|tg106
+real-full	winforms	min	type	uia-value	7	ok	50.4	50	0	0	0	0	0	0/25	rich|th107
+real-full	winforms	min	type	uia-value	8	ok	44.9	44	0	0	0	0	0	0/25	rich|ti108
+real-full	winforms	min	type	uia-value	9	ok	43.3	43	0	0	0	0	0	0/25	rich|tj109
+real-full	winforms	min	type	uia-legacy-value	0	ok	47.0	46	0	0	0	0	0	0/25	rich|ta100
+real-full	winforms	min	type	uia-legacy-value	1	ok	40.6	41	0	0	0	0	0	0/25	rich|tb101
+real-full	winforms	min	type	uia-legacy-value	2	ok	43.8	43	0	0	0	0	0	0/25	rich|tc102
+real-full	winforms	min	type	uia-legacy-value	3	ok	47.8	46	0	0	0	0	0	0/25	rich|td103
+real-full	winforms	min	type	uia-legacy-value	4	ok	45.3	45	0	0	0	0	1	0/25	rich|te104
+real-full	winforms	min	type	uia-legacy-value	5	ok	54.1	53	0	0	0	0	1	0/25	rich|tf105
+real-full	winforms	min	type	uia-legacy-value	6	ok	49.0	49	0	0	0	0	1	0/25	rich|tg106
+real-full	winforms	min	type	uia-legacy-value	7	ok	60.1	59	0	0	0	1	1	0/25	rich|th107
+real-full	winforms	min	type	uia-legacy-value	8	ok	59.2	59	0	0	0	0	1	0/25	rich|ti108
+real-full	winforms	min	type	uia-legacy-value	9	ok	60.4	59	0	0	0	0	0	0/25	rich|tj109
+real-full	winforms	min	ctrl+a	uia-textrange	0	ok	54.4	59	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	1	ok	60.0	62	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	2	ok	82.6	93	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	3	ok	49.2	78	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	4	ok	45.8	47	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	5	ok	49.9	63	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	6	ok	48.9	63	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	7	ok	49.8	62	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	8	ok	48.6	63	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	ctrl+a	uia-textrange	9	ok	51.0	52	0	0	0	0	1	0/25	selall|rich
+real-full	winforms	min	toggle	uia-toggle	0	ok	51.6	51	0	0	0	0	1	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	1	ok	61.2	61	0	0	0	0	0	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	2	ok	47.1	47	0	0	0	0	0	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	3	ok	54.7	55	0	0	0	0	0	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	4	ok	49.4	49	0	0	0	0	0	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	5	ok	49.5	49	0	0	0	0	0	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	6	ok	82.3	82	0	0	0	0	1	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	7	ok	49.0	48	0	0	0	0	1	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	8	ok	67.8	67	0	0	0	0	1	0/25	check|True
+real-full	winforms	min	toggle	uia-toggle	9	ok	59.2	58	0	0	0	0	1	0/25	check|True
+real-full	winforms	min	select	uia-item	0	refused	51.4		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	winforms	min	select	uia-value	0	fail	55.5		0	0	0	0	1	0/25	saw: 
+real-full	winforms	min	select	uia-value	1	fail	52.1		0	0	0	0	0	0/25	saw: 
+real-full	winforms	min	select	uia-value	2	fail	60.1		0	0	0	0	0	0/25	saw: 
+real-full	winforms	min	select	uia-value	3	fail	53.1		0	0	0	0	0	0/25	saw: 
+real-full	winforms	min	select	uia-value	4	fail	56.7		0	0	0	0	0	0/25	saw: 
+real-full	winforms	min	select	uia-value	5	fail	73.5		0	0	0	0	0	0/25	saw: 
+real-full	winforms	min	select	uia-value	6	fail	59.4		0	0	0	0	0	0/25	saw: 
+real-full	winforms	min	select	uia-value	7	fail	69.1		0	0	0	0	1	0/25	saw: 
+real-full	winforms	min	select	uia-value	8	fail	60.7		0	0	0	0	1	0/25	saw: 
+real-full	winforms	min	select	uia-value	9	fail	83.7		0	0	0	0	1	0/25	saw: 
+real-full	winforms	min	select	uia-expand+item	0	refused	67.3		0	0	0	0	0	0/25	no pattern 10005
+real-full	winforms	min	scroll	uia-scroll	0	ok	75.4	94	0	0	0	0	1	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	1	ok	63.2	91	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	2	ok	58.8	63	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	3	ok	51.7	62	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	4	ok	68.9	77	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	5	ok	63.0	76	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	6	ok	74.7	77	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	7	ok	65.5	77	0	0	0	0	1	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	8	ok	114.9	115	0	0	0	0	1	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scroll	9	ok	61.7	77	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	min	scroll	uia-scrollitem	0	refused	58.9		0	0	0	0	0	0/25	no pattern 10017
+real-full	winforms	min	reveal	behind+minimise	0	fail	444.8		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	1	fail	443.5		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	2	fail	459.3		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	3	fail	447.8		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	4	fail	446.7		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	5	fail	446.0		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	6	fail	431.5		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	7	fail	435.5		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	8	fail	445.8		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	min	reveal	behind+minimise	9	fail	432.1		0	0	0	0	1	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	winforms	front	read	uia	0	ok	209.4		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	1	ok	217.5		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	2	ok	225.1		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	3	ok	189.5		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	4	ok	203.3		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	5	ok	201.8		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	6	ok	230.2		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	7	ok	251.7		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	8	ok	204.2		0	0	0	0	0		219 elements
+real-full	winforms	front	read	uia	9	ok	175.6		0	0	0	0	0		219 elements
+real-full	winforms	front	picture	printwindow	0	ok	27.2		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	1	ok	27.7		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	2	ok	10.9		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	3	ok	24.7		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	4	ok	20.2		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	5	ok	17.6		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	6	ok	35.8		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	7	ok	16.0		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	8	ok	12.7		0	0	0	0	0		460x640
+real-full	winforms	front	picture	printwindow	9	ok	26.1		0	0	0	0	0		460x640
+real-full	winforms	front	picture	wgc	0	ok	32.3		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	1	ok	30.7		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	2	ok	47.9		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	3	ok	32.1		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	4	ok	47.0		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	5	ok	31.6		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	6	ok	30.0		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	7	ok	31.2		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	8	ok	31.0		0	0	0	0	0		446x633
+real-full	winforms	front	picture	wgc	9	ok	31.0		0	0	0	0	0		446x633
+real-full	winforms	front	click	uia-invoke	0	ok	57.4	56	0	0	0	0	1	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	1	ok	59.6	58	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	2	ok	72.2	72	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	3	ok	81.6	81	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	4	ok	61.1	61	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	5	ok	50.4	49	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	6	ok	59.3	59	0	0	0	0	1	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	7	ok	54.9	55	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	8	ok	39.4	39	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	click	uia-invoke	9	ok	44.8	44	0	0	0	0	0	0/25	click|btn
+real-full	winforms	front	set	uia-value	0	ok	49.8	49	0	0	0	0	1	0/25	field|ta100
+real-full	winforms	front	set	uia-value	1	ok	51.9	52	0	0	0	0	0	0/25	field|tb101
+real-full	winforms	front	set	uia-value	2	ok	50.7	50	0	0	0	0	0	0/25	field|tc102
+real-full	winforms	front	set	uia-value	3	ok	50.5	50	0	0	0	0	0	0/25	field|td103
+real-full	winforms	front	set	uia-value	4	ok	46.6	46	0	0	0	0	0	0/25	field|te104
+real-full	winforms	front	set	uia-value	5	ok	41.6	41	0	0	0	0	0	0/25	field|tf105
+real-full	winforms	front	set	uia-value	6	ok	42.0	41	0	0	0	0	0	0/25	field|tg106
+real-full	winforms	front	set	uia-value	7	ok	44.5	44	0	0	0	0	0	0/25	field|th107
+real-full	winforms	front	set	uia-value	8	ok	68.3	68	0	0	0	0	0	0/25	field|ti108
+real-full	winforms	front	set	uia-value	9	ok	65.0	65	0	0	0	0	0	0/25	field|tj109
+real-full	winforms	front	type	uia-value	0	ok	61.4	58	0	0	0	0	0	0/25	rich|ta100
+real-full	winforms	front	type	uia-value	1	ok	55.1	54	0	0	0	0	0	0/25	rich|tb101
+real-full	winforms	front	type	uia-value	2	ok	79.5	79	0	0	0	0	0	0/25	rich|tc102
+real-full	winforms	front	type	uia-value	3	ok	61.1	61	0	0	0	0	0	0/25	rich|td103
+real-full	winforms	front	type	uia-value	4	ok	53.3	53	0	0	0	0	0	0/25	rich|te104
+real-full	winforms	front	type	uia-value	5	ok	51.5	51	0	0	0	0	0	0/25	rich|tf105
+real-full	winforms	front	type	uia-value	6	ok	79.4	79	0	0	0	0	0	0/25	rich|tg106
+real-full	winforms	front	type	uia-value	7	ok	67.8	67	0	0	0	0	0	0/25	rich|th107
+real-full	winforms	front	type	uia-value	8	ok	52.3	52	0	0	0	0	0	0/25	rich|ti108
+real-full	winforms	front	type	uia-value	9	ok	57.7	58	0	0	0	0	0	0/25	rich|tj109
+real-full	winforms	front	type	uia-legacy-value	0	ok	63.4	63	0	0	0	0	0	0/25	rich|ta100
+real-full	winforms	front	type	uia-legacy-value	1	ok	51.9	51	0	0	0	0	0	0/25	rich|tb101
+real-full	winforms	front	type	uia-legacy-value	2	ok	56.1	56	0	0	0	0	0	0/25	rich|tc102
+real-full	winforms	front	type	uia-legacy-value	3	ok	51.7	51	0	0	0	0	0	0/25	rich|td103
+real-full	winforms	front	type	uia-legacy-value	4	ok	52.5	52	0	0	0	0	0	0/25	rich|te104
+real-full	winforms	front	type	uia-legacy-value	5	ok	52.8	52	0	0	0	0	0	0/25	rich|tf105
+real-full	winforms	front	type	uia-legacy-value	6	ok	48.3	48	0	0	0	0	0	0/25	rich|tg106
+real-full	winforms	front	type	uia-legacy-value	7	ok	47.1	46	0	0	0	0	0	0/25	rich|th107
+real-full	winforms	front	type	uia-legacy-value	8	ok	61.4	61	0	0	0	0	0	0/25	rich|ti108
+real-full	winforms	front	type	uia-legacy-value	9	ok	48.9	49	0	0	0	0	0	0/25	rich|tj109
+real-full	winforms	front	ctrl+a	uia-textrange	0	ok	40.6	47	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	1	ok	43.4	47	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	2	ok	49.8	76	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	3	ok	41.7	46	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	4	ok	37.5	47	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	5	ok	51.0	63	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	6	ok	50.9	56	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	7	ok	49.9	62	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	8	ok	51.8	61	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	ctrl+a	uia-textrange	9	ok	48.8	62	0	0	0	0	0	0/25	selall|rich
+real-full	winforms	front	toggle	uia-toggle	0	ok	56.3	55	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	1	ok	63.6	61	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	2	ok	66.5	65	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	3	ok	80.0	78	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	4	ok	57.5	57	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	5	ok	57.2	55	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	6	ok	50.5	49	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	7	ok	51.6	50	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	8	ok	55.7	55	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	toggle	uia-toggle	9	ok	56.4	56	0	0	0	0	0	0/25	check|True
+real-full	winforms	front	select	uia-item	0	refused	53.1		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	winforms	front	select	uia-value	0	fail	43.1		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	1	fail	54.2		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	2	fail	46.0		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	3	fail	44.6		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	4	fail	41.3		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	5	fail	48.4		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	6	fail	47.2		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	7	fail	45.5		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	8	fail	57.0		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-value	9	fail	59.6		0	0	0	0	0	0/25	saw: 
+real-full	winforms	front	select	uia-expand+item	0	refused	55.1		0	0	0	0	0	0/25	no pattern 10005
+real-full	winforms	front	scroll	uia-scroll	0	ok	50.9	62	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	1	ok	48.9	61	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	2	ok	46.5	46	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	3	ok	39.9	47	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	4	ok	60.4	63	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	5	ok	40.6	45	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	6	ok	39.3	47	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	7	ok	42.5	46	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	8	ok	41.5	46	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scroll	9	ok	40.6	47	0	0	0	0	0	0/25	scroll|95
+real-full	winforms	front	scroll	uia-scrollitem	0	refused	40.1		0	0	0	0	0	0/25	no pattern 10017
+real-full	wpf	start	coldread	uia	0	ok	34.8		0	0	0	0	0		0 empty reads first
+real-full	wpf	covered	read	uia	0	ok	43.0		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	1	ok	24.1		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	2	ok	25.5		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	3	ok	36.1		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	4	ok	44.4		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	5	ok	76.9		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	6	ok	38.4		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	7	ok	36.7		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	8	ok	37.2		0	0	0	0	0		31 elements
+real-full	wpf	covered	read	uia	9	ok	36.1		0	0	0	0	0		31 elements
+real-full	wpf	covered	picture	printwindow	0	ok	10.8		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	1	ok	7.7		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	2	ok	20.0		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	3	ok	17.0		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	4	ok	13.1		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	5	ok	7.4		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	6	ok	5.1		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	7	ok	21.6		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	8	ok	17.4		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	printwindow	9	ok	14.0		0	0	0	0	0		460x640
+real-full	wpf	covered	picture	wgc	0	ok	30.6		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	1	ok	14.8		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	2	ok	15.3		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	3	ok	15.7		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	4	ok	31.5		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	5	ok	31.2		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	6	ok	31.1		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	7	ok	31.5		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	8	ok	30.8		0	0	0	0	0		446x633
+real-full	wpf	covered	picture	wgc	9	ok	31.3		0	0	0	0	0		446x633
+real-full	wpf	covered	click	uia-invoke	0	ok	24.1	24	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	1	ok	23.3	23	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	2	ok	17.4	18	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	3	ok	18.7	19	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	4	ok	21.7	21	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	5	ok	21.5	21	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	6	ok	25.4	25	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	7	ok	27.2	27	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	8	ok	24.7	24	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	click	uia-invoke	9	ok	25.1	25	0	0	0	0	0	0/25	click|btn
+real-full	wpf	covered	set	uia-value	0	ok	29.3	29	0	0	0	0	0	0/25	field|ta100
+real-full	wpf	covered	set	uia-value	1	ok	30.0	29	0	0	0	0	0	0/25	field|tb101
+real-full	wpf	covered	set	uia-value	2	ok	23.8	24	0	0	0	0	0	0/25	field|tc102
+real-full	wpf	covered	set	uia-value	3	ok	27.5	27	0	0	0	0	0	0/25	field|td103
+real-full	wpf	covered	set	uia-value	4	ok	17.3	17	0	0	0	0	0	0/25	field|te104
+real-full	wpf	covered	set	uia-value	5	ok	21.5	21	0	0	0	0	0	0/25	field|tf105
+real-full	wpf	covered	set	uia-value	6	ok	26.7	26	0	0	0	0	0	0/25	field|tg106
+real-full	wpf	covered	set	uia-value	7	ok	24.5	24	0	0	0	0	0	0/25	field|th107
+real-full	wpf	covered	set	uia-value	8	ok	22.0	21	0	0	0	0	0	0/25	field|ti108
+real-full	wpf	covered	set	uia-value	9	ok	22.4	22	0	0	0	0	0	0/25	field|tj109
+real-full	wpf	covered	type	uia-value	0	refused	22.8		0	0	0	0	0	0/25	no pattern 10002
+real-full	wpf	covered	type	uia-legacy-value	0	fail	26.2		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	1	fail	20.5		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	2	fail	29.4		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	3	fail	34.9		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	4	fail	32.5		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	5	fail	26.4		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	6	fail	22.7		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	7	fail	20.1		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	8	fail	18.9		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	type	uia-legacy-value	9	fail	14.5		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	covered	ctrl+a	uia-textrange	0	ok	29.2	26	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	1	ok	19.9	19	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	2	ok	16.3	16	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	3	ok	29.4	29	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	4	ok	20.3	19	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	5	ok	18.8	18	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	6	ok	16.8	16	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	7	ok	15.0	14	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	8	ok	20.1	19	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	ctrl+a	uia-textrange	9	ok	19.2	19	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	covered	toggle	uia-toggle	0	ok	18.7	18	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	1	ok	19.7	19	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	2	ok	15.2	15	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	3	ok	17.6	17	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	4	ok	25.8	26	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	5	ok	21.5	21	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	6	ok	27.5	28	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	7	ok	19.4	19	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	8	ok	19.7	19	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	toggle	uia-toggle	9	ok	22.3	22	0	0	0	0	0	0/25	check|True
+real-full	wpf	covered	select	uia-item	0	refused	16.1		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	wpf	covered	select	uia-value	0	refused	18.0		0	0	0	0	0	0/25	no pattern 10002
+real-full	wpf	covered	select	uia-expand+item	0	ok	253.6	247	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	covered	select	uia-expand+item	1	ok	221.6	216	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	covered	select	uia-expand+item	2	ok	215.2	210	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	covered	scroll	uia-scroll	0	ok	29.9	31	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	1	ok	35.4	36	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	2	ok	35.1	35	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	3	ok	29.7	30	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	4	ok	26.2	26	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	5	ok	25.3	25	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	6	ok	31.3	31	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	7	ok	26.1	25	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	8	ok	33.9	35	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scroll	9	ok	32.0	32	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	covered	scroll	uia-scrollitem	0	refused	33.7		0	0	0	0	0	0/25	element not in tree: Row 150
+real-full	wpf	min	read	uia	0	ok	54.3		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	1	ok	67.4		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	2	ok	80.0		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	3	ok	75.2		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	4	ok	78.2		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	5	ok	91.8		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	6	ok	82.0		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	7	ok	89.9		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	8	ok	95.0		0	0	0	0	0		53 elements
+real-full	wpf	min	read	uia	9	ok	77.4		0	0	0	0	0		53 elements
+real-full	wpf	min	picture	printwindow	0	fail	12.6		0	0	0	0	0		want 103050 got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	1	fail	9.6		0	0	0	0	0		want 1b4d57 got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	2	fail	9.2		0	0	0	0	0		want 266a5e got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	3	fail	4.5		0	0	0	0	0		want 318765 got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	4	fail	6.5		0	0	0	0	0		want 3ca46c got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	5	fail	17.5		0	0	0	0	0		want 47c173 got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	6	fail	15.8		0	0	0	0	0		want 52de7a got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	7	fail	14.8		0	0	0	0	0		want 5dfb81 got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	8	fail	14.2		0	0	0	0	0		want 691888 got ffffffff 160x28
+real-full	wpf	min	picture	printwindow	9	fail	12.5		0	0	0	0	0		want 74358f got ffffffff 160x28
+real-full	wpf	min	picture	wgc	0	fail	1013.6		0	0	0	0	0		want 103050 got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	1	fail	1010.8		0	0	0	0	0		want 1b4d57 got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	2	fail	1018.7		0	0	0	0	0		want 266a5e got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	3	fail	1018.9		0	0	0	0	0		want 318765 got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	4	fail	1017.2		0	0	0	0	0		want 3ca46c got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	5	fail	1015.2		0	0	0	0	0		want 47c173 got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	6	fail	1024.3		0	0	0	0	0		want 52de7a got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	7	fail	1023.6		0	0	0	0	0		want 5dfb81 got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	8	fail	1020.2		0	0	0	0	0		want 691888 got ffffffff Exception no frame in 1 s
+real-full	wpf	min	picture	wgc	9	fail	1023.0		0	0	0	0	0		want 74358f got ffffffff Exception no frame in 1 s
+real-full	wpf	min	click	uia-invoke	0	ok	38.8	39	0	0	0	0	0	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	1	ok	30.9	31	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	2	ok	32.3	32	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	3	ok	35.2	34	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	4	ok	33.5	33	0	0	0	0	0	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	5	ok	33.2	33	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	6	ok	31.8	31	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	7	ok	41.9	42	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	8	ok	39.7	39	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	click	uia-invoke	9	ok	32.9	33	0	0	0	0	1	0/25	click|btn
+real-full	wpf	min	set	uia-value	0	ok	34.5	34	0	0	0	0	1	0/25	field|ta100
+real-full	wpf	min	set	uia-value	1	ok	34.5	34	0	0	0	0	0	0/25	field|tb101
+real-full	wpf	min	set	uia-value	2	ok	33.8	33	0	0	0	0	1	0/25	field|tc102
+real-full	wpf	min	set	uia-value	3	ok	46.4	46	0	0	0	0	1	0/25	field|td103
+real-full	wpf	min	set	uia-value	4	ok	40.1	40	0	0	0	0	1	0/25	field|te104
+real-full	wpf	min	set	uia-value	5	ok	31.1	30	0	0	0	0	1	0/25	field|tf105
+real-full	wpf	min	set	uia-value	6	ok	29.7	29	0	0	0	0	1	0/25	field|tg106
+real-full	wpf	min	set	uia-value	7	ok	37.6	38	0	0	0	0	1	0/25	field|th107
+real-full	wpf	min	set	uia-value	8	ok	42.2	41	0	0	0	0	1	0/25	field|ti108
+real-full	wpf	min	set	uia-value	9	ok	36.0	35	0	0	0	0	1	0/25	field|tj109
+real-full	wpf	min	type	uia-value	0	refused	36.8		0	0	0	0	1	0/25	no pattern 10002
+real-full	wpf	min	type	uia-legacy-value	0	fail	53.9		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	1	fail	35.0		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	2	fail	34.1		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	3	fail	35.8		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	4	fail	37.9		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	5	fail	64.9		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	6	fail	34.4		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	7	fail	40.4		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	8	fail	32.6		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	type	uia-legacy-value	9	fail	36.7		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	min	ctrl+a	uia-textrange	0	ok	41.7	42	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	1	ok	38.8	38	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	2	ok	51.7	51	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	3	ok	55.4	54	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	4	ok	37.8	38	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	5	ok	40.3	40	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	6	ok	43.2	42	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	7	ok	38.5	38	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	8	ok	35.6	34	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	min	ctrl+a	uia-textrange	9	ok	41.2	41	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	min	toggle	uia-toggle	0	ok	46.9	46	0	0	0	0	1	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	1	ok	42.3	41	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	2	ok	39.2	39	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	3	ok	36.4	36	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	4	ok	50.8	50	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	5	ok	40.7	40	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	6	ok	45.3	45	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	7	ok	52.7	52	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	8	ok	53.5	53	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	toggle	uia-toggle	9	ok	34.3	34	0	0	0	0	0	0/25	check|True
+real-full	wpf	min	select	uia-item	0	ok	37.7	37	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	1	ok	32.5	32	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	2	ok	68.6	68	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	3	ok	44.1	43	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	4	ok	28.4	28	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	5	ok	35.6	35	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	6	ok	47.7	47	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	7	ok	36.7	36	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	8	ok	37.1	36	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-item	9	ok	36.4	36	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-value	0	refused	33.8		0	0	0	0	0	0/25	no pattern 10002
+real-full	wpf	min	select	uia-expand+item	0	ok	226.1	219	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	1	ok	223.6	219	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	2	ok	224.4	221	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	3	ok	214.4	210	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	4	ok	226.7	220	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	5	ok	222.4	218	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	6	ok	272.7	263	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	7	ok	228.2	224	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	8	ok	229.6	223	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	select	uia-expand+item	9	ok	246.0	241	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	min	scroll	uia-scroll	0	ok	31.7	32	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	1	ok	30.7	30	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	2	ok	42.6	43	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	3	ok	34.6	35	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	4	ok	33.5	33	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	5	ok	45.3	46	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	6	ok	35.9	35	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	7	ok	27.0	26	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	8	ok	34.6	34	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scroll	9	ok	40.6	41	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	min	scroll	uia-scrollitem	0	refused	29.1		0	0	0	0	0	0/25	element not in tree: Row 150
+real-full	wpf	min	reveal	behind+minimise	0	fail	431.5		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	1	fail	446.0		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	2	fail	432.5		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	3	fail	446.6		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	4	fail	445.4		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	5	fail	445.5		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	6	fail	431.0		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	7	fail	431.5		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	8	fail	427.8		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	min	reveal	behind+minimise	9	fail	427.1		0	0	0	0	0	0/25	restored: rank 52 of 54, pixel 74358f
+real-full	wpf	front	read	uia	0	ok	69.3		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	1	ok	47.0		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	2	ok	68.7		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	3	ok	83.3		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	4	ok	46.9		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	5	ok	54.5		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	6	ok	54.9		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	7	ok	72.3		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	8	ok	55.6		0	0	0	0	0		53 elements
+real-full	wpf	front	read	uia	9	ok	69.4		0	0	0	0	0		53 elements
+real-full	wpf	front	picture	printwindow	0	ok	6.4		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	1	ok	21.2		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	2	ok	19.6		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	3	ok	15.8		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	4	ok	14.7		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	5	ok	10.2		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	6	ok	12.8		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	7	ok	8.7		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	8	ok	17.9		0	0	0	0	0		460x640
+real-full	wpf	front	picture	printwindow	9	ok	12.7		0	0	0	0	0		460x640
+real-full	wpf	front	picture	wgc	0	ok	30.8		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	1	ok	30.7		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	2	ok	30.2		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	3	ok	63.3		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	4	ok	46.9		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	5	ok	31.3		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	6	ok	31.9		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	7	ok	31.0		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	8	ok	31.6		0	0	0	0	0		446x633
+real-full	wpf	front	picture	wgc	9	ok	31.1		0	0	0	0	0		446x633
+real-full	wpf	front	click	uia-invoke	0	ok	46.3	46	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	1	ok	75.8	76	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	2	ok	42.4	41	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	3	ok	37.3	37	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	4	ok	38.8	39	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	5	ok	35.7	35	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	6	ok	34.1	34	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	7	ok	45.1	44	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	8	ok	35.2	35	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	click	uia-invoke	9	ok	40.2	40	0	0	0	0	0	0/25	click|btn
+real-full	wpf	front	set	uia-value	0	ok	42.9	42	0	0	0	0	0	0/25	field|ta100
+real-full	wpf	front	set	uia-value	1	ok	86.6	86	0	0	0	0	0	0/25	field|tb101
+real-full	wpf	front	set	uia-value	2	ok	39.2	39	0	0	0	0	0	0/25	field|tc102
+real-full	wpf	front	set	uia-value	3	ok	37.7	37	0	0	0	0	0	0/25	field|td103
+real-full	wpf	front	set	uia-value	4	ok	39.2	38	0	0	0	0	1	0/25	field|te104
+real-full	wpf	front	set	uia-value	5	ok	60.9	60	0	0	0	0	1	0/25	field|tf105
+real-full	wpf	front	set	uia-value	6	ok	46.1	45	0	0	0	1	1	0/25	field|tg106
+real-full	wpf	front	set	uia-value	7	ok	49.8	49	0	0	0	0	1	0/25	field|th107
+real-full	wpf	front	set	uia-value	8	ok	44.9	44	0	0	0	0	1	0/25	field|ti108
+real-full	wpf	front	set	uia-value	9	ok	46.9	46	0	0	0	0	1	0/25	field|tj109
+real-full	wpf	front	type	uia-value	0	refused	96.4		0	0	0	1	1	0/25	no pattern 10002
+real-full	wpf	front	type	uia-legacy-value	0	fail	119.9		0	1	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	1	fail	50.4		0	0	0	1	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	2	fail	31.1		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	3	fail	26.9		0	0	0	1	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	4	fail	55.0		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	5	fail	42.8		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	6	fail	30.7		0	0	0	0	0	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	7	fail	72.8		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	8	fail	52.7		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	type	uia-legacy-value	9	fail	34.6		0	0	0	0	1	0/25	NotImplementedException The method or operation is not implemented.
+real-full	wpf	front	ctrl+a	uia-textrange	0	ok	37.9	37	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	1	ok	44.2	44	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	2	ok	65.2	65	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	3	ok	40.8	39	0	0	0	0	0	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	4	ok	40.8	40	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	5	ok	61.3	60	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	6	ok	55.3	55	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	7	ok	91.3	91	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	8	ok	42.1	42	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	ctrl+a	uia-textrange	9	ok	74.5	74	0	0	0	0	1	0/25	selall|rich
+real-full	wpf	front	toggle	uia-toggle	0	ok	63.4	63	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	1	ok	87.4	87	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	2	ok	44.1	44	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	3	ok	53.9	53	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	4	ok	50.0	50	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	5	ok	43.6	43	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	6	ok	42.0	42	0	0	0	0	0	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	7	ok	52.7	51	0	0	0	0	1	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	8	ok	61.8	61	0	0	0	0	1	0/25	check|True
+real-full	wpf	front	toggle	uia-toggle	9	ok	43.0	42	0	0	0	0	1	0/25	check|True
+real-full	wpf	front	select	uia-item	0	ok	47.7	47	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	1	ok	40.3	40	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	2	ok	36.6	36	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	3	ok	43.6	42	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	4	ok	52.9	52	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	5	ok	57.0	56	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	6	ok	34.4	34	0	0	0	0	0	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	7	ok	37.5	36	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	8	ok	38.4	37	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-item	9	ok	48.7	47	0	0	0	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-value	0	refused	44.7		0	0	0	0	1	0/25	no pattern 10002
+real-full	wpf	front	select	uia-expand+item	0	ok	240.3	235	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	1	ok	215.1	210	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	2	ok	247.9	243	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	3	ok	232.6	225	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	4	ok	288.1	281	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	5	ok	256.9	252	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	6	ok	250.6	244	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	7	ok	246.8	241	0	0	1	0	0	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	8	ok	242.2	237	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	select	uia-expand+item	9	ok	240.7	235	0	0	1	0	1	0/25	pick|Beta
+real-full	wpf	front	scroll	uia-scroll	0	ok	133.8	133	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	1	ok	41.3	41	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	2	ok	50.4	50	0	0	0	1	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	3	ok	55.3	55	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	4	ok	110.4	111	0	0	0	1	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	5	ok	88.4	89	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	6	ok	70.1	70	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	7	ok	86.5	87	0	0	0	0	1	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	8	ok	39.9	39	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scroll	9	ok	27.4	27	0	0	0	0	0	0/25	scroll|97.5
+real-full	wpf	front	scroll	uia-scrollitem	0	refused	37.2		0	0	0	0	1	0/25	element not in tree: Row 150
+real-full	electron	start	coldread	uia	0	ok	83.5		0	0	0	0	0		1 empty reads first
+real-full	electron	covered	read	uia	0	ok	71.2		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	1	ok	96.1		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	2	ok	104.6		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	3	ok	95.8		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	4	ok	92.9		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	5	ok	87.1		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	6	ok	120.4		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	7	ok	94.0		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	8	ok	96.9		0	0	0	0	0		219 elements
+real-full	electron	covered	read	uia	9	ok	141.6		0	0	0	0	0		219 elements
+real-full	electron	covered	picture	printwindow	0	ok	18.9		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	1	ok	22.9		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	2	ok	20.2		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	3	ok	21.7		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	4	ok	21.6		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	5	ok	21.2		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	6	ok	17.9		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	7	ok	20.0		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	8	ok	15.1		0	0	0	0	0		460x640
+real-full	electron	covered	picture	printwindow	9	ok	13.6		0	0	0	0	0		460x640
+real-full	electron	covered	picture	wgc	0	ok	30.8		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	1	ok	32.7		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	2	ok	31.5		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	3	ok	31.4		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	4	ok	29.9		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	5	ok	31.2		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	6	ok	30.8		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	7	ok	31.0		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	8	ok	30.2		0	0	0	0	0		446x633
+real-full	electron	covered	picture	wgc	9	ok	31.1		0	0	0	0	0		446x633
+real-full	electron	covered	click	uia-invoke	0	ok	22.5	24	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	1	ok	22.9	23	0	0	0	1	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	2	ok	18.4	19	0	0	0	1	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	3	ok	17.2	17	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	4	ok	23.1	23	0	0	0	0	0	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	5	ok	18.9	20	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	6	ok	22.6	22	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	7	ok	20.4	21	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	8	ok	17.0	18	0	0	0	0	0	0/25	click|btn trusted=true
+real-full	electron	covered	click	uia-invoke	9	ok	17.6	18	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	covered	set	uia-value	0	ok	22.3	23	0	0	0	0	1	0/25	field|ta100
+real-full	electron	covered	set	uia-value	1	ok	18.9	20	0	0	0	0	1	0/25	field|tb101
+real-full	electron	covered	set	uia-value	2	ok	16.9	17	0	0	0	0	1	0/25	field|tc102
+real-full	electron	covered	set	uia-value	3	ok	19.6	19	0	0	0	0	0	0/25	field|td103
+real-full	electron	covered	set	uia-value	4	ok	14.2	15	0	0	0	0	0	0/25	field|te104
+real-full	electron	covered	set	uia-value	5	ok	26.2	27	0	0	0	1	1	0/25	field|tf105
+real-full	electron	covered	set	uia-value	6	ok	17.4	18	0	0	0	0	1	0/25	field|tg106
+real-full	electron	covered	set	uia-value	7	ok	26.8	27	0	0	0	0	1	0/25	field|th107
+real-full	electron	covered	set	uia-value	8	ok	14.2	15	0	0	0	0	1	0/25	field|ti108
+real-full	electron	covered	set	uia-value	9	ok	20.7	20	0	0	0	0	1	0/25	field|tj109
+real-full	electron	covered	type	uia-value	0	fail	17.7		0	0	0	0	1	0/25	saw: ack|664
+real-full	electron	covered	type	uia-value	1	fail	21.4		0	0	0	0	1	0/25	saw: ack|666
+real-full	electron	covered	type	uia-value	2	fail	20.4		0	0	0	1	1	0/25	saw: ack|668
+real-full	electron	covered	type	uia-value	3	fail	17.8		0	0	0	0	1	0/25	saw: ack|670
+real-full	electron	covered	type	uia-value	4	fail	67.8		0	0	0	0	1	0/25	saw: ack|672
+real-full	electron	covered	type	uia-value	5	fail	21.6		0	0	0	0	1	0/25	saw: ack|674
+real-full	electron	covered	type	uia-value	6	fail	25.5		0	0	0	0	1	0/25	saw: ack|676
+real-full	electron	covered	type	uia-value	7	fail	19.0		0	0	0	1	1	0/25	saw: ack|678
+real-full	electron	covered	type	uia-value	8	fail	37.6		0	1	0	0	1	0/25	saw: ack|680
+real-full	electron	covered	type	uia-value	9	fail	18.5		0	0	0	1	1	0/25	saw: ack|682
+real-full	electron	covered	type	uia-legacy-value	0	fail	16.3		0	0	0	0	0	0/25	saw: ack|684
+real-full	electron	covered	type	uia-legacy-value	1	fail	30.8		0	0	0	0	1	0/25	saw: ack|686
+real-full	electron	covered	type	uia-legacy-value	2	fail	21.2		0	0	0	0	1	0/25	saw: ack|688
+real-full	electron	covered	type	uia-legacy-value	3	fail	20.0		0	0	0	0	1	0/25	saw: ack|690
+real-full	electron	covered	type	uia-legacy-value	4	fail	31.4		0	0	0	1	1	0/25	saw: ack|692
+real-full	electron	covered	type	uia-legacy-value	5	fail	41.6		0	0	0	0	1	0/25	saw: ack|694
+real-full	electron	covered	type	uia-legacy-value	6	fail	73.9		0	0	0	1	1	0/25	saw: ack|696
+real-full	electron	covered	type	uia-legacy-value	7	fail	54.1		0	0	0	0	1	0/25	saw: ack|698
+real-full	electron	covered	type	uia-legacy-value	8	fail	24.1		0	0	0	0	1	0/25	saw: ack|700
+real-full	electron	covered	type	uia-legacy-value	9	fail	20.3		0	0	0	0	1	0/25	saw: ack|702
+real-full	electron	covered	ctrl+a	uia-textrange	0	ok	19.3	28	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	1	ok	49.3	51	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	2	ok	45.5	47	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	3	ok	62.8	64	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	4	ok	23.5	25	0	0	0	0	0	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	5	ok	22.5	23	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	6	ok	28.1	29	0	0	0	1	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	7	ok	46.2	46	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	8	ok	27.2	28	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	ctrl+a	uia-textrange	9	ok	44.4	46	0	0	0	0	1	0/25	selall|rich
+real-full	electron	covered	toggle	uia-toggle	0	ok	27.1	28	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	1	ok	55.7	56	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	2	ok	22.0	22	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	3	ok	56.3	57	0	0	0	1	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	4	ok	47.4	48	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	5	ok	39.5	40	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	6	ok	24.1	24	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	7	ok	47.9	48	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	8	ok	40.7	41	0	0	0	0	1	0/25	check|true
+real-full	electron	covered	toggle	uia-toggle	9	ok	42.0	42	0	0	0	1	1	0/25	check|true
+real-full	electron	covered	select	uia-item	0	refused	36.3		0	0	0	0	1	0/25	element not in tree: Beta
+real-full	electron	covered	select	uia-value	0	fail	24.8		0	0	0	0	1	0/25	saw: ack|725
+real-full	electron	covered	select	uia-value	1	fail	38.4		0	0	0	0	1	0/25	saw: ack|727
+real-full	electron	covered	select	uia-value	2	fail	24.0		0	0	0	0	0	0/25	saw: ack|729
+real-full	electron	covered	select	uia-value	3	fail	23.0		0	0	0	0	0	0/25	saw: ack|731
+real-full	electron	covered	select	uia-value	4	fail	26.3		0	0	0	0	1	0/25	saw: ack|733
+real-full	electron	covered	select	uia-value	5	fail	24.0		0	0	0	0	1	0/25	saw: ack|735
+real-full	electron	covered	select	uia-value	6	fail	24.5		0	0	0	0	0	0/25	saw: ack|737
+real-full	electron	covered	select	uia-value	7	fail	22.5		0	0	0	0	1	0/25	saw: ack|739
+real-full	electron	covered	select	uia-value	8	fail	22.5		0	0	0	0	1	0/25	saw: ack|741
+real-full	electron	covered	select	uia-value	9	fail	22.9		0	0	0	0	0	0/25	saw: ack|743
+real-full	electron	covered	select	uia-expand+item	0	refused	190.0		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	electron	covered	scroll	uia-scroll	0	ok	27.0	29	0	0	0	0	0	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	1	ok	21.7	23	0	0	0	0	0	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	2	ok	21.4	22	0	0	0	0	0	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	3	ok	36.2	36	0	0	0	0	1	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	4	ok	58.6	59	0	0	0	1	1	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	5	ok	57.2	57	0	0	0	0	1	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	6	ok	35.5	36	0	0	0	1	1	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	7	ok	20.1	21	0	0	0	0	0	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	8	ok	37.5	38	0	0	0	0	1	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scroll	9	ok	36.9	38	0	0	0	1	1	0/25	scroll|1540
+real-full	electron	covered	scroll	uia-scrollitem	0	ok	29.5	30	0	0	0	1	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	1	ok	19.7	20	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	2	ok	20.0	21	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	3	ok	19.5	20	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	4	ok	23.7	24	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	5	ok	24.4	24	0	0	0	0	0	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	6	ok	21.1	21	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	7	ok	44.5	45	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	8	ok	20.9	21	0	0	0	1	1	0/25	scroll|2348
+real-full	electron	covered	scroll	uia-scrollitem	9	ok	21.3	22	0	0	0	1	1	0/25	scroll|2348
+real-full	electron	min	read	uia	0	ok	74.6		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	1	ok	74.4		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	2	ok	98.8		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	3	ok	100.3		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	4	ok	73.4		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	5	ok	90.5		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	6	ok	74.0		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	7	ok	81.5		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	8	ok	80.8		0	0	0	0	0		219 elements
+real-full	electron	min	read	uia	9	ok	78.5		0	0	0	0	0		219 elements
+real-full	electron	min	picture	printwindow	0	fail	7.5		0	0	0	0	0		want 103050 got ffffffff 160x28
+real-full	electron	min	picture	printwindow	1	fail	7.3		0	0	0	0	0		want 1b4d57 got ffffffff 160x28
+real-full	electron	min	picture	printwindow	2	fail	8.3		0	0	0	0	0		want 266a5e got ffffffff 160x28
+real-full	electron	min	picture	printwindow	3	fail	5.7		0	0	0	0	0		want 318765 got ffffffff 160x28
+real-full	electron	min	picture	printwindow	4	fail	19.2		0	0	0	0	0		want 3ca46c got ffffffff 160x28
+real-full	electron	min	picture	printwindow	5	fail	17.2		0	0	0	0	0		want 47c173 got ffffffff 160x28
+real-full	electron	min	picture	printwindow	6	fail	17.8		0	0	0	0	0		want 52de7a got ffffffff 160x28
+real-full	electron	min	picture	printwindow	7	fail	17.2		0	0	0	0	0		want 5dfb81 got ffffffff 160x28
+real-full	electron	min	picture	printwindow	8	fail	14.0		0	0	0	0	0		want 691888 got ffffffff 160x28
+real-full	electron	min	picture	printwindow	9	fail	14.5		0	0	0	0	0		want 74358f got ffffffff 160x28
+real-full	electron	min	picture	wgc	0	fail	1013.3		0	0	0	0	0		want 103050 got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	1	fail	1018.5		0	0	0	0	0		want 1b4d57 got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	2	fail	1012.6		0	0	0	0	0		want 266a5e got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	3	fail	1024.8		0	0	0	0	0		want 318765 got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	4	fail	1014.8		0	0	0	0	0		want 3ca46c got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	5	fail	1020.9		0	0	0	0	0		want 47c173 got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	6	fail	1010.7		0	0	0	0	0		want 52de7a got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	7	fail	1030.4		0	0	0	0	0		want 5dfb81 got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	8	fail	1023.1		0	0	0	0	0		want 691888 got ffffffff Exception no frame in 1 s
+real-full	electron	min	picture	wgc	9	fail	1012.2		0	0	0	0	0		want 74358f got ffffffff Exception no frame in 1 s
+real-full	electron	min	click	uia-invoke	0	ok	52.8	54	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	1	ok	49.7	51	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	2	ok	52.3	53	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	3	ok	50.6	52	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	4	ok	35.6	36	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	5	ok	78.2	79	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	6	ok	35.6	37	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	7	ok	41.3	42	0	0	0	1	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	8	ok	42.3	43	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	click	uia-invoke	9	ok	56.5	58	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	min	set	uia-value	0	ok	35.5	37	0	0	0	0	1	0/25	field|ta100
+real-full	electron	min	set	uia-value	1	ok	21.3	22	0	0	0	0	0	0/25	field|tb101
+real-full	electron	min	set	uia-value	2	ok	32.1	33	0	0	0	0	0	0/25	field|tc102
+real-full	electron	min	set	uia-value	3	ok	24.8	26	0	0	0	0	1	0/25	field|td103
+real-full	electron	min	set	uia-value	4	ok	31.7	34	0	0	0	0	1	0/25	field|te104
+real-full	electron	min	set	uia-value	5	ok	22.4	24	0	0	0	0	1	0/25	field|tf105
+real-full	electron	min	set	uia-value	6	ok	58.8	59	0	0	0	0	1	0/25	field|tg106
+real-full	electron	min	set	uia-value	7	ok	117.8	121	0	0	0	0	1	0/25	field|th107
+real-full	electron	min	set	uia-value	8	ok	90.3	92	0	0	0	0	1	0/25	field|ti108
+real-full	electron	min	set	uia-value	9	ok	72.3	73	0	0	0	1	1	0/25	field|tj109
+real-full	electron	min	type	uia-value	0	fail	25.5		0	0	0	0	1	0/25	saw: ack|806
+real-full	electron	min	type	uia-value	1	fail	27.3		0	0	0	0	0	0/25	saw: ack|808
+real-full	electron	min	type	uia-value	2	fail	29.3		0	0	0	0	1	0/25	saw: ack|810
+real-full	electron	min	type	uia-value	3	fail	31.9		0	1	0	0	1	0/25	saw: ack|812
+real-full	electron	min	type	uia-value	4	fail	45.0		0	1	0	0	1	0/25	saw: ack|814
+real-full	electron	min	type	uia-value	5	fail	130.8		0	0	0	1	1	0/25	saw: ack|816
+real-full	electron	min	type	uia-value	6	fail	36.9		0	0	0	0	1	0/25	saw: ack|818
+real-full	electron	min	type	uia-value	7	fail	69.2		0	0	0	0	1	0/25	saw: ack|820
+real-full	electron	min	type	uia-value	8	fail	135.3		0	0	0	1	1	0/25	saw: ack|822
+real-full	electron	min	type	uia-value	9	fail	123.4		0	0	0	1	1	0/25	saw: ack|824
+real-full	electron	min	type	uia-legacy-value	0	fail	142.8		0	0	0	0	1	0/25	saw: ack|826
+real-full	electron	min	type	uia-legacy-value	1	fail	33.8		0	0	0	0	1	0/25	saw: ack|828
+real-full	electron	min	type	uia-legacy-value	2	fail	123.2		0	0	0	0	1	0/25	saw: ack|830
+real-full	electron	min	type	uia-legacy-value	3	fail	30.8		0	0	0	0	1	0/25	saw: ack|832
+real-full	electron	min	type	uia-legacy-value	4	fail	29.3		0	0	0	0	1	0/25	saw: ack|834
+real-full	electron	min	type	uia-legacy-value	5	fail	37.1		0	0	0	0	1	0/25	saw: ack|836
+real-full	electron	min	type	uia-legacy-value	6	fail	110.1		0	0	0	1	1	0/25	saw: ack|838
+real-full	electron	min	type	uia-legacy-value	7	fail	32.7		0	0	0	1	1	0/25	saw: ack|840
+real-full	electron	min	type	uia-legacy-value	8	fail	29.0		0	0	0	0	1	0/25	saw: ack|842
+real-full	electron	min	type	uia-legacy-value	9	fail	33.4		0	0	0	0	1	0/25	saw: ack|844
+real-full	electron	min	ctrl+a	uia-textrange	0	fail	33.6		0	0	0	0	1	0/25	saw: ack|846
+real-full	electron	min	ctrl+a	uia-textrange	1	fail	24.0		0	0	0	0	1	0/25	saw: ack|848
+real-full	electron	min	ctrl+a	uia-textrange	2	fail	111.3		0	0	0	1	1	0/25	saw: ack|850
+real-full	electron	min	ctrl+a	uia-textrange	3	ok	180.8	182	0	0	0	0	1	0/25	selall|rich
+real-full	electron	min	ctrl+a	uia-textrange	4	fail	112.4		0	0	0	0	1	0/25	saw: ack|853
+real-full	electron	min	ctrl+a	uia-textrange	5	fail	155.2		0	0	0	0	1	0/25	saw: ack|855
+real-full	electron	min	ctrl+a	uia-textrange	6	fail	108.1		0	1	0	0	1	0/25	saw: ack|857
+real-full	electron	min	ctrl+a	uia-textrange	7	fail	64.8		0	0	0	0	1	0/25	saw: ack|859
+real-full	electron	min	ctrl+a	uia-textrange	8	fail	170.4		0	0	0	0	1	0/25	saw: ack|861
+real-full	electron	min	ctrl+a	uia-textrange	9	fail	25.0		0	0	0	0	0	0/25	saw: ack|863
+real-full	electron	min	toggle	uia-toggle	0	ok	28.3	31	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	1	ok	51.1	52	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	2	ok	28.9	32	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	3	ok	51.6	53	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	4	ok	30.2	31	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	5	ok	29.2	31	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	6	ok	35.4	36	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	7	ok	29.1	31	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	8	ok	27.3	28	0	0	0	0	0	0/25	check|true
+real-full	electron	min	toggle	uia-toggle	9	ok	52.9	56	0	0	0	0	0	0/25	check|true
+real-full	electron	min	select	uia-item	0	refused	26.7		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	electron	min	select	uia-value	0	fail	27.3		0	0	0	0	0	0/25	saw: ack|876
+real-full	electron	min	select	uia-value	1	fail	27.5		0	0	0	0	0	0/25	saw: ack|878
+real-full	electron	min	select	uia-value	2	fail	27.5		0	0	0	0	0	0/25	saw: ack|880
+real-full	electron	min	select	uia-value	3	fail	34.3		0	0	0	0	1	0/25	saw: ack|882
+real-full	electron	min	select	uia-value	4	fail	30.0		0	0	0	0	1	0/25	saw: ack|884
+real-full	electron	min	select	uia-value	5	fail	52.0		0	0	0	0	1	0/25	saw: ack|886
+real-full	electron	min	select	uia-value	6	fail	42.8		0	0	0	0	1	0/25	saw: ack|888
+real-full	electron	min	select	uia-value	7	fail	27.5		0	0	0	0	1	0/25	saw: ack|890
+real-full	electron	min	select	uia-value	8	fail	43.3		0	0	0	0	1	0/25	saw: ack|892
+real-full	electron	min	select	uia-value	9	fail	36.8		0	0	0	0	0	0/25	saw: ack|894
+real-full	electron	min	select	uia-expand+item	0	refused	219.7		0	0	0	0	1	0/25	element not in tree: Beta
+real-full	electron	min	scroll	uia-scroll	0	ok	27.5	302	0	0	0	0	1	0/25	scroll|1540
+real-full	electron	min	scroll	uia-scroll	1	ok	47.8		0	0	0	0	1	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scroll	2	ok	28.3		0	0	0	0	1	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scroll	3	ok	29.9		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scroll	4	ok	33.8	153	0	0	0	0	0	0/25	scroll|1540
+real-full	electron	min	scroll	uia-scroll	5	ok	27.9		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scroll	6	ok	26.5		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scroll	7	ok	28.6		0	0	0	0	1	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scroll	8	ok	35.4	139	0	0	0	0	0	0/25	scroll|1540
+real-full	electron	min	scroll	uia-scroll	9	ok	39.8		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	min	scroll	uia-scrollitem	0	ok	23.4		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	1	ok	23.6		0	0	0	0	1	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	2	ok	30.7	124	0	0	0	0	1	0/25	scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	3	ok	24.6		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	4	ok	21.5		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	5	ok	26.6		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	6	ok	23.8	179	0	0	0	0	0	0/25	scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	7	ok	25.2		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	8	ok	24.8		0	0	0	0	1	0/25	state only, no event: scroll|2348
+real-full	electron	min	scroll	uia-scrollitem	9	ok	24.4	79	0	0	0	0	0	0/25	scroll|2348
+real-full	electron	min	reveal	behind+minimise	0	fail	461.1		0	0	0	0	1	0/25	restored: rank 50 of 52, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	1	fail	456.1		0	0	0	0	1	0/25	restored: rank 50 of 52, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	2	fail	458.9		0	1	0	0	1	0/25	restored: rank 50 of 52, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	3	fail	446.9		0	1	0	0	1	0/25	restored: rank 50 of 52, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	4	fail	463.7		0	0	0	0	1	0/25	restored: rank 48 of 50, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	5	fail	444.1		0	0	0	0	1	0/25	restored: rank 48 of 50, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	6	fail	432.8		0	0	0	0	1	0/25	restored: rank 48 of 50, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	7	fail	475.2		0	0	0	0	1	0/25	restored: rank 48 of 50, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	8	fail	429.8		0	0	0	0	1	0/25	restored: rank 48 of 50, pixel 74358f
+real-full	electron	min	reveal	behind+minimise	9	fail	459.2		0	0	0	0	1	0/25	restored: rank 49 of 51, pixel 74358f
+real-full	electron	front	read	uia	0	ok	99.6		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	1	ok	79.5		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	2	ok	73.0		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	3	ok	100.2		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	4	ok	81.9		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	5	ok	70.2		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	6	ok	78.8		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	7	ok	68.5		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	8	ok	75.1		0	0	0	0	0		219 elements
+real-full	electron	front	read	uia	9	ok	79.3		0	0	0	0	0		219 elements
+real-full	electron	front	picture	printwindow	0	fail	11.7		0	0	0	0	0		want 103050 got 74358f 460x640
+real-full	electron	front	picture	printwindow	1	fail	14.8		0	0	0	0	0		want 1b4d57 got 74358f 460x640
+real-full	electron	front	picture	printwindow	2	fail	14.8		0	0	0	0	0		want 266a5e got 74358f 460x640
+real-full	electron	front	picture	printwindow	3	fail	9.3		0	0	0	0	0		want 318765 got 74358f 460x640
+real-full	electron	front	picture	printwindow	4	fail	18.5		0	0	0	0	0		want 3ca46c got 74358f 460x640
+real-full	electron	front	picture	printwindow	5	fail	12.5		0	0	0	0	0		want 47c173 got 74358f 460x640
+real-full	electron	front	picture	printwindow	6	fail	19.2		0	0	0	0	0		want 52de7a got 74358f 460x640
+real-full	electron	front	picture	printwindow	7	fail	21.8		0	0	0	0	0		want 5dfb81 got 74358f 460x640
+real-full	electron	front	picture	printwindow	8	fail	14.7		0	0	0	0	0		want 691888 got 74358f 460x640
+real-full	electron	front	picture	printwindow	9	ok	20.3		0	0	0	0	0		460x640
+real-full	electron	front	picture	wgc	0	fail	48.9		0	0	0	0	0		want 103050 got 74358f 446x633
+real-full	electron	front	picture	wgc	1	fail	30.8		0	0	0	0	0		want 1b4d57 got 74358f 446x633
+real-full	electron	front	picture	wgc	2	fail	31.7		0	0	0	0	0		want 266a5e got 74358f 446x633
+real-full	electron	front	picture	wgc	3	fail	31.0		0	0	0	0	0		want 318765 got 74358f 446x633
+real-full	electron	front	picture	wgc	4	fail	31.6		0	0	0	0	0		want 3ca46c got 74358f 446x633
+real-full	electron	front	picture	wgc	5	fail	48.6		0	0	0	0	0		want 47c173 got 74358f 446x633
+real-full	electron	front	picture	wgc	6	fail	58.2		0	0	0	0	0		want 52de7a got 74358f 446x633
+real-full	electron	front	picture	wgc	7	fail	74.3		0	0	0	0	0		want 5dfb81 got 74358f 446x633
+real-full	electron	front	picture	wgc	8	fail	49.8		0	0	0	0	0		want 691888 got 74358f 446x633
+real-full	electron	front	picture	wgc	9	ok	55.4		0	0	0	0	0		446x633
+real-full	electron	front	click	uia-invoke	0	ok	41.5		0	0	0	1	1	0/25	state only, no event: click|btn trusted=true
+real-full	electron	front	click	uia-invoke	1	ok	33.0	39	0	0	0	0	0	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	2	ok	38.4	67	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	3	ok	23.8	30	0	0	0	0	0	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	4	ok	65.1	67	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	5	ok	79.1	84	0	0	0	1	1	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	6	ok	27.3	29	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	7	ok	25.6	27	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	8	ok	28.5	49	0	0	0	0	0	0/25	click|btn trusted=true
+real-full	electron	front	click	uia-invoke	9	ok	23.7	24	0	0	0	0	1	0/25	click|btn trusted=true
+real-full	electron	front	set	uia-value	0	ok	28.4	30	0	0	0	0	1	0/25	field|ta100
+real-full	electron	front	set	uia-value	1	ok	26.5	28	0	0	0	0	1	0/25	field|tb101
+real-full	electron	front	set	uia-value	2	ok	27.7	29	0	0	0	0	1	0/25	field|tc102
+real-full	electron	front	set	uia-value	3	ok	34.4	36	0	0	0	0	0	0/25	field|td103
+real-full	electron	front	set	uia-value	4	ok	34.9	44	0	0	0	0	1	0/25	field|te104
+real-full	electron	front	set	uia-value	5	ok	29.5	34	0	0	0	0	1	0/25	field|tf105
+real-full	electron	front	set	uia-value	6	ok	26.2	27	0	0	0	0	1	0/25	field|tg106
+real-full	electron	front	set	uia-value	7	ok	24.8	42	0	0	0	0	0	0/25	field|th107
+real-full	electron	front	set	uia-value	8	ok	27.8	29	0	0	0	0	1	0/25	field|ti108
+real-full	electron	front	set	uia-value	9	ok	35.9	37	0	0	0	0	1	0/25	field|tj109
+real-full	electron	front	type	uia-value	0	fail	26.5		0	0	0	0	1	0/25	saw: ack|992
+real-full	electron	front	type	uia-value	1	fail	32.3		0	0	0	0	1	0/25	saw: ack|994
+real-full	electron	front	type	uia-value	2	fail	33.4		0	0	0	0	1	0/25	saw: ack|996
+real-full	electron	front	type	uia-value	3	fail	29.9		0	0	0	0	1	0/25	saw: ack|998
+real-full	electron	front	type	uia-value	4	fail	24.1		0	0	0	0	1	0/25	saw: ack|1000
+real-full	electron	front	type	uia-value	5	fail	25.4		0	0	0	0	0	0/25	saw: ack|1002
+real-full	electron	front	type	uia-value	6	fail	25.6		0	0	0	0	1	0/25	saw: ack|1004
+real-full	electron	front	type	uia-value	7	fail	26.0		0	0	0	0	1	0/25	saw: ack|1006
+real-full	electron	front	type	uia-value	8	fail	52.9		0	0	0	0	1	0/25	saw: ack|1008
+real-full	electron	front	type	uia-value	9	fail	22.3		0	0	0	0	1	0/25	saw: ack|1010
+real-full	electron	front	type	uia-legacy-value	0	fail	22.5		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	1	fail	21.2		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	2	fail	23.3		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	3	fail	20.9		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	4	fail	34.8		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	5	fail	24.3		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	6	fail	23.6		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	7	fail	25.3		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	8	fail	20.2		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	type	uia-legacy-value	9	fail	21.6		0	0	0	0	1	0/25	COMException Exception from HRESULT: 0x80040200
+real-full	electron	front	ctrl+a	uia-textrange	0	fail	23.6		0	0	0	0	0	0/25	saw: ack|1032
+real-full	electron	front	ctrl+a	uia-textrange	1	fail	22.0		0	0	0	0	1	0/25	saw: ack|1034
+real-full	electron	front	ctrl+a	uia-textrange	2	fail	57.5		0	0	0	0	1	0/25	saw: ack|1036
+real-full	electron	front	ctrl+a	uia-textrange	3	fail	113.1		0	0	0	0	1	0/25	saw: ack|1038
+real-full	electron	front	ctrl+a	uia-textrange	4	fail	51.5		0	0	0	0	1	0/25	saw: ack|1040
+real-full	electron	front	ctrl+a	uia-textrange	5	fail	32.4		0	0	0	0	1	0/25	saw: ack|1042
+real-full	electron	front	ctrl+a	uia-textrange	6	fail	31.7		0	0	0	0	1	0/25	saw: ack|1044
+real-full	electron	front	ctrl+a	uia-textrange	7	fail	23.6		0	0	0	0	1	0/25	saw: ack|1046
+real-full	electron	front	ctrl+a	uia-textrange	8	fail	28.6		0	0	0	0	1	0/25	saw: ack|1048
+real-full	electron	front	ctrl+a	uia-textrange	9	fail	28.4		0	0	0	0	1	0/25	saw: ack|1050
+real-full	electron	front	toggle	uia-toggle	0	ok	44.7	50	0	0	0	0	0	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	1	ok	39.0	41	0	0	0	0	1	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	2	ok	48.2	61	0	0	0	0	0	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	3	ok	38.4	41	0	0	0	0	0	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	4	ok	32.2	34	0	0	0	0	0	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	5	ok	31.0	32	0	0	0	0	0	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	6	ok	32.5	34	0	0	0	0	1	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	7	ok	24.0	26	0	0	0	0	1	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	8	ok	25.9	26	0	0	0	0	0	0/25	check|true
+real-full	electron	front	toggle	uia-toggle	9	ok	29.8	31	0	0	0	0	1	0/25	check|true
+real-full	electron	front	select	uia-item	0	refused	18.5		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	electron	front	select	uia-value	0	fail	22.4		0	0	0	0	1	0/25	saw: ack|1063
+real-full	electron	front	select	uia-value	1	fail	23.6		0	0	0	0	1	0/25	saw: ack|1065
+real-full	electron	front	select	uia-value	2	fail	28.4		0	0	0	0	1	0/25	saw: ack|1067
+real-full	electron	front	select	uia-value	3	fail	18.9		0	0	0	0	1	0/25	saw: ack|1069
+real-full	electron	front	select	uia-value	4	fail	23.7		0	0	0	0	1	0/25	saw: ack|1071
+real-full	electron	front	select	uia-value	5	fail	20.7		0	0	0	0	1	0/25	saw: ack|1073
+real-full	electron	front	select	uia-value	6	fail	24.1		0	0	0	0	0	0/25	saw: ack|1075
+real-full	electron	front	select	uia-value	7	fail	20.3		0	0	0	0	0	0/25	saw: ack|1077
+real-full	electron	front	select	uia-value	8	fail	19.9		0	0	0	0	0	0/25	saw: ack|1079
+real-full	electron	front	select	uia-value	9	fail	21.7		0	0	0	0	0	0/25	saw: ack|1081
+real-full	electron	front	select	uia-expand+item	0	refused	178.0		0	0	0	0	0	0/25	element not in tree: Beta
+real-full	electron	front	scroll	uia-scroll	0	ok	25.3		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	1	ok	21.0		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	2	ok	17.7		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	3	ok	18.2		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	4	ok	18.9		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	5	ok	20.3		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	6	ok	19.4		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	7	ok	20.3		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	8	ok	28.0		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scroll	9	ok	22.2		0	0	0	0	0	0/25	state only, no event: scroll|1540
+real-full	electron	front	scroll	uia-scrollitem	0	ok	24.5		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	1	ok	24.8		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	2	ok	32.7		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	3	ok	36.4		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	4	ok	28.3		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	5	ok	39.0		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	6	ok	24.7		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	7	ok	22.2		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	8	ok	27.8		0	0	0	0	0	0/25	state only, no event: scroll|2348
+real-full	electron	front	scroll	uia-scrollitem	9	ok	24.0		0	0	0	0	0	0/25	state only, no event: scroll|2348
