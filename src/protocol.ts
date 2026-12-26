@@ -1,0 +1,138 @@
+// What goes over the pipe to the native helper: one JSON per line each way. Nothing here is specific to one system,
+// so that a helper for another one can answer the same requests.
+
+export const PROTOCOL = 1;
+
+/** Names one window for as long as it lives. All three must match, because systems use ids again. */
+export interface WindowKey {
+  id: string;
+  pid: number;
+  started: string;
+}
+
+export interface WindowInfo extends WindowKey {
+  /** Full path of the program, empty when the system does not tell. */
+  program: string;
+  /** The file name the maker gave the program; shows a renamed copy. */
+  originalName: string;
+  title: string;
+  kind: "normal" | "terminal" | "credentials";
+  /** Runs with more rights than the user's ordinary programs. */
+  elevated: boolean;
+  minimised: boolean;
+  /** No part of it can be seen. */
+  hidden: boolean;
+  /** Its engine may stop updating while it is hidden, so that what is read can be old. */
+  pausesWhenHidden: boolean;
+}
+
+/** What the helper found can be done with an element. */
+export type Ability = "press" | "set" | "check" | "select" | "expand" | "scroll" | "show" | "key";
+
+/** One control, in reading order. */
+export interface TreeNode {
+  /** Names the element for as long as it is in the window; never given out twice by one helper. */
+  n: number;
+  depth: number;
+  role: string;
+  name: string;
+  id?: string;
+  /** Never there for a password field. */
+  value?: string;
+  password?: boolean;
+  disabled?: boolean;
+  offscreen?: boolean;
+  checked?: "on" | "off" | "mixed";
+  selected?: boolean;
+  expanded?: boolean;
+  /** Text put in here would show, but the program would not learn of it. */
+  richText?: boolean;
+  /** Opening it would draw a list over the user's windows. */
+  dropdown?: boolean;
+  can: Ability[];
+}
+
+export interface Tree {
+  nodes: TreeNode[];
+  /** There was more than the helper gives out. */
+  cut: boolean;
+  /** The program has not described its content yet. An engine that pauses out of sight does so when it is first seen. */
+  undescribed: boolean;
+  minimised: boolean;
+}
+
+export interface ActRequest {
+  window: WindowKey;
+  node: number;
+  /** The helper refuses when the element is no longer this. */
+  expect: { role: string; name: string };
+  do: "press" | "set" | "check" | "select" | "expand" | "collapse" | "scroll" | "show" | "key";
+  value?: string;
+  /** How long to wait for the wanted state, in ms. */
+  settle: number;
+}
+
+export interface ActResult {
+  method: string;
+  /** The wanted state was read back. Always false for `press` and `key`, which have none. */
+  reached: boolean;
+  /** It was so before, and nothing was sent. */
+  already: boolean;
+  /** The text shows, but the program was not told that it changed. */
+  unheard: boolean;
+  cameToFront: boolean;
+  before?: string;
+  after?: string;
+  ms: number;
+}
+
+export interface Picture {
+  /** Base64. */
+  png: string;
+  width: number;
+  height: number;
+}
+
+/** The requests, with what each takes and gives. */
+export interface Requests {
+  hello: { in: Record<never, never>; out: { protocol: number; platform: string } };
+  windows: { in: Record<never, never>; out: WindowInfo[] };
+  tree: { in: { window: WindowKey }; out: Tree };
+  act: { in: ActRequest; out: ActResult };
+  picture: { in: { window: WindowKey; maxSide: number }; out: Picture };
+}
+export type Op = keyof Requests;
+
+/** Why the helper did not do it. `timeout` and `lost` are given by this side of the pipe. */
+export type HelperCode =
+  | "gone"
+  | "changed"
+  | "disabled"
+  | "password"
+  | "unavailable"
+  | "dropdown"
+  | "no_option"
+  | "elevated"
+  | "bad_request"
+  | "internal"
+  | "timeout"
+  | "lost";
+
+/** A request that failed. `sent` is false only when the program certainly was not touched. */
+export class HelperError extends Error {
+  constructor(
+    readonly code: HelperCode,
+    message: string,
+    readonly sent: boolean,
+  ) {
+    super(message);
+  }
+}
+
+/** The helper as the rest of deskhand sees it. Tests put a fake in its place. */
+export interface Helper {
+  request<K extends Op>(op: K, input: Requests[K]["in"]): Promise<Requests[K]["out"]>;
+  /** Grows by one with every new helper process; element numbers count within one of them. */
+  readonly generation: number;
+  close(): void;
+}
