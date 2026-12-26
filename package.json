@@ -1,0 +1,22 @@
+{
+  "name": "deskhand",
+  "version": "0.1.0",
+  "description": "A hand on the desktop for local agents: background actions on Windows programs, each with an honest report.",
+  "private": true,
+  "type": "module",
+  "bin": { "deskhand": "dist/main.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p . && node scripts/build-helper.mjs",
+    "check": "biome check && npm run build",
+    "format": "biome format --write",
+    "test": "npm run build && node --test --test-timeout=30000 \"test/*.test.mjs\"",
+    "test:native": "npm run build && node scripts/test-native.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "^22.13.0",
+    "typescript": "~5.6.2"
+  },
+  "engines": { "node": ">=22.13" }
+}
