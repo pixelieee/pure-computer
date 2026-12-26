@@ -1,0 +1,90 @@
+// The commands the user types: allow, deny or forget a program, see the list and the windows, or serve MCP.
+import { existsSync, realpathSync } from "node:fs";
+import { isAbsolute } from "node:path/win32";
+import type { Hand } from "./hand.js";
+import { isBrowser, type Level, programKey, refusedProgram } from "./programs.js";
+import { windowsReport } from "./report.js";
+import { readPermissions, writePermissions } from "./settings.js";
+
+export interface CliContext {
+  file: string;
+  print(text: string): void;
+  /** Asks the person at the terminal. Undefined when nobody is there: then nothing can be allowed. */
+  ask?(question: string): Promise<string>;
+  hand(): Hand;
+  serve(hand: Hand): Promise<void>;
+}
+
+const HELP = `deskhand: background work in the user's desktop programs, for local agents
+
+  deskhand windows              open windows and what is allowed in them
+  deskhand allow <path>         let agents look at a program and act in it
+  deskhand allow <path> --look  let agents look at it only
+  deskhand deny <path>          never, even if something asks for it
+  deskhand forget <path>        take it off the list
+  deskhand list                 the list
+  deskhand mcp                  serve the four tools to an MCP client on stdin and stdout
+
+<path> is the full path of the program, as \`deskhand windows\` shows it.`;
+
+/** Runs one command and gives the exit code. */
+export async function runCli(args: readonly string[], context: CliContext): Promise<number> {
+  const [command = "help", ...rest] = args;
+  const { file, print } = context;
+  const fail = (message: string) => {
+    print(`error: ${message}`);
+    return 1;
+  };
+  switch (command) {
+    case "help":
+    case "--help":
+      print(HELP);
+      return 0;
+    case "mcp":
+    case "windows": {
+      if (rest.length) return fail(`\`${command}\` takes no arguments.`);
+      const hand = context.hand();
+      try {
+        if (command === "mcp") await context.serve(hand);
+        else print(windowsReport(await hand.windows()));
+      } finally {
+        hand.close();
+      }
+      return 0;
+    }
+    case "list": {
+      const list = readPermissions(file);
+      print(list.size ? [...list].map(([path, level]) => `${level.padEnd(5)} ${path}`).join("\n") : "No program is allowed yet.");
+      return 0;
+    }
+    case "allow":
+    case "deny":
+    case "forget": {
+      const look = command === "allow" && rest.includes("--look");
+      const paths = rest.filter((word) => !(look && word === "--look"));
+      if (paths.length !== 1 || paths[0]!.startsWith("--")) return fail(`Give one program: deskhand ${command} "<path>"`);
+      let path = paths[0]!;
+      if (!isAbsolute(path)) return fail("Give the full path of the program, not only its name.");
+      if (command !== "forget" && !existsSync(path)) return fail("There is no such program.");
+      if (existsSync(path)) path = realpathSync.native(path);
+      const list = readPermissions(file);
+      if (command === "allow") {
+        const refused = refusedProgram(path);
+        if (refused) return fail(`This cannot be allowed: ${refused}.`);
+        const level: Level = look || isBrowser(path) ? "look" : "act";
+        if (!context.ask) return fail("Only a person at a terminal can allow a program.");
+        const what = level === "look" ? "read the windows of" : "read the windows of, and act in,";
+        const answer = await context.ask(`Agents will be able to ${what}\n  ${path}\nType yes to allow it: `);
+        if (answer.trim().toLowerCase() !== "yes") return fail("Not allowed. Nothing was changed.");
+        list.set(programKey(path), level);
+        if (!look && level === "look") print("This is a browser: agents can only look at it. Use webhand to act on web pages.");
+      } else if (command === "deny") list.set(programKey(path), "never");
+      else if (!list.delete(programKey(path))) return fail("This program is not on the list.");
+      writePermissions(file, list);
+      print(`${command === "forget" ? "off the list" : list.get(programKey(path))}: ${path}`);
+      return 0;
+    }
+    default:
+      return fail(`Unknown command ${JSON.stringify(command)}. See \`deskhand help\`.`);
+  }
+}
