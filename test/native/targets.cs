@@ -1,0 +1,118 @@
+// WinForms and WPF test windows, and the plain window that covers them. They log what they themselves received, so
+// that a test does not have to believe deskhand's own report. They open on the test desktop only.
+//   targets.exe winforms|wpf|cover <outDir> <x,y,w,h>
+//   targets.exe desktop                        prints the name of the desktop it runs on
+//   targets.exe place <pid> top|bottom|min|active  moves, minimises or activates a window of one of these programs
+//   targets.exe active <pid>                   prints whether that program's window has been activated
+using System; using System.IO; using System.Linq; using System.Runtime.InteropServices; using System.Windows.Forms;
+using W = System.Windows; using WC = System.Windows.Controls; using WM = System.Windows.Media;
+static class T {
+  static string log, cmd, last = "";
+  static readonly DateTime E0 = new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc);
+  public static void Log(string n, object d) {
+    var s = (long)(DateTime.UtcNow - E0).TotalMilliseconds + "|" + n + "|" + (d == null ? "" : d.ToString()).Replace("\r","~").Replace("\n","~").Replace("|","~") + "\n";
+    using (var f = new FileStream(log, FileMode.Append, FileAccess.Write, FileShare.ReadWrite)) { var b = System.Text.Encoding.UTF8.GetBytes(s); f.Write(b,0,b.Length); }
+  }
+  public static string[] Cmd() {
+    try { using (var f = new FileStream(cmd, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) using (var r = new StreamReader(f)) {
+      var c = r.ReadToEnd(); if (c == last || !c.EndsWith(";")) return null; last = c; return c.TrimEnd(';').Split(' '); } } catch (IOException) { return null; }
+  }
+  [DllImport("user32")] static extern IntPtr GetThreadDesktop(int t); [DllImport("kernel32")] static extern int GetCurrentThreadId(); [DllImport("user32", CharSet=CharSet.Unicode)] static extern bool GetUserObjectInformation(IntPtr h, int i, System.Text.StringBuilder s, int n, out int need);
+  delegate bool EnumP(IntPtr h, IntPtr l); [DllImport("user32")] static extern bool EnumWindows(EnumP p, IntPtr l); [DllImport("user32")] static extern int GetWindowThreadProcessId(IntPtr h, out int pid); [DllImport("user32")] static extern bool IsWindowVisible(IntPtr h); [DllImport("user32", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+  [DllImport("user32")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int hh, int f); [DllImport("user32")] static extern IntPtr SetActiveWindow(IntPtr h); [DllImport("user32")] static extern bool AttachThreadInput(int a, int b, bool on); [DllImport("user32")] static extern bool ShowWindow(IntPtr h, int c);
+  [StructLayout(LayoutKind.Sequential)] struct Gui { public int size, flags; public IntPtr active, focus, capture, menu, move, caret; public int l, t, r, b; } [DllImport("user32")] static extern bool GetGUIThreadInfo(int t, ref Gui g);
+  static string Desktop() { var s = new System.Text.StringBuilder(256); int n; GetUserObjectInformation(GetThreadDesktop(GetCurrentThreadId()), 2, s, 512, out n); return s.ToString(); }
+  static IntPtr Top(int pid) { var found = IntPtr.Zero; EnumWindows((h, x) => { int p; GetWindowThreadProcessId(h, out p); var c = new System.Text.StringBuilder(128); GetClassName(h, c, 128); if (p != pid || !IsWindowVisible(h) || !new[] { "Chrome_WidgetWin", "HwndWrapper", "WindowsForms" }.Any(c.ToString().StartsWith)) return true; found = h; return false; }, IntPtr.Zero); return found; }
+  [STAThread] static int Main(string[] a) {
+    if (a[0] == "desktop") { Console.WriteLine(Desktop()); return 0; }
+    if (Desktop() != "deskhand-test") { Console.WriteLine("not on the test desktop"); return 1; }
+    if (a[0] == "place") { var h = Top(int.Parse(a[1])); if (a[2] == "active") { int p, me = GetCurrentThreadId(), its = GetWindowThreadProcessId(h, out p); AttachThreadInput(me, its, true); SetActiveWindow(h); AttachThreadInput(me, its, false); } else if (a[2] == "min") ShowWindow(h, 7); else { ShowWindow(h, 4); SetWindowPos(h, (IntPtr)(a[2] == "bottom" ? 1 : 0), 0, 0, 0, 0, 0x13); } return 0; }
+    if (a[0] == "active") { int p; var g = new Gui(); g.size = Marshal.SizeOf(g); GetGUIThreadInfo(GetWindowThreadProcessId(Top(int.Parse(a[1])), out p), ref g); Console.WriteLine(g.active != IntPtr.Zero ? "yes" : "no"); return 0; }
+    log = Path.Combine(a[1], a[0] + ".log"); cmd = Path.Combine(a[1], a[0] + ".cmd");
+    var b = a[2].Split(',').Select(int.Parse).ToArray();
+    if (a[0] == "wpf") { new WpfWin(b).Run(); return 0; }
+    Application.EnableVisualStyles();
+    Application.Run(a[0] == "cover" ? (Form)new Quiet { Text = "deskhand-test cover", BackColor = System.Drawing.Color.DarkSlateBlue, StartPosition = FormStartPosition.Manual, Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]) } : new WinF(b));
+    return 0;
+  }
+}
+class Quiet : Form {
+  protected override bool ShowWithoutActivation { get { return true; } }
+  protected override CreateParams CreateParams { get { var c = base.CreateParams; c.ExStyle |= 0x80; return c; } } // tool window: no taskbar button
+}
+class WinF : Quiet {
+  public WinF(int[] b) {
+    Text = "deskhand-test winforms"; StartPosition = FormStartPosition.Manual; Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]);
+    var strip = new Panel { Bounds = R(0,0,600,60), BackColor = System.Drawing.Color.Gray }; int presses = 0; var said = new Label { Text = "Pressed 0 times", Bounds = R(215,75,200,20) }; Controls.Add(said);
+    var btn = new Button { Text = "Press me", Bounds = R(8,70,200,28) };
+    var field = new TextBox { AccessibleName = "Text field", Bounds = R(8,105,300,24), Text = "seed" };
+    var rich = new RichTextBox { AccessibleName = "Rich box", Bounds = R(8,135,400,60), Text = "seed rich" };
+    var check = new CheckBox { Text = "Check me", Bounds = R(8,200,200,24) };
+    var pick = new ComboBox { AccessibleName = "Pick one", Bounds = R(8,230,200,24), DropDownStyle = ComboBoxStyle.DropDownList };
+    pick.Items.AddRange(new object[] { "Alpha","Beta","Gamma" }); pick.SelectedIndex = 0;
+    var list = new ListBox { AccessibleName = "Scroll area", Bounds = R(8,265,400,120) };
+    for (int i = 0; i < 200; i++) list.Items.Add("Row " + i);
+    var secret = new TextBox { AccessibleName = "Password", UseSystemPasswordChar = true, Text = "hunter2", Bounds = R(8,390,200,24) };
+    var remove = new Button { Text = "Delete all", Bounds = R(215,390,90,28) }; var ask = new Button { Text = "Open dialog", Bounds = R(310,390,100,28) }; var dead = new Button { Text = "Cannot press", Enabled = false, Bounds = R(8,425,120,28) };
+    Controls.AddRange(new Control[] { strip, btn, field, rich, check, pick, list, secret, remove, ask, dead });
+    remove.Click += delegate { T.Log("deleted", 1); }; secret.TextChanged += delegate { T.Log("secret", 1); };
+    ask.Click += delegate { var d = new Quiet { Text = "Really remove it?", Bounds = new System.Drawing.Rectangle(Left + 40, Top + 80, 260, 140), StartPosition = FormStartPosition.Manual }; var ok = new Button { Text = "OK", Bounds = R(8,50,80,28), DialogResult = DialogResult.OK }; d.Controls.Add(new Label { Text = "Delete the file?", Bounds = R(8,10,200,20) }); d.Controls.Add(ok); T.Log("dialog", d.ShowDialog(this)); };
+    bool quiet = false; int top = 0; string sel = "";
+    btn.Click += delegate { T.Log("click","btn"); said.Text = "Pressed " + ++presses + " times"; };
+    field.TextChanged += delegate { if (!quiet) T.Log("field", field.Text); };
+    rich.TextChanged += delegate { if (!quiet) T.Log("rich", rich.Text); };
+    check.CheckedChanged += delegate { if (!quiet) T.Log("check", check.Checked); };
+    pick.DropDown += delegate { T.Log("dropdown", 1); };
+    pick.SelectedIndexChanged += delegate { if (!quiet) T.Log("pick", pick.Text); };
+    KeyEventHandler k = (s,e) => T.Log("key", e.KeyCode + (e.Control ? " ctrl" : "")); field.KeyDown += k; rich.KeyDown += k;
+    Activated += delegate { T.Log("winfocus",1); }; Deactivate += delegate { T.Log("winblur",1); };
+    Shown += delegate { T.Log("ready", System.Diagnostics.Process.GetCurrentProcess().Id); };
+    var t = new Timer { Interval = 15 }; t.Tick += delegate {
+      if (list.TopIndex != top) { top = list.TopIndex; if (!quiet) T.Log("scroll", top); }
+      var s = field.SelectionLength == field.TextLength && field.TextLength > 0 ? "field" : rich.SelectionLength >= rich.TextLength && rich.TextLength > 0 ? "rich" : "";
+      if (s != sel) { sel = s; if (s != "") T.Log("selall", s); }
+      var c = T.Cmd(); if (c == null) return; quiet = true;
+      if (c[1] == "reset") { field.Text = "seed"; rich.Text = "seed rich"; field.Select(0,0); rich.Select(0,0); check.Checked = false; pick.DroppedDown = false; pick.SelectedIndex = 0; list.TopIndex = 0; top = 0; sel = ""; }
+      else if (c[1] == "color") strip.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + c[2]);
+      quiet = false; T.Log("ack", c[0]); }; t.Start();
+  }
+  static System.Drawing.Rectangle R(int x,int y,int w,int h) { return new System.Drawing.Rectangle(x,y,w,h); }
+}
+class WpfWin {
+  readonly W.Window win = new W.Window();
+  public WpfWin(int[] b) {
+    win.Title = "deskhand-test wpf"; win.ShowActivated = false; win.ShowInTaskbar = false; win.WindowStartupLocation = W.WindowStartupLocation.Manual;
+    win.Left = b[0]; win.Top = b[1]; win.Width = b[2]; win.Height = b[3];
+    var p = new WC.StackPanel();
+    var strip = new WC.Border { Height = 60, Background = WM.Brushes.Gray };
+    var btn = new WC.Button { Content = "Press me" }; var secret = N(new WC.PasswordBox { Password = "hunter2" }, "Password"); secret.PasswordChanged += delegate { T.Log("secret", 1); }; var field = N(new WC.TextBox { Text = "seed" }, "Text field");
+    var rich = N(new WC.RichTextBox { Height = 60 }, "Rich box"); Func<string> rt = () => new W.Documents.TextRange(rich.Document.ContentStart, rich.Document.ContentEnd).Text;
+    rich.Document = new W.Documents.FlowDocument(new W.Documents.Paragraph(new W.Documents.Run("seed rich")));
+    var check = new WC.CheckBox { Content = "Check me" }; var pick = N(new WC.ComboBox(), "Pick one");
+    foreach (var s in new[] { "Alpha","Beta","Gamma" }) pick.Items.Add(new WC.ComboBoxItem { Content = s }); pick.SelectedIndex = 0;
+    var list = N(new WC.ListBox { Height = 120 }, "Scroll area"); for (int i = 0; i < 200; i++) list.Items.Add("Row " + i);
+    foreach (W.FrameworkElement e in new W.FrameworkElement[] { strip, btn, field, rich, check, pick, list, secret }) { if (e != strip) e.Margin = new W.Thickness(8,4,8,4); p.Children.Add(e); }
+    int presses = 0; var said = new WC.TextBlock { Text = "Pressed 0 times" }; p.Children.Add(said);
+    win.Content = p; bool quiet = false;
+    btn.Click += delegate { T.Log("click","btn"); said.Text = "Pressed " + ++presses + " times"; };
+    field.TextChanged += delegate { if (!quiet) T.Log("field", field.Text); };
+    rich.TextChanged += delegate { if (!quiet) T.Log("rich", rt()); };
+    W.RoutedEventHandler ch = delegate { if (!quiet) T.Log("check", check.IsChecked); }; check.Checked += ch; check.Unchecked += ch;
+    pick.DropDownOpened += delegate { T.Log("dropdown", 1); };
+    pick.SelectionChanged += delegate { if (!quiet) T.Log("pick", ((WC.ComboBoxItem)pick.SelectedItem).Content); };
+    list.AddHandler(WC.ScrollViewer.ScrollChangedEvent, new WC.ScrollChangedEventHandler((s,e) => { if (!quiet && e.VerticalChange != 0) T.Log("scroll", e.VerticalOffset); }));
+    win.PreviewKeyDown += (s,e) => T.Log("key", e.Key + ((e.KeyboardDevice.Modifiers & W.Input.ModifierKeys.Control) != 0 ? " ctrl" : ""));
+    field.SelectionChanged += delegate { if (!quiet && field.SelectionLength > 0 && field.SelectionLength == field.Text.Length) T.Log("selall","field"); };
+    rich.SelectionChanged += delegate { if (!quiet && rich.Selection.Text.Trim().Length > 0 && rich.Selection.Text.Trim() == rt().Trim()) T.Log("selall","rich"); };
+    win.Activated += delegate { T.Log("winfocus",1); }; win.Deactivated += delegate { T.Log("winblur",1); };
+    win.ContentRendered += delegate { T.Log("ready", System.Diagnostics.Process.GetCurrentProcess().Id); };
+    var t = new W.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(15) }; t.Tick += delegate {
+      var c = T.Cmd(); if (c == null) return; quiet = true;
+      if (c[1] == "reset") { field.Text = "seed"; field.Select(0,0); rich.Document.Blocks.Clear(); rich.Document.Blocks.Add(new W.Documents.Paragraph(new W.Documents.Run("seed rich"))); rich.Selection.Select(rich.Document.ContentStart, rich.Document.ContentStart);
+        check.IsChecked = false; pick.IsDropDownOpen = false; pick.SelectedIndex = 0; list.ScrollIntoView(list.Items[0]); W.Input.Keyboard.ClearFocus(); }
+      else if (c[1] == "color") strip.Background = new WM.SolidColorBrush((WM.Color)WM.ColorConverter.ConvertFromString("#" + c[2]));
+      win.UpdateLayout(); quiet = false; T.Log("ack", c[0]); }; t.Start();
+  }
+  static TT N<TT>(TT e, string n) where TT : W.DependencyObject { W.Automation.AutomationProperties.SetName(e, n); return e; }
+  public void Run() { new W.Application().Run(win); }
+}
