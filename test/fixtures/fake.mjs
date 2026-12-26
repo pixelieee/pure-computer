@@ -1,0 +1,82 @@
+// A helper that serves a small made-up desktop from memory, so that the tests need neither Windows nor a window.
+import { Hand } from "../../dist/hand.js";
+import { HelperError } from "../../dist/protocol.js";
+
+export const NOTES = "C:\\Apps\\Notes\\notes.exe";
+
+export const win = (over = {}) => ({
+  id: "a1",
+  pid: 10,
+  started: "100",
+  program: NOTES,
+  originalName: "notes.exe",
+  title: "My notes",
+  kind: "normal",
+  elevated: false,
+  minimised: false,
+  hidden: false,
+  pausesWhenHidden: false,
+  ...over,
+});
+
+let count = 1000;
+export const node = (role, name, over = {}) => ({ n: ++count, depth: 1, role, name, can: [], ...over });
+
+export class FakeHelper {
+  generation = 1;
+  /** Every `act` that arrived, in order. */
+  sent = [];
+  closed = false;
+  constructor(windows, trees) {
+    this.windows = windows;
+    this.trees = trees;
+    /** What an action does. Gives a part of the result, or throws a HelperError. */
+    this.onAct = () => ({});
+    this.onPicture = () => ({ png: "cGljdHVyZQ==", width: 10, height: 10 });
+  }
+
+  async request(op, input) {
+    const known = () => {
+      if (!this.windows.some((info) => info.id === input.window.id)) throw new HelperError("gone", "The window is closed.", false);
+    };
+    switch (op) {
+      case "windows":
+        return structuredClone(this.windows);
+      case "tree":
+        known();
+        return structuredClone({
+          nodes: this.trees[input.window.id],
+          cut: false,
+          undescribed: this.undescribed === true,
+          minimised: this.windows.find((info) => info.id === input.window.id).minimised,
+        });
+      case "act":
+        known();
+        this.sent.push(input);
+        return { method: "accessibility", reached: false, already: false, unheard: false, cameToFront: false, ms: 1, ...(await this.onAct(input)) };
+      case "picture":
+        return this.onPicture();
+      default:
+        throw new Error(op);
+    }
+  }
+
+  close() {
+    this.closed = true;
+  }
+}
+
+/** A desktop with one window of a program that may be acted on. */
+export function desk(nodes, { info = {}, level = "act" } = {}) {
+  const helper = new FakeHelper([win(info)], { a1: [node("window", "My notes", { depth: 0 }), ...nodes] });
+  const permissions = new Map(level ? [[NOTES.toLowerCase(), level]] : []);
+  const hand = new Hand({ helper, permissions: () => permissions, settle: 5 });
+  /** Looks, and gives the ref of the element with this name. */
+  const ref = async (name) => {
+    const listed = await hand.windows();
+    const { view } = await hand.look(listed[0].ref, { find: name });
+    return view.lines[0].split(" ")[0];
+  };
+  const act = async (name, step) => (await hand.act([{ element: await ref(name), ...step }]))[0];
+  return { helper, hand, permissions, ref, act };
+}
