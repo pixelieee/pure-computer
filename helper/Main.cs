@@ -1,0 +1,83 @@
+// The native helper: reads one JSON request per line on stdin, answers with one JSON line on stdout.
+//   request   {"id":1,"op":"tree",...}
+//   answer    {"id":1,"ok":true,"result":{...}}  or  {"id":1,"ok":false,"error":{"code":"gone","message":"...","sent":false}}
+//   event     {"id":1,"event":"sending"}   written right before the first thing that can change the program
+// It decides nothing about permission; src/ does that. It never activates a window and never sends mouse input.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Web.Script.Serialization;
+
+/// An expected failure. `Sent` says whether anything had reached the program by then.
+class Fail : Exception {
+  public readonly string Code;
+  public Fail(string code, string message) : base(message) { Code = code; }
+}
+
+static class Program {
+  const int Protocol = 1;
+  static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 64 * 1024 * 1024 };
+  static readonly StreamWriter Out = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
+  static readonly Queue<string> Lines = new Queue<string>();
+  static object current;
+  static bool sent;
+
+  static void Write(Dictionary<string, object> message) { lock (Out) Out.WriteLine(Json.Serialize(message)); }
+
+  /// Says that the next call can change the program. The caller of the helper counts on this order.
+  public static void Sending() {
+    if (sent) return;
+    sent = true;
+    Write(new Dictionary<string, object> { { "id", current }, { "event", "sending" } });
+  }
+
+  [MTAThread]
+  static void Main() {
+    Win.SetProcessDpiAwarenessContext(new IntPtr(-4));
+    var worker = new Thread(Work) { IsBackground = true };
+    worker.SetApartmentState(ApartmentState.MTA);
+    worker.Start();
+    // Reading on its own thread: when the parent goes away the helper ends, even in the middle of a stuck call.
+    using (var input = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false))) {
+      string line;
+      while ((line = input.ReadLine()) != null) lock (Lines) { Lines.Enqueue(line); Monitor.Pulse(Lines); }
+    }
+    Environment.Exit(0);
+  }
+
+  static void Work() {
+    for (;;) {
+      string line;
+      lock (Lines) { while (Lines.Count == 0) Monitor.Wait(Lines); line = Lines.Dequeue(); }
+      if (line.Trim().Length == 0) continue;
+      current = null;
+      sent = false;
+      try {
+        var request = Json.Deserialize<Dictionary<string, object>>(line);
+        current = Get(request, "id");
+        Write(new Dictionary<string, object> { { "id", current }, { "ok", true }, { "result", Handle(request) } });
+      } catch (Exception error) {
+        var fail = error as Fail;
+        Write(new Dictionary<string, object> { { "id", current }, { "ok", false }, { "error", new Dictionary<string, object> {
+          { "code", fail != null ? fail.Code : "internal" }, { "message", error.Message.Replace("\r\n", " ") }, { "sent", sent } } } });
+      }
+    }
+  }
+
+  static object Handle(Dictionary<string, object> request) {
+    switch (Text(request, "op")) {
+      case "hello": return new Dictionary<string, object> { { "protocol", Protocol }, { "platform", "windows" } };
+      case "windows": return Win.List();
+      case "tree": return Tree.Read(Win.Find(request));
+      case "act": return Act.Run(Win.Find(request), request);
+      case "picture": return Picture.Take(Win.Find(request), Number(request, "maxSide", 1280));
+      default: throw new Fail("bad_request", "unknown op");
+    }
+  }
+
+  public static object Get(Dictionary<string, object> from, string key) { object value; return from.TryGetValue(key, out value) ? value : null; }
+  public static string Text(Dictionary<string, object> from, string key) { return Get(from, key) as string ?? ""; }
+  public static int Number(Dictionary<string, object> from, string key, int otherwise) { var value = Get(from, key); return value is int ? (int)value : otherwise; }
+}
