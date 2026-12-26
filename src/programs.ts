@@ -1,0 +1,96 @@
+// Which programs deskhand may look at or act on. The user's list decides, within limits that no list can lift.
+import { win32 } from "node:path";
+import type { WindowInfo } from "./protocol.js";
+
+/** What the user chose for a program. A program that is not in the list may not be touched. */
+export const LEVELS = ["look", "act", "never"] as const;
+export type Level = (typeof LEVELS)[number];
+
+/** The user's list: full path of the program in lower case, and its level. */
+export type Permissions = ReadonlyMap<string, Level>;
+
+/** The settings file has a name of its own, so that a window that shows it can be told by its text. */
+export const SETTINGS_FILE = "deskhand-programs.json";
+
+const words = (text: string) => new Set(text.trim().split(/\s+/));
+
+const REFUSED: readonly { why: string; names: ReadonlySet<string> }[] = [
+  {
+    why: "a terminal or shell",
+    names: words(`cmd powershell powershell_ise pwsh windowsterminal windowsterminalpreview wt openconsole conhost mintty bash sh zsh wsl
+      wslhost ubuntu debian git-bash git-cmd alacritty wezterm-gui wezterm hyper tabby putty kitty conemu conemu64 cmder mobaxterm warp
+      termius securecrt xshell fluentterminal.app rio ghostty`),
+  },
+  {
+    why: "a password manager",
+    names: words(`1password bitwarden keepass keepassxc dashlane lastpass nordpass protonpass enpass roboform keeperpasswordmanager
+      passwordsafe pwsafe stickypassword buttercup authy`),
+  },
+  {
+    why: "a security or sign-in dialog",
+    names: words(`consent credentialuibroker logonui lockapp sechealthui securityhealthsystray securityhealthhost securityhealthservice
+      microsoft.aad.brokerplugin useraccountcontrolsettings credwiz lsass winlogon`),
+  },
+  {
+    why: "an agent app",
+    names: words(`claude codex chatgpt cursor windsurf antigravity copilot opencode kiro trae goose crommacode pure pure-studio purestudio`),
+  },
+];
+
+const BROWSERS = words(`chrome msedge firefox brave opera vivaldi arc chromium iexplore comet dia zen waterfox librewolf palemoon thorium
+  360se 360chrome 360chromex qqbrowser sogouexplorer maxthon ucbrowser yandex browser ego ego-lite floorp`);
+
+/** Folders whose programs are agent apps under a general name (an Electron app in development is `electron.exe`). */
+const AGENT_FOLDER = /^(pure[- ]?studio|anthropicclaude|claude_.*|openai\.(codex|chatgpt).*)$/i;
+
+/** `C:\X\Notes.EXE` and `Notes.exe.mui` become `notes`. */
+const plainName = (file: string) =>
+  win32
+    .basename(file)
+    .toLowerCase()
+    .replace(/\.mui$/, "")
+    .replace(/\.exe$/, "")
+    .replace(/ /g, "-");
+
+/** Why this program is never touched, or undefined. Goes by its file name, its original name and its folder. */
+export function refusedProgram(path: string, originalName = ""): string | undefined {
+  const names = [plainName(path), plainName(originalName)];
+  const hit = REFUSED.find((group) => names.some((name) => group.names.has(name) || group.names.has(name.replace(/-/g, ""))));
+  if (hit) return hit.why;
+  return win32
+    .normalize(path)
+    .split("\\")
+    .slice(0, -1)
+    .some((folder) => AGENT_FOLDER.test(folder))
+    ? "an agent app"
+    : undefined;
+}
+
+/** Whether the program is a web browser. */
+export const isBrowser = (path: string, originalName = ""): boolean => BROWSERS.has(plainName(path)) || BROWSERS.has(plainName(originalName));
+
+/** The path as the list holds it. */
+export const programKey = (path: string): string => win32.normalize(path).toLowerCase();
+
+/** What may be done with a window, and why not more. */
+export interface Verdict {
+  level: "none" | Level;
+  why: string;
+}
+
+/** Judges one window by what the system says about it and by the user's list. */
+export function judge(window: WindowInfo, permissions: Permissions): Verdict {
+  if (!window.program) return { level: "never", why: "the system does not say which program this is" };
+  if (window.kind === "terminal") return { level: "never", why: "a terminal or shell" };
+  if (window.kind === "credentials") return { level: "never", why: "a security or sign-in dialog" };
+  const refused = refusedProgram(window.program, window.originalName);
+  if (refused) return { level: "never", why: refused };
+  if (window.elevated) return { level: "never", why: "it runs with administrator rights" };
+  if (window.title.toLowerCase().includes(SETTINGS_FILE)) return { level: "never", why: "it shows deskhand's own settings" };
+  const level = permissions.get(programKey(window.program));
+  if (!level) return { level: "none", why: "the user has not allowed this program" };
+  if (level === "never") return { level, why: "the user has forbidden this program" };
+  if (level === "act" && isBrowser(window.program, window.originalName))
+    return { level: "look", why: "browsers can only be looked at; use webhand to act on web pages" };
+  return { level, why: level === "look" ? "the user has allowed looking only" : "" };
+}
