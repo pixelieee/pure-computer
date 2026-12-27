@@ -47,6 +47,14 @@ const DEEDS: Record<
       return say(`The next run from the beginning tries it: ${version.changes.map((change) => change.text).join("; ")}.`);
     },
   },
+  comment: {
+    takes: ["name", "step", "text"],
+    run({ routines }, input) {
+      const { text: said } = input;
+      if (typeof said !== "string") throw new BadInput("`text` must be a text; an empty one takes the comment away.");
+      return say(`Changed. ${routineReport(routines.comment(text(input, "name", true), number(input, "step", true), said))}`);
+    },
+  },
   restore: {
     takes: ["name"],
     run: ({ routines }, input) => say(`Back to the version before. ${routineReport(routines.restore(text(input, "name", true)).routine)}`),
@@ -56,7 +64,7 @@ const DEEDS: Record<
 export const ROUTINE_TOOL: Tool = {
   name: "computer_routine",
   description:
-    "Save what was done in this session as a routine, and repeat it with one call instead of looking and acting step by step. Elements are found again by what they are. A run stops at the first step that is not found or not confirmed. See `list` before doing a task by hand: the user may have taught it.",
+    "Save what was done in this session as a routine, and repeat it with one call instead of looking and acting step by step. Elements are found again by what they are. A run stops at the first step that is not found or not confirmed, and at a step with a comment, which you do as it says. See `list` before doing a task by hand: the user may have taught it.",
   inputSchema: {
     type: "object",
     additionalProperties: false,
@@ -66,7 +74,7 @@ export const ROUTINE_TOOL: Tool = {
         type: "string",
         enum: Object.keys(DEEDS),
         description:
-          "history: the actions of this session with their numbers. save: make a routine of them. list, show: the routines. run: repeat one. mend: let a step go to the element of an action that you did by hand. restore: go back one version.",
+          "history: the actions of this session with their numbers. save: make a routine of them. list, show: the routines. run: repeat one. mend: let a step go to the element of an action that you did by hand. comment: say how a step is to be done; every run then leaves that step to you. restore: go back one version.",
       },
       name: { type: "string", description: "The routine: small letters, digits and hyphens." },
       steps: {
@@ -86,8 +94,9 @@ export const ROUTINE_TOOL: Tool = {
         items: { type: "integer" },
         description: "run: steps that may not be possible to undo and that the user wants done in this run.",
       },
-      step: { type: "integer", description: "mend: the step of the routine." },
+      step: { type: "integer", description: "mend, comment: the step of the routine." },
       action: { type: "integer", description: "mend: the number of the action in this session." },
+      text: { type: "string", description: "comment: the text, such as `take the newest one`. An empty one takes the comment away." },
     },
   },
   async run(session, input, signal) {

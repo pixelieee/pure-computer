@@ -54,7 +54,7 @@ This is a guard, not a wall: an agent that also has a shell can change files, th
 | `computer_open` | The windows of an allowed program; it is started when it has none. |
 | `computer_look` | The controls of a window as text with refs like `e12`; `find`, `all`. With `picture` also a picture of the window, and where each control is in it; `zoom` shows a part of it sharply. |
 | `computer_act` | Up to 20 steps: `press`, `set`, `check`, `uncheck`, `select`, `expand`, `collapse`, `scroll`, `show`, `key`. |
-| `computer_routine` | Saves what was done as a routine and repeats it in one call; also `history`, `list`, `show`, `mend`, `restore`. |
+| `computer_routine` | Saves what was done as a routine and repeats it in one call; also `history`, `list`, `show`, `mend`, `comment`, `restore`. |
 
 An action ends in one of three ways: **confirmed** (its effect was seen), **sent, not confirmed** (look before you repeat
 it), or **refused** (nothing was sent).
@@ -114,6 +114,15 @@ What an agent has done once it can save under a name, with parameters for what c
 - A dialog that nobody expected is not answered: the run stops and names it.
 - After a program has changed, `mend` lets one step go to the element that was used by hand instead.
 
+### Say how a step is done
+
+Some steps are not the same each time, such as "take the newest letter". Such a step can have a comment. A run never does
+a step with a comment itself: it stops there and hands the comment to the agent, which does the step and goes on with
+`from`. Both parts count as one run, so the routine still gets shorter with use. `computer_routine` with `do: "comment"`,
+`step` and `text` sets it, an empty text takes it away, and `restore` brings the version before back. `{title}` in a
+comment stands for the parameter `title`. What looks like a card number, a key or a token is refused; that is a guess
+from its looks, so do not write passwords there.
+
 ### Show it once
 
 You can also show a routine yourself, in a program that you have allowed:
@@ -130,7 +139,8 @@ RECORDING what you do in C:\Tools\notepad.exe
 5. press on menuitem "Save"
 ```
 
-Enter in the terminal saves it, Esc throws it away. pure-computer hears the accessibility events of that one program:
+A line that you type in the terminal is a comment on the step above it, for example `take the newest one`. With nothing typed,
+Enter saves the routine and Esc throws it away. pure-computer hears the accessibility events of that one program:
 which button, entry or field you used. It does not listen to keys or to the pointer. What you type is not kept; each
 text becomes a parameter with the name of its field. An agent cannot start a lesson. Go slowly, and wait for each
 line: what you do in a new window before its line has appeared is missed. A run puts the whole text into a field, not

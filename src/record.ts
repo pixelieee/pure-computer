@@ -80,6 +80,8 @@ export interface ActionRecord {
   after?: string;
   effects: Effects;
   ms: number;
+  /** What the user said about this step in a lesson. */
+  comment?: string;
 }
 
 /** A window by its ref and title. */

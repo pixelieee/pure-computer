@@ -93,7 +93,7 @@ async function teach(window, routines, name, program, acts) {
   const end = new Promise((done) => {
     finish = done;
   });
-  const done = lesson(routines, name, program, { print: (text) => lines.push(text), ended: () => end, pause: 100 });
+  const done = lesson(routines, name, program, { print: (text) => lines.push(text), ended: () => end }, 100);
   const quiet = async () => {
     for (let calm = 0, seen = -1; calm < 8; calm = lines.length === seen ? calm + 1 : 0, seen = lines.length) await nap(100);
   };
@@ -210,6 +210,25 @@ for (const kind of kinds) {
       assert.equal(files.read(kind).current.number, learned);
       const back = await run(false);
       assert.ok(!back.stop && back.pressed, JSON.stringify(back.stop));
+    });
+
+    test("leaves a step with a comment alone, and goes on after somebody did it", async () => {
+      await withWindow(kind, async (window, routines) => {
+        const { hand } = routines;
+        routines.comment(kind, 2, "check it only for {text-field}");
+        const values = { "text-field": "Grace" };
+        const { replay } = await routines.run(kind, { values, irreversible: [] });
+        assert.deepEqual([replay.stop?.why, replay.stop?.step], ["comment", 2]);
+        assert.match(replay.stop.note, /"check it only for Grace"/);
+        assert.ok(!(await window.logged(/^check/, 0, 300)), "the run did not touch it");
+        const { ref } = (await hand.windows()).find(({ info }) => info.pid === window.child.pid);
+        const { view } = await hand.look(ref, { find: "Check me" });
+        await hand.act([{ do: "check", element: view.lines[0].split(" ")[0] }]);
+        const rest = await routines.run(kind, { values, irreversible: [], from: 3 });
+        assert.equal(rest.replay.stop, undefined, JSON.stringify(rest.replay.stop));
+        for (const log of logs) assert.ok(await window.logged(log), `the window logged ${log}`);
+        assert.ok(routines.get(kind).runs.at(-1).done, "both parts are one run that got to the end");
+      });
     });
 
     test("never records a password, and stops for the user there", async () => {

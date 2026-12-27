@@ -129,7 +129,8 @@ with an agent both end in the same records, and both become a routine the same w
 | `tool`, `routine-tool`, `routine-report` | What a tool is; the fourth tool; its words. |
 | `helper/Watch` | Where the user did something in one program, from its accessibility events. |
 | `teach` | What it was, from two readings of the window, as records. |
-| `lesson`, `terminal` | What the user reads while it records, and the key that ends it. |
+| `lesson`, `terminal` | What the user reads while it records, the comments they type, and the key that ends it. |
+| `comment`, `secrets` | A comment as it is kept and as it is handed on; what must not be in one. |
 
 **Data.** A step has the verb, the element's role, name, id, the names around it, and which one it was among those that
 are alike. A text that changes is a parameter: where a value, or the name of an element, was exactly that text, the file
@@ -153,6 +154,12 @@ changed it, so it is no step, and the lesson says so. A typed text becomes a par
 A password field that is used, and anything that pure-computer cannot do in the background, becomes a step for the user.
 Records and plans are the same as for an agent's actions, so nothing after that knows of teaching.
 
+**Comments.** A comment says how a step is to be done when the element from the lesson is not the point. The run does not
+interpret it: it stops there with `comment`, and the agent does the step through the usual tools, with all their checks.
+The part of the run before and the part after are put together again when the next run begins at the step after it and
+the version is still the same; this is kept in memory only. A comment is a new version of the routine, so `restore`
+takes it back. A text that the user typed in the lesson stands in a comment as the name of its parameter.
+
 **Refused, whatever the file says.** A routine is no permission: each step goes through `act` with all its checks, so
 programs that the user has not allowed stay closed. A step that may be impossible to undo needs the user's word in every
 run, and a run asks before its first step, not in the middle. Its mark in the file can only ask more: the names are
@@ -171,6 +178,7 @@ goes back one. No model takes part, and no step that changes a program is ever l
 | Finds again by | role, name, id, surroundings, place | role and label, exactly one |
 | Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request |
 | Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks |
+| Comment on a step | stops there; the agent does the step | not described |
 | Does not find a step | stops and says so | hands the rest to its planner |
 | Gets better | yes, from its runs | not described |
 

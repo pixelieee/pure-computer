@@ -2,6 +2,7 @@
 // one that is not found or not confirmed. A plan is no permission: every step goes through the same checks as before.
 import { type ActOptions, act } from "./act.js";
 import type { ActContext, Reading } from "./check.js";
+import { fillComment } from "./comment.js";
 import { type Found, find } from "./find.js";
 import { judge, mayAct, programKey } from "./programs.js";
 import type { Helper, TreeNode, WindowInfo } from "./protocol.js";
@@ -23,7 +24,7 @@ export interface ReplayOptions {
 
 /** Why a run ended before its last step, and at which one, from 1. */
 export type Stop =
-  | { why: "not_found" | "window" | "user" | "irreversible" | "cancelled"; step: number; note: string }
+  | { why: "not_found" | "window" | "user" | "comment" | "irreversible" | "cancelled"; step: number; note: string }
   | { why: "action"; step: number; record: ActionRecord };
 
 export interface Replay {
@@ -100,7 +101,7 @@ class Player {
     const from = options.from ?? 1;
     // Asked before the first step, so that nothing is left half done.
     const unasked = plan.steps.findIndex(
-      (step, i) => i + 1 >= from && step.kind === "act" && step.irreversible && !options.irreversible.includes(i + 1),
+      (step, i) => i + 1 >= from && step.kind === "act" && !step.comment && step.irreversible && !options.irreversible.includes(i + 1),
     );
     if (unasked >= 0)
       throw new Stopped({ why: "irreversible", step: unasked + 1, note: "This step may not be possible to undo. Nothing was done in this run." });
@@ -108,6 +109,10 @@ class Player {
     if (!this.#atStart.length) throw new Stopped({ why: "window", step: from, note: await this.#whyNone() });
     for (let i = from - 1; i < plan.steps.length; i++) {
       const step = plan.steps[i]!;
+      if (step.comment) {
+        const note = `Not done, because its comment says how: ${quote(fillComment(step.comment, options.values), 1000)}`;
+        throw new Stopped({ why: "comment", step: i + 1, note });
+      }
       if (step.kind === "user") throw new Stopped({ why: "user", step: i + 1, note: `Only the user can do this step: ${step.why}.` });
       if (step.onlyIfNeeded && (await this.#nextIsThere(i))) result.done.push({ step: i + 1 });
       else await this.#do(i, step);
@@ -122,7 +127,11 @@ class Player {
     if (this.options.irreversible.includes(i + 1)) asked.irreversible = true;
     const next = this.plan.steps[i + 1];
     const early =
-      (step.do === "scroll" || step.do === "show") && next?.kind === "act" && next.window === step.window && this.#find(reading, next).kind === "one";
+      (step.do === "scroll" || step.do === "show") &&
+      next?.kind === "act" &&
+      !next.comment &&
+      next.window === step.window &&
+      this.#find(reading, next).kind === "one";
     const options: ActOptions = { before: reading, noLookAfter: step.noLookAfter };
     const record = this.#context.keep((await act(this.#context, asked, options)).draft);
     this.result.done.push({ step: i + 1, record });
@@ -161,7 +170,7 @@ class Player {
   /** Whether the step after `i` finds its element already, so that this one need not bring it into view. */
   async #nextIsThere(i: number): Promise<boolean> {
     const next = this.plan.steps[i + 1];
-    if (next?.kind !== "act") return false;
+    if (next?.kind !== "act" || next.comment) return false;
     const windows = await this.#open();
     const window = this.#bind(next.window, windows);
     return typeof window !== "string" && this.#find({ windows, window, tree: await this.#read(window) }, next).kind === "one";

@@ -2,6 +2,7 @@
 // actions. The helper says where something happened; two readings of the window say what it was. A text that the user
 // types is not kept: it becomes a parameter that has the name of its field.
 import { ABILITY, elementRecord } from "./check.js";
+import { toComment } from "./comment.js";
 import { type Helper, HelperError, type Signal, type Tree, type TreeNode, type WindowInfo } from "./protocol.js";
 import { judge, type Permissions, programKey } from "./programs.js";
 import { type ActionRecord, Records, type Refusal, type Verb } from "./record.js";
@@ -55,6 +56,8 @@ export class Teacher {
   readonly #program: string;
   readonly #records = new Records(Number.POSITIVE_INFINITY);
   readonly #parameters: Record<string, string> = {};
+  /** What was typed for each parameter: only to keep it out of the comments. */
+  readonly #texts: Record<string, string> = {};
   #windows: Watched[] = [];
   #pid?: number;
   #generation = 0;
@@ -137,6 +140,23 @@ export class Teacher {
     this.#toldBefore = this.#told;
     this.#told = new Set();
     return { records: this.#records.all().slice(from), notes, opened: first ? [] : opened.map((info) => info.title) };
+  }
+
+  /** How many steps were seen; the last one has this number. */
+  get count(): number {
+    return this.#records.all().length;
+  }
+
+  /**
+   * Puts a comment on a step, by its number, in the place of the one that it has; an empty text takes it away. Throws
+   * `NotRoutine` when there is no such step or the text looks like a secret.
+   */
+  comment(step: number, text: string): void {
+    const record = this.#records.all()[step - 1];
+    if (!record) throw new NotRoutine(`There is no step ${step}.`);
+    const comment = toComment(text, this.#texts);
+    if (comment) record.comment = comment;
+    else delete record.comment;
   }
 
   /** What was shown as a plan. Throws when there is nothing that can be repeated. */
@@ -277,8 +297,13 @@ export class Teacher {
   #typed(seen: Seen): void {
     const last = this.#records.all().at(-1);
     this.#told.add(seen.node.n);
+    const text = (seen.now ?? seen.node).value ?? "";
     // Still the same text, letter by letter.
-    if (last?.asked.do === "set" && last.element?.ref === this.#ref(seen)) return;
+    if (last?.asked.do === "set" && last.element?.ref === this.#ref(seen)) {
+      const same = Object.keys(this.#parameters).find((name) => this.#parameters[name] === last.asked.value);
+      if (same !== undefined) this.#texts[same] = text;
+      return;
+    }
     if (!seen.node.can.includes("set")) return this.#write(seen, "set");
     const plain =
       seen.node.name
@@ -290,6 +315,7 @@ export class Teacher {
     let name = plain;
     for (let i = 2; this.#parameters[name] !== undefined; i++) name = `${plain}-${i}`;
     this.#parameters[name] = `{${name}}`;
+    this.#texts[name] = text;
     this.#write(seen, "set", { value: this.#parameters[name] });
   }
 

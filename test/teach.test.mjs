@@ -1,11 +1,9 @@
 // The lesson: what becomes a step, what is left to the user, what is only said, and what is never kept.
 import assert from "node:assert/strict";
-import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import { runCli } from "../dist/cli.js";
 import { lesson } from "../dist/lesson.js";
 import { HelperError } from "../dist/protocol.js";
-import { ended } from "../dist/terminal.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
 /** A window with one of each control, and a user who is heard by the helper. */
@@ -263,11 +261,8 @@ test("a lesson says that it records, prints each step, and saves only when it is
     const book = shown();
     const lines = [];
     let end;
-    const done = lesson(book.session.routines, "note", NOTES, {
-      print: (text) => lines.push(text),
-      ended: () => new Promise((resolve) => (end = resolve)),
-      pause: 1,
-    });
+    const person = { print: (text) => lines.push(text), ended: () => new Promise((resolve) => (end = resolve)) };
+    const done = lesson(book.session.routines, "note", NOTES, person, 1);
     while (!end) await new Promise(setImmediate);
     book.heard("text", "title", { value: "Groceries" }); // Right before the key: it still counts.
     end(save);
@@ -284,24 +279,4 @@ test("nobody can start a lesson without a terminal", async () => {
   const hand = () => assert.fail("the desktop is not touched");
   assert.equal(await runCli(["teach", "note", NOTES], { print: (text) => printed.push(text), hand }), 1);
   assert.match(printed[0], /Only a person at a terminal/);
-});
-
-test("Enter ends a lesson with saving; Esc, Ctrl+C and the end of the terminal without", async () => {
-  for (const [keys, save] of [
-    ["x\r", undefined],
-    ["\r", true],
-    ["\u001b", false],
-    ["\u001b[A", undefined],
-    ["\u0003", false],
-    [null, false],
-  ]) {
-    const input = new PassThrough();
-    const raw = [];
-    input.setRawMode = (on) => raw.push(on);
-    const end = ended(input);
-    keys === null ? input.end() : input.write(keys);
-    const answer = await Promise.race([end, new Promise((done) => setImmediate(() => setImmediate(done)))]);
-    assert.equal(answer, save, JSON.stringify(keys));
-    assert.deepEqual(raw, save === undefined ? [true] : [true, false]);
-  }
 });

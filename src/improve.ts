@@ -1,7 +1,19 @@
 // Makes a routine shorter and surer from the records of its runs. A change is first a trial: the next run uses it, and
 // only a run that gets to the end keeps it. The version before stays and can be brought back.
 import type { ActionRecord } from "./record.js";
-import { type ActStep, type Change, NotRoutine, type Plan, type Routine, type Run, type StepRun, toTarget, type Version } from "./routine.js";
+import {
+  type ActStep,
+  type Change,
+  NotRoutine,
+  type Plan,
+  type Routine,
+  type RoutineStep,
+  type Run,
+  type StepRun,
+  toTarget,
+  type Version,
+} from "./routine.js";
+import { quote } from "./view.js";
 
 /** So many runs in a row must agree before something is changed. */
 const RUNS = 2;
@@ -155,4 +167,23 @@ export function mend(routine: Routine, number: number, record: ActionRecord): Ve
   };
   routine.trial = version;
   return version;
+}
+
+/** Puts a comment on step `number`, in the place of the one that it has; none takes it away. It counts from the next run on. */
+export function comment(routine: Routine, number: number, text: string | undefined): void {
+  const { current, trial } = routine;
+  const old = current.plan.steps[number - 1];
+  if (!old) throw new NotRoutine(`It has the steps 1 to ${current.plan.steps.length}.`);
+  if (old.comment === text) throw new NotRoutine(`Step ${number} has ${text ? "that comment already" : "no comment"}.`);
+  const put = (plan: Plan): Plan => {
+    const changed = structuredClone(plan);
+    const step = changed.steps[number - 1] as RoutineStep;
+    if (text) step.comment = text;
+    else delete step.comment;
+    return changed;
+  };
+  const say = (comment?: string) => (comment ? quote(comment) : "none");
+  const changes = [{ key: `comment:${number}`, text: `step ${number}: the comment is ${say(text)}, it was ${say(old.comment)}` }];
+  replace(routine, { number: nextNumber(routine), changes, plan: put(current.plan) });
+  if (trial) routine.trial = { ...trial, number: nextNumber(routine), plan: put(trial.plan) };
 }

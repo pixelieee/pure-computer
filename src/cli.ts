@@ -2,7 +2,7 @@
 import { existsSync, realpathSync } from "node:fs";
 import { isAbsolute } from "node:path/win32";
 import type { Hand } from "./hand.js";
-import { lesson } from "./lesson.js";
+import { lesson, type Person } from "./lesson.js";
 import { judgeProgram, mayAct, programKey } from "./programs.js";
 import { windowsReport } from "./report.js";
 import type { Routines } from "./routines.js";
@@ -13,8 +13,8 @@ export interface CliContext {
   print(text: string): void;
   /** Asks the person at the terminal. Undefined when nobody is there: then nothing can be allowed. */
   ask?(question: string): Promise<string>;
-  /** Settles when the person at the terminal ends a lesson, with whether to save it. Undefined when nobody is there. */
-  ended?(): Promise<boolean>;
+  /** The person at the terminal, for a lesson. Undefined when nobody is there. */
+  person?(): Person & { close(): void };
   hand(): Hand;
   routines(hand: Hand): Routines;
   serve(hand: Hand): Promise<void>;
@@ -64,11 +64,13 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
     case "teach": {
       const [name, path] = rest;
       if (!name || !path || rest.length > 2) return fail('Give a name and one program: pure-computer teach <name> "<path>"');
-      if (!context.ended) return fail("Only a person at a terminal can teach.");
+      if (!context.person) return fail("Only a person at a terminal can teach.");
       const hand = context.hand();
+      const person = context.person();
       try {
-        await lesson(context.routines(hand), name, path, { print, ended: context.ended });
+        await lesson(context.routines(hand), name, path, person);
       } finally {
+        person.close();
         hand.close();
       }
       return 0;

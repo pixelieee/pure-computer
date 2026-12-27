@@ -7,7 +7,7 @@ import { serveMcp } from "./mcp.js";
 import { RoutineFiles } from "./routine-file.js";
 import { Routines } from "./routines.js";
 import { readPermissions, routinesPath, settingsPath } from "./settings.js";
-import { ask, ended } from "./terminal.js";
+import { ask, person } from "./terminal.js";
 
 const VERSION = "0.1.0";
 
@@ -21,7 +21,7 @@ try {
     file: settingsPath(),
     print: (text) => console.log(text),
     ask: terminal ? (question) => ask(question, process.stdin, process.stdout) : undefined,
-    ended: terminal ? () => ended(process.stdin) : undefined,
+    person: terminal ? () => person(process.stdin, process.stdout) : undefined,
     hand,
     routines,
     serve: (served) => serveMcp({ hand: served, routines: routines(served), allow: HOW_TO_ALLOW }, VERSION, process.stdin, process.stdout),
@@ -29,6 +29,4 @@ try {
 } catch (error) {
   console.error(`error: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
-  // A lesson that failed still waits for its key.
-  if (terminal) process.stdin.setRawMode(false).destroy();
 }
