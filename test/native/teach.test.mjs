@@ -13,7 +13,7 @@ import { lesson } from "../../dist/lesson.js";
 import { programKey } from "../../dist/programs.js";
 import { RoutineFiles } from "../../dist/routine-file.js";
 import { Routines } from "../../dist/routines.js";
-import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
+import { assertTestDesktop, electron, hurry, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();
 const root = resolve(import.meta.dirname, "..", "..");
@@ -119,6 +119,27 @@ for (const kind of kinds) {
       assert.equal(seen.length, steps.length, lines.join("\n"));
       for (const [i, step] of steps.entries()) assert.match(seen[i], step);
       assert.ok(!JSON.stringify([lines, new RoutineFiles(folder).read(kind)]).includes("Ada"), "the text that was typed is nowhere");
+    });
+
+    test("a text and at once a press are both written down, also while a long window is read", async () => {
+      await withWindow(kind, async (window, { hand }) => {
+        await window.order("rows 400");
+        const teacher = hand.teacher(program);
+        await teacher.start();
+        const seen = [];
+        let on = true;
+        const recording = (async () => {
+          while (on) seen.push(...(await teacher.poll()).records.map(({ asked }) => asked.do));
+        })();
+        for (const [i, text] of ["Ada", "Bo", "Cy"].entries()) {
+          await hurry(window, text);
+          for (let wait = 0; wait < 100 && seen.length < 2 * (i + 1); wait++) await nap(100);
+          await nap(1500); // Until a reading has shown that nothing more came.
+        }
+        on = false;
+        await recording;
+        assert.deepEqual(seen, ["set", "press", "set", "press", "set", "press"]);
+      });
     });
 
     test("is repeated in a new window with another value, and where the window has moved", async () => {

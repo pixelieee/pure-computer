@@ -4,6 +4,7 @@ import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import { runCli } from "../dist/cli.js";
 import { lesson } from "../dist/lesson.js";
+import { HelperError } from "../dist/protocol.js";
 import { ended } from "../dist/terminal.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
@@ -76,6 +77,102 @@ test("one text is one step, however slowly it is typed and however late it is he
   book.heard("text", "title", { value: "New" });
   assert.deepEqual(await steps(), ["press Save", "set Title {title-2}"]);
   assert.deepEqual(teacher.plan().parameters, ["title", "title-2"]);
+});
+
+test("a text that is heard only after the user went on is a step, before what they did next", async () => {
+  const book = shown();
+  const { steps } = await begin(book);
+  const late = (value) => {
+    book.parts.title.value = value;
+    book.helper.signals.push({ kind: "text", n: book.parts.title.n, away: true });
+  };
+  late("Ada");
+  book.heard("press", "save");
+  assert.deepEqual(await steps(), ["set Title {title}", "press Save"]);
+  await steps();
+  await steps();
+  late("Bo");
+  assert.deepEqual(await steps(), [], "not known yet who did it");
+  book.heard("press", "save");
+  assert.deepEqual(await steps(), ["set Title {title-2}", "press Save"]);
+});
+
+test("a text that the program changes by itself is no step, and is said once", async () => {
+  const book = shown();
+  const { teacher } = await begin(book);
+  const itself = (value) => {
+    book.parts.title.value = value;
+    book.helper.signals.push({ kind: "text", n: book.parts.title.n, away: true });
+  };
+  book.heard("press", "save");
+  itself("1");
+  const { records, notes } = await teacher.poll();
+  assert.deepEqual(
+    records.map(({ asked }) => asked.do),
+    ["press"],
+  );
+  assert.match(notes.join(), /^The text of field "Title" changed, and it was not seen by whom/);
+  await teacher.poll();
+  itself("2");
+  book.heard("press", "save");
+  const again = await teacher.poll();
+  assert.deepEqual([again.records.map(({ asked }) => asked.do), again.notes], [["press"], []]);
+});
+
+test("a second text in the same reading is not lost without a word, and a field that is only cleared is no matter", async () => {
+  const book = shown();
+  const { teacher } = await begin(book);
+  const away = () => book.helper.signals.push({ kind: "text", n: book.parts.title.n, away: true });
+  away();
+  book.heard("press", "save");
+  away();
+  book.parts.title.value = "";
+  book.heard("press", "save");
+  assert.deepEqual((await teacher.poll()).notes, []);
+  await teacher.poll();
+  away();
+  book.heard("press", "save");
+  away();
+  book.parts.title.value = "Bo";
+  book.heard("press", "save");
+  const { records, notes } = await teacher.poll();
+  assert.deepEqual(
+    records.map(({ asked }) => asked.do),
+    ["set", "press", "press"],
+  );
+  assert.match(notes.join(), /not seen by whom/);
+});
+
+test("a field that is told of without a change is no matter, and is heard when it does change", async () => {
+  const book = shown();
+  const { teacher, steps } = await begin(book);
+  book.parts.title.value = "seed";
+  await steps();
+  await steps();
+  const away = () => book.helper.signals.push({ kind: "text", n: book.parts.title.n, away: true });
+  away();
+  assert.deepEqual(await teacher.poll(), { records: [], notes: [], opened: [] });
+  book.parts.title.value = "Ada"; // At once, before the next poll.
+  away();
+  book.heard("press", "save");
+  assert.deepEqual(await steps(), ["set Title {title}", "press Save"]);
+});
+
+test("a program that is too busy to answer is asked again, and nothing is missed", async () => {
+  const book = shown();
+  const { teacher, steps } = await begin(book);
+  const { helper } = book;
+  const request = helper.request.bind(helper);
+  let busy = 0;
+  helper.request = async (op, input) => {
+    if (op === "tree" && busy-- > 0) throw new HelperError("busy", "The program did not answer in time.", false);
+    return request(op, input);
+  };
+  busy = 3;
+  book.heard("press", "save");
+  assert.deepEqual(await steps(), ["press Save"]);
+  busy = 4;
+  await assert.rejects(teacher.poll(), /did not answer in time/);
 });
 
 test("a closed combo that is changed with the keyboard is noticed although nothing is heard", async () => {

@@ -25,7 +25,7 @@ static class T {
   static IntPtr Top(int pid) { var found = IntPtr.Zero; EnumWindows((h, x) => { int p; GetWindowThreadProcessId(h, out p); if (p != pid || !IsWindowVisible(h) || GetWindowTextLength(h) == 0) return true; found = h; return false; }, IntPtr.Zero); return found; }
   [STAThread] static int Main(string[] a) {
     if (a[0] == "desktop") { Console.WriteLine(Desktop()); return 0; }
-    if (Desktop() != "pure-computer-test") { Console.WriteLine("not on the test desktop"); return 1; }
+    if (!Desktop().StartsWith("pure-computer-test-")) { Console.WriteLine("not on the test desktop"); return 1; }
     if (a[0] == "place") { var h = Top(int.Parse(a[1])); if (a[2] == "active") { int p, me = GetCurrentThreadId(), its = GetWindowThreadProcessId(h, out p); AttachThreadInput(me, its, true); SetActiveWindow(h); AttachThreadInput(me, its, false); } else if (a[2] == "min") ShowWindow(h, 7); else if (a[2] == "away") SetWindowPos(h, IntPtr.Zero, 500, 250, 640, 500, 0x14); else { ShowWindow(h, 4); SetWindowPos(h, (IntPtr)(a[2] == "bottom" ? 1 : 0), 0, 0, 0, 0, 0x13); } return 0; }
     if (a[0] == "active") { int p; var g = new Gui(); g.size = Marshal.SizeOf(g); GetGUIThreadInfo(GetWindowThreadProcessId(Top(int.Parse(a[1])), out p), ref g); Console.WriteLine(g.active != IntPtr.Zero ? "yes" : "no"); return 0; }
     log = Path.Combine(a[1], a[0] + ".log"); cmd = Path.Combine(a[1], a[0] + ".cmd");
@@ -78,6 +78,7 @@ class WinF : Quiet {
       var c = T.Cmd(); if (c == null) return; quiet = true;
       if (c[1] == "reset") { field.Text = "seed"; rich.Text = "seed rich"; field.Select(0,0); rich.Select(0,0); check.Checked = false; pick.DroppedDown = false; pick.SelectedIndex = 0; list.ClearSelected(); list.TopIndex = 0; top = 0; tabs.SelectedIndex = 0; sel = ""; }
       else if (c[1] == "relabel") btn.Text = "Bitte klicken";
+      else if (c[1] == "rows") for (int i = list.Items.Count; i < int.Parse(c[2]); i++) list.Items.Add("Row " + i);
       else if (c[1] == "between") between = true;
       else if (c[1] == "busy") { T.Log("busy", 1); System.Threading.Thread.Sleep(int.Parse(c[2])); }
       else if (c[1] == "color") strip.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + c[2]);
@@ -118,9 +119,18 @@ class WpfWin {
       if (c[1] == "reset") { field.Text = "seed"; field.Select(0,0); rich.Document.Blocks.Clear(); rich.Document.Blocks.Add(new W.Documents.Paragraph(new W.Documents.Run("seed rich"))); rich.Selection.Select(rich.Document.ContentStart, rich.Document.ContentStart);
         check.IsChecked = false; pick.IsDropDownOpen = false; pick.SelectedIndex = 0; list.ScrollIntoView(list.Items[0]); W.Input.Keyboard.ClearFocus(); }
       else if (c[1] == "relabel") btn.Content = "Bitte klicken";
+      else if (c[1] == "rows") { WC.VirtualizingStackPanel.SetIsVirtualizing(list, false); for (int i = list.Items.Count; i < int.Parse(c[2]); i++) list.Items.Add("Row " + i); }
+      else if (c[1] == "user" && c[2] == "hurry") { quiet = false; Hurry(field, c[3], btn); }
       else if (c[1] == "user") { quiet = false; User(c[2] == "press" ? btn : c[2] == "check" ? check : c[2] == "field" ? field : c[2] == "pick" ? pick : c[2] == "row" ? list : (WC.Control)secret, c.Length > 3 ? c[3] : ""); }
       else if (c[1] == "color") strip.Background = new WM.SolidColorBrush((WM.Color)WM.ColorConverter.ConvertFromString("#" + c[2]));
       win.UpdateLayout(); quiet = false; T.Log("ack", c[0]); }; t.Start();
+  }
+  /// Letter by letter and then a press, all of it waiting in the queue for input already.
+  static void Hurry(WC.TextBox field, string text, WC.Button button) {
+    Action<Action> queue = act => field.Dispatcher.BeginInvoke(W.Threading.DispatcherPriority.Input, act);
+    queue(() => { field.Focus(); field.SelectAll(); });
+    foreach (var letter in text) { var typed = letter.ToString(); queue(() => { field.SelectedText = typed; field.CaretIndex = field.Text.Length; }); }
+    queue(() => User(button, ""));
   }
   /// What a mouse or a keyboard would have made of this control.
   static void User(WC.Control on, string text) {

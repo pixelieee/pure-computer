@@ -19,6 +19,7 @@ class Fail : Exception {
 
 static class Program {
   const int Protocol = 3;
+  const int TimedOut = unchecked((int)0x80131505); // How UI Automation says that a program did not answer.
   static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 64 * 1024 * 1024 };
   static readonly StreamWriter Out = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
   static readonly Queue<string> Lines = new Queue<string>();
@@ -85,9 +86,9 @@ static class Program {
         current = Get(request, "id");
         Write(new Dictionary<string, object> { { "id", current }, { "ok", true }, { "result", Handle(request) } });
       } catch (Exception error) {
-        var fail = error as Fail;
+        var fail = error as Fail ?? (error.HResult == TimedOut ? new Fail("busy", "The program did not answer in time.") : null);
         Write(new Dictionary<string, object> { { "id", current }, { "ok", false }, { "error", new Dictionary<string, object> {
-          { "code", fail != null ? fail.Code : "internal" }, { "message", error.Message.Replace("\r\n", " ") }, { "sent", sent } } } });
+          { "code", fail != null ? fail.Code : "internal" }, { "message", (fail ?? error).Message.Replace("\r\n", " ") }, { "sent", sent } } } });
       }
     }
   }

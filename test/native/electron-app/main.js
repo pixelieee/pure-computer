@@ -14,9 +14,9 @@ async function user(win, id, text) {
   const at = await win.webContents.executeJavaScript(
     `(() => { const r = document.getElementById("${id}").getBoundingClientRect(); return { x: Math.round(r.x + 8), y: Math.round(r.y + 8) }; })()`,
   );
-  for (const type of ["mouseDown", "mouseUp"]) win.webContents.sendInputEvent({ type, ...at, button: "left", clickCount: 1 });
-  if (text) win.webContents.sendInputEvent({ type: "keyDown", keyCode: "a", modifiers: ["control"] });
-  if (text) win.webContents.selectAll();
+  // Three clicks select what is in a field. A command to select would not wait in line with the letters.
+  for (const clickCount of text ? [1, 2, 3] : [1])
+    for (const type of ["mouseDown", "mouseUp"]) win.webContents.sendInputEvent({ type, ...at, button: "left", clickCount });
   for (const keyCode of text) win.webContents.sendInputEvent({ type: "char", keyCode });
 }
 const write = (n, d) => fs.appendFileSync(log, Date.now() + "|" + n + "|" + String(d).replace(/[\r\n|]+/g, "~") + "\n");
@@ -51,6 +51,7 @@ app.whenReady().then(() => {
     if (c === last || !c.endsWith(";")) return;
     last = c;
     const [n, who, id, text = ""] = c.slice(0, -1).split(" ");
+    if (who === "user" && id === "hurry") return void Promise.all([user(win, "field", text), user(win, "btn", "")]).then(() => write("ack", n));
     if (who === "user") return void user(win, id, text).then(() => write("ack", n));
     win.webContents.send("cmd", c.slice(0, -1));
   }, 15);

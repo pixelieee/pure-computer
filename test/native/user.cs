@@ -3,6 +3,7 @@
 //   user.exe <pid> click <control> [x,y]     a control by its text, or by its class and number such as Edit:0
 //   user.exe <pid> type <control> <text>
 //   user.exe <pid> menu <letters>            Alt and a letter, then more letters
+// Several of them with the word `then` between them follow each other without a pause.
 using System; using System.Collections.Generic; using System.Linq; using System.Runtime.InteropServices; using System.Text; using System.Threading;
 static class User {
   delegate bool Each(IntPtr window, IntPtr data);
@@ -23,10 +24,18 @@ static class User {
   static string Class(IntPtr w) { var s = new StringBuilder(256); GetClassName(w, s, 256); return s.ToString(); }
   static string Text(IntPtr w) { var s = new StringBuilder(512); GetText(w, 0xD, (IntPtr)512, s); return s.ToString().Replace("&", ""); }
 
-  static int Main(string[] a) {
+  static int Main(string[] all) {
     int need; var desk = new StringBuilder(256);
     GetUserObjectInformation(GetThreadDesktop(GetCurrentThreadId()), 2, desk, 512, out need);
-    if (desk.ToString() != "pure-computer-test") { Console.WriteLine("not on the test desktop"); return 1; }
+    if (!desk.ToString().StartsWith("pure-computer-test-")) { Console.WriteLine("not on the test desktop"); return 1; }
+    for (var rest = all.Skip(1); rest.Any(); rest = rest.SkipWhile(word => word != "then").Skip(1)) {
+      int failed = Act(new[] { all[0] }.Concat(rest.TakeWhile(word => word != "then")).ToArray());
+      if (failed != 0) return failed;
+    }
+    return 0;
+  }
+
+  static int Act(string[] a) {
     var windows = new List<IntPtr>();
     EnumWindows((w, x) => { int pid; GetWindowThreadProcessId(w, out pid); if (pid == int.Parse(a[0]) && IsWindowVisible(w) && IsWindowEnabled(w) && Text(w) != "") windows.Add(w); return true; }, IntPtr.Zero);
     if (windows.Count == 0) { Console.WriteLine("no window"); return 1; }

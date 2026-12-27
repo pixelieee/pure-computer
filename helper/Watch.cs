@@ -14,7 +14,7 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
   const int CaptureStart = 0x8, CaptureEnd = 0x9, Selection = 0x8006, SelectionWithin = 0x8009, State = 0x800A, Value = 0x800E, Invoked = 0x8013, Menus = -3;
 
   /// Something the user did: with the control or the element that it happened in, or the number of a menu entry.
-  class Signal { public string Kind; public IntPtr Control; public string Key; public int Entry; }
+  class Signal { public string Kind; public IntPtr Control; public string Key; public int Entry; public bool Away; }
 
   static readonly List<Signal> Heard = new List<Signal>();
   static readonly HashSet<IntPtr> Watched = new HashSet<IntPtr>();
@@ -24,7 +24,13 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
   static IntPtr held; // The classic button that the pointer or a key holds down, and when it last changed its look.
   static int changed;
 
-  static void Add(Signal signal) { lock (Heard) Heard.Add(signal); }
+  static void Add(Signal signal) {
+    lock (Heard) {
+      var last = Heard.Count > 0 ? Heard[Heard.Count - 1] : null;
+      if (signal.Away && last != null && last.Away && last.Key == signal.Key && last.Control == signal.Control) return;
+      Heard.Add(signal);
+    }
+  }
 
   /// Begins to listen to a window. The first one decides on the program; windows of another are refused.
   public static object Start(IntPtr window) {
@@ -52,10 +58,19 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
       bool button = Act.IsClassic(window, "Button");
       if (!button || window == held && changed != 0 && time - changed < 50) Add(new Signal { Kind = button ? "press" : "state", Control = window });
       held = IntPtr.Zero;
-    } else if ((what >= Selection && what <= SelectionWithin || what == State || what == Value) && HasFocus(window, thread)) Add(new Signal { Kind = what == Value ? "text" : "state", Control = window });
+      return;
+    }
+    // An element of WPF or of a web page has no window of its own, and UI Automation tells of it itself.
+    if (part > 0 || child < 0) return;
+    if (what >= Selection && what <= SelectionWithin || what == State || what == Value) {
+      bool away = !HasFocus(window, thread);
+      if (!away || what == Value) Add(new Signal { Kind = what == Value ? "text" : "state", Control = window, Away = away });
+    }
   }
 
-  /// Programs change their own controls all the time; what the user does happens where the keyboard focus is.
+  /// Programs change their own controls all the time; what the user does happens where the keyboard focus is. A program that
+  /// was busy, also because its window was read, tells of a text late: by then the user can be in the next control. So a
+  /// text elsewhere is passed on too, as `away`.
   static bool HasFocus(IntPtr window, int thread) {
     var gui = new Gui { size = Marshal.SizeOf(typeof(Gui)) };
     return GetGUIThreadInfo(thread, ref gui) && gui.focus != IntPtr.Zero && (gui.focus == window || IsChild(window, gui.focus));
@@ -63,7 +78,8 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
 
   void Hear(IUIAutomationElement element, string kind) {
     try {
-      if (kind == "press" || element.CurrentHasKeyboardFocus != 0) Add(new Signal { Kind = kind, Key = Tree.Key(element.GetRuntimeId()) });
+      bool away = kind != "press" && element.CurrentHasKeyboardFocus == 0;
+      if (!away || kind == "text") Add(new Signal { Kind = kind, Key = Tree.Key(element.GetRuntimeId()), Away = away });
     } catch (COMException) { } // It is gone already.
   }
   public void HandleAutomationEvent(IUIAutomationElement sender, int id) { Hear(sender, id == 20009 ? "press" : "state"); }
@@ -81,11 +97,16 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
       int number = Tree.Number(meant);
       if (number == 0 && !read) {
         // New since the windows were read last.
-        foreach (var window in Watched) if (Win.IsWindow(window)) Tree.Read(window);
+        try {
+          foreach (var window in Watched) if (Win.IsWindow(window)) Tree.Read(window);
+        } catch { // What was heard is told the next time.
+          lock (Heard) Heard.InsertRange(0, heard);
+          throw;
+        }
         read = true;
         number = Tree.Number(meant);
       }
-      signals.Add(new Dictionary<string, object> { { "kind", signal.Kind }, { "n", number } });
+      signals.Add(new Dictionary<string, object> { { "kind", signal.Kind }, { "n", number }, { "away", signal.Away } });
     }
     return signals;
   }

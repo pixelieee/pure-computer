@@ -27,10 +27,14 @@ compile("targets", ...wpf, "/r:System.Xaml.dll", "/r:System.Windows.Forms.dll", 
 const [kind, ...rest] = process.argv.slice(2);
 let failed = false;
 for (const file of kind ? [`${kind}.mjs`] : ["native.test.mjs", "teach.test.mjs", "library.test.mjs", "pictures.test.mjs"]) {
-  const run = spawnSync(join(out, "desk.exe"), [kind === "speed" ? "600" : "300", process.execPath, join(source, file), ...rest], {
-    stdio: ["ignore", "inherit", "inherit"],
-    windowsHide: true,
-  });
+  const run = spawnSync(
+    join(out, "desk.exe"),
+    [kind === "speed" || kind === "hurry" ? "900" : "300", process.execPath, join(source, file), ...rest],
+    {
+      stdio: ["ignore", "inherit", "inherit"],
+      windowsHide: true,
+    },
+  );
   if (run.status !== 0) failed = true;
 }
 process.exit(failed ? 1 : 0);

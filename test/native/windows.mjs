@@ -1,8 +1,9 @@
 // Starts the test windows, gives them orders and reads what they logged. Used by native.test.mjs and teach.test.mjs.
-import { execFileSync, spawn } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { promisify } from "node:util";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const targets = join(root, "dist", "test-native", "targets.exe");
@@ -11,9 +12,20 @@ export const programs = [targets, ...(electron ? [electron] : [])];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 export const ask = (...args) => execFileSync(targets, args, { encoding: "utf8", windowsHide: true }).trim();
 
+/** A text in the field and a press on the button right after it, as a user in a hurry does it. */
+export const hurry = (window, text) =>
+  window.kind === "winforms"
+    ? promisify(execFile)(
+        join(root, "dist", "test-native", "user.exe"),
+        [String(window.child.pid), "type", "EDIT:0", text, "then", "click", "Press me"],
+        { windowsHide: true },
+      )
+    : window.order(`user hurry ${text}`);
+
 /** Everything here ends at once when it would run where the user could see it. */
 export function assertTestDesktop() {
-  if (ask("desktop") !== "pure-computer-test") throw new Error("Run this with `npm run test:native`: it must not run on the user's desktop.");
+  if (!ask("desktop").startsWith("pure-computer-test-"))
+    throw new Error("Run this with `npm run test:native`: it must not run on the user's desktop.");
 }
 
 export class TestWindow {

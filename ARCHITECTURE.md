@@ -146,7 +146,10 @@ also hears their own notices (`SetWinEventHook`, for that process only): a contr
 clicked, a menu says which entry was chosen. There is no hook for keys or the pointer, and a test keeps them out. The
 helper answers only when it is asked, with a list of element numbers and `press`, `text` or `state`. What happened is
 read from the window itself, by comparing it with the reading before. Changes count only where the keyboard focus is,
-since programs change their own controls all the time. A typed text becomes a parameter at once and gets into no record.
+since programs change their own controls all the time. The exception is a text: a program that was busy, also because its
+window was read, tells of it late, when the user is in the next control already. Such a text is a step when the user is
+heard somewhere else right after it. When it comes after something that the user did elsewhere, the program may have
+changed it, so it is no step, and the lesson says so. A typed text becomes a parameter at once and gets into no record.
 A password field that is used, and anything that pure-computer cannot do in the background, becomes a step for the user.
 Records and plans are the same as for an agent's actions, so nothing after that knows of teaching.
 

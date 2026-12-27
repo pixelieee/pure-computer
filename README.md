@@ -197,6 +197,10 @@ keyboard. Then repeated with other values in programs that were started anew:
 | WinForms, WPF: the button has another name | stopped at that step; done after `mend` | nothing was pressed; then the log |
 | WinForms: a dialog opens in the middle | stopped at the next step | nothing behind it was touched |
 
+A lesson that reads a long window does not hold up the user in it. Measured with a text and at once a press, 20 tries each in windows
+with 200, 400 and 1000 rows: all 180 pairs arrived in the program, and the lesson wrote down all 180 pairs
+(`node scripts/test-native.mjs hurry`). A line can come late: reading 1000 rows took WPF 2.8 s.
+
 With use the lessons in the test windows went from 12 to 9 looks in WinForms, 11 to 7 in WPF and 6 to 5 in Electron.
 
 An Electron window that was out of sight since it started describes nothing until it has been in sight once.
@@ -216,7 +220,9 @@ An Electron window that was out of sight since it started describes nothing unti
   dialogs with the same title and the same button cannot be told apart.
 - A lesson does not see: keys such as Enter or Ctrl+S, double clicks, dragging, right clicks, and the menus of WPF
   programs. pure-computer says so when a window opens or closes without a cause it knows. The rest is simply missing,
-  so read the steps before you use them. An entry that you pick from a list is kept by its name, not as a parameter.
+  so read the steps before you use them. When you type a text and go on before a reading is done, twice in a row, the
+  second text is not written down; pure-computer says that a text changed and that it did not see by whom. An entry that
+  you pick from a list is kept by its name, not as a parameter.
 - Lessons were tested with that stand-in only, not yet with a person at a real mouse, keyboard and terminal.
 - "Irreversible" is a guess from names. A harmless name can hide anything.
 - An update can move a program to a new path; then you allow it again.

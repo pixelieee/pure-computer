@@ -132,6 +132,8 @@ export interface Signal {
   kind: "press" | "text" | "state";
   /** The element's number, or 0 when it was gone too fast. */
   n: number;
+  /** A text that changed where the keyboard was not, or not any more: the user may have typed it and gone on, or the program changed it. */
+  away?: boolean;
 }
 
 /** The requests, with what each takes and gives. */
@@ -166,6 +168,7 @@ export type HelperCode =
   | "no_option"
   | "elevated"
   | "stopped"
+  | "busy"
   | "bad_request"
   | "internal"
   | "timeout"
