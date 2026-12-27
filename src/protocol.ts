@@ -47,6 +47,8 @@ export interface TreeNode {
   checked?: "on" | "off" | "mixed";
   selected?: boolean;
   expanded?: boolean;
+  /** A combo or a password field that has the keyboard. Not every program tells of what is chosen or typed there. */
+  focused?: boolean;
   /** Text put in here would show, but the program would not learn of it. */
   richText?: boolean;
   /** Opening it would draw a list over the user's windows. */
@@ -97,12 +99,24 @@ export interface Picture {
   height: number;
 }
 
+/** Something that the user did while they show a routine. */
+export interface Signal {
+  /** A press, a changed text, or anything else that may have changed the element's state. */
+  kind: "press" | "text" | "state";
+  /** The element's number, or 0 when it was gone too fast. */
+  n: number;
+}
+
 /** The requests, with what each takes and gives. */
 export interface Requests {
   hello: { in: Record<never, never>; out: { protocol: number; platform: string } };
   windows: { in: Record<never, never>; out: WindowInfo[] };
   tree: { in: { window: WindowKey }; out: Tree };
   act: { in: ActRequest; out: ActResult };
+  /** Begins to listen to a window of the one program that a helper can watch. */
+  watch: { in: { window: WindowKey }; out: true };
+  /** What was heard in the watched windows since the last call. */
+  taught: { in: Record<never, never>; out: { signals: Signal[] } };
   picture: { in: { window: WindowKey; maxSide: number }; out: Picture };
 }
 export type Op = keyof Requests;

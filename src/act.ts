@@ -44,7 +44,8 @@ class Refused extends Error {
   }
 }
 
-const ABILITY: Record<Verb, Ability> = {
+/** What an element must offer for each verb. */
+export const ABILITY: Record<Verb, Ability> = {
   press: "press",
   set: "set",
   check: "check",

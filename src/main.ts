@@ -2,7 +2,6 @@
 // The `deskhand` command: joins the real helper, the user's settings and the terminal to the rest.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { createInterface } from "node:readline/promises";
 import { runCli } from "./cli.js";
 import { Hand } from "./hand.js";
 import { HelperProcess } from "./helper.js";
@@ -10,6 +9,7 @@ import { serveMcp } from "./mcp.js";
 import { RoutineFiles } from "./routine-file.js";
 import { Routines } from "./routines.js";
 import { readPermissions, routinesPath, settingsPath } from "./settings.js";
+import { ask, ended } from "./terminal.js";
 
 const VERSION = "0.1.0";
 
@@ -20,25 +20,22 @@ function hand(): Hand {
   return new Hand({ helper: new HelperProcess({ command }), permissions: () => readPermissions(settingsPath()) });
 }
 
-async function ask(question: string): Promise<string> {
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    return await terminal.question(question);
-  } finally {
-    terminal.close();
-  }
-}
+const routines = (hand: Hand) => new Routines(hand, new RoutineFiles(routinesPath()));
+const terminal = process.stdin.isTTY && process.stdout.isTTY;
 
 try {
   process.exitCode = await runCli(process.argv.slice(2), {
     file: settingsPath(),
     print: (text) => console.log(text),
-    ask: process.stdin.isTTY && process.stdout.isTTY ? ask : undefined,
+    ask: terminal ? (question) => ask(question, process.stdin, process.stdout) : undefined,
+    ended: terminal ? () => ended(process.stdin) : undefined,
     hand,
-    serve: (served) =>
-      serveMcp({ hand: served, routines: new Routines(served, new RoutineFiles(routinesPath())) }, VERSION, process.stdin, process.stdout),
+    routines,
+    serve: (served) => serveMcp({ hand: served, routines: routines(served) }, VERSION, process.stdin, process.stdout),
   });
 } catch (error) {
   console.error(`error: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;
+  // A lesson that failed still waits for its key.
+  if (terminal) process.stdin.setRawMode(false).destroy();
 }

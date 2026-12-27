@@ -15,7 +15,7 @@ static class Tree {
   static bool web; // The window that is being read belongs to a browser engine.
 
   /// An element of the window: as UI Automation knows it, or an entry of a closed menu.
-  public class Known { public int Number; public IUIAutomationElement Element; public Menu.Entry Entry; }
+  public class Known { public int Number; public string Key; public IntPtr Control; public IUIAutomationElement Element; public Menu.Entry Entry; }
 
   static readonly Dictionary<int, string> Roles = new Dictionary<int, string> {
     { 50000, "button" }, { 50001, "calendar" }, { 50002, "checkbox" }, { 50003, "combo" }, { 50004, "field" }, { 50005, "link" }, { 50006, "image" },
@@ -36,7 +36,7 @@ static class Tree {
   static IUIAutomationCacheRequest Request() {
     var request = Ui.CreateCacheRequest();
     // Values are not among them: they are read one by one, after the password fields are known.
-    foreach (var id in new[] { 30000, 30003, 30005, 30010, 30011, 30019, 30020, 30022, 30028, 30031, 30034, 30035, 30036, 30041, 30043, 30046, 30070, 30079, 30086 }) request.AddProperty(id);
+    foreach (var id in new[] { 30000, 30003, 30005, 30008, 30010, 30011, 30019, 30020, 30022, 30028, 30031, 30034, 30035, 30036, 30041, 30043, 30046, 30070, 30079, 30086 }) request.AddProperty(id);
     request.TreeScope = TreeScope.TreeScope_Subtree;
     request.TreeFilter = Ui.ControlViewCondition;
     return request;
@@ -86,11 +86,11 @@ static class Tree {
   static void Walk(IUIAutomationElement e, int depth, bool inCombo, Dictionary<string, Known> before, Dictionary<string, Known> now, List<object> nodes, ref int values, ref bool cut) {
     if (nodes.Count >= MaxNodes || depth > 200) { cut = true; return; }
     if (e.CachedNativeWindowHandle != IntPtr.Zero && Win.IsOther(reading, e.CachedNativeWindowHandle)) return;
-    var parts = e.GetCachedPropertyValue(30000) as int[];
-    string key = parts != null && parts.Length > 0 ? string.Join(".", parts) : "none-" + nodes.Count;
+    string key = Key(e.GetCachedPropertyValue(30000)) ?? "none-" + nodes.Count;
     if (now.ContainsKey(key)) key += "/" + nodes.Count;
     var known = Know(key, before, now);
     known.Element = e;
+    known.Control = e.CachedNativeWindowHandle;
 
     string role = Role(e.CachedControlType);
     bool password = Has(e, 30019), expands = Has(e, 30028);
@@ -100,6 +100,7 @@ static class Tree {
     if (e.CachedIsEnabled == 0) node["disabled"] = true;
     if (e.CachedIsOffscreen != 0) node["offscreen"] = true;
     if (password) node["password"] = true;
+    if ((password || role == "combo") && Has(e, 30008)) node["focused"] = true;
     if (Has(e, 30041)) { int state = State(e, 30086); node["checked"] = state == 1 ? "on" : state == 0 ? "off" : "mixed"; }
     if (Has(e, 30036) && Has(e, 30079)) node["selected"] = true;
     int expansion = State(e, 30070);
@@ -108,6 +109,10 @@ static class Tree {
     bool classic = e.CachedNativeWindowHandle != IntPtr.Zero && Act.TakesKeys(e.CachedNativeWindowHandle);
     if (hasValue && !password && (role == "field" || role == "combo" || role == "spinner" || role == "slider" || classic && role == "document") && values++ < MaxValues) {
       try { node["value"] = Cut(Value(e.GetCurrentPropertyValue(30045) as string)); } catch (Exception) { }
+    }
+
+    if (role == "combo" && !hasValue && values++ < MaxValues) {
+      try { var chosen = ((IUIAutomationSelectionPattern)e.GetCurrentPattern(10001)).GetCurrentSelection(); if (chosen.Length == 1) node["value"] = Cut(chosen.GetElement(0).CurrentName); } catch (Exception) { }
     }
 
     var children = e.GetCachedChildren();
@@ -148,7 +153,7 @@ static class Tree {
 
   static Known Know(string key, Dictionary<string, Known> before, Dictionary<string, Known> now) {
     Known known;
-    if (!before.TryGetValue(key, out known)) known = new Known { Number = ++last };
+    if (!before.TryGetValue(key, out known)) known = new Known { Number = ++last, Key = key };
     now[key] = known;
     return known;
   }
@@ -169,6 +174,15 @@ static class Tree {
   /// A box in a web page that holds formatted text. The engine writes into it without telling the page, so the text
   /// shows while the program does not know of it. An empty one cannot be told from a plain text area.
   public static bool IsRich(IUIAutomationElement field) { return field.FindFirst(TreeScope.TreeScope_Children, Ui.ControlViewCondition) != null; }
+
+  /// The key of an element, from the id that UI Automation gives it for as long as it lives.
+  public static string Key(object id) { var parts = id as int[]; return parts != null && parts.Length > 0 ? string.Join(".", parts) : null; }
+
+  /// The number of the element that `meant` accepts, from the last readings of all windows, or 0.
+  public static int Number(Func<Known, bool> meant) {
+    foreach (var known in Windows.Values) foreach (var element in known.Values) if (meant(element)) return element.Number;
+    return 0;
+  }
 
   public static Known Find(IntPtr window, int number) {
     Dictionary<string, Known> known;

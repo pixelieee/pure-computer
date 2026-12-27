@@ -33,6 +33,9 @@ export class FakeHelper {
   /** Every `act` that arrived, in order. */
   sent = [];
   closed = false;
+  /** Windows that are listened to, and what will be heard from them. */
+  watched = [];
+  signals = [];
   constructor(windows, trees) {
     this.windows = windows;
     this.trees = trees;
@@ -60,6 +63,12 @@ export class FakeHelper {
         known();
         this.sent.push(input);
         return { method: "accessibility", reached: false, already: false, unheard: false, cameToFront: false, ms: 1, ...(await this.onAct(input)) };
+      case "watch":
+        known();
+        this.watched.push(input.window.id);
+        return true;
+      case "taught":
+        return { signals: this.signals.splice(0) };
       case "picture":
         return this.onPicture();
       default:

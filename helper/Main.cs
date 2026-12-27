@@ -72,6 +72,8 @@ static class Program {
       case "windows": return Win.List();
       case "tree": return Tree.Read(Win.Find(request));
       case "act": return Act.Run(Win.Find(request), request);
+      case "watch": return Watch.Start(Win.Find(request));
+      case "taught": return new Dictionary<string, object> { { "signals", Watch.Take() } };
       case "picture": return Picture.Take(Win.Find(request), Number(request, "maxSide", 1280));
       default: throw new Fail("bad_request", "unknown op");
     }

@@ -7,6 +7,7 @@ import { type ActionRecord, Records, type Step } from "./record.js";
 import { Refs } from "./refs.js";
 import { type Replay, type ReplayOptions, replay } from "./replay.js";
 import type { Plan } from "./routine.js";
+import { Teacher } from "./teach.js";
 import { type View, type ViewOptions, view } from "./view.js";
 
 /** A window as the agent may know it. */
@@ -110,6 +111,11 @@ export class Hand {
   replay(plan: Plan, options: ReplayOptions, signal?: AbortSignal): Promise<Replay> {
     const context = { ...this.#context, signal, patience: this.#patience, keep: this.records.add.bind(this.records) };
     return this.#inOrder(() => replay(context, plan, options));
+  }
+
+  /** Begins a lesson: the user shows a routine in this program. */
+  teacher(program: string): Teacher {
+    return new Teacher({ helper: this.#helper, refs: this.#refs, permissions: this.#context.permissions }, program);
   }
 
   close(): void {

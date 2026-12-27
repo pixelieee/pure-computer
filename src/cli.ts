@@ -2,8 +2,10 @@
 import { existsSync, realpathSync } from "node:fs";
 import { isAbsolute } from "node:path/win32";
 import type { Hand } from "./hand.js";
+import { lesson } from "./lesson.js";
 import { isBrowser, type Level, programKey, refusedProgram } from "./programs.js";
 import { windowsReport } from "./report.js";
+import type { Routines } from "./routines.js";
 import { readPermissions, writePermissions } from "./settings.js";
 
 export interface CliContext {
@@ -11,7 +13,10 @@ export interface CliContext {
   print(text: string): void;
   /** Asks the person at the terminal. Undefined when nobody is there: then nothing can be allowed. */
   ask?(question: string): Promise<string>;
+  /** Settles when the person at the terminal ends a lesson, with whether to save it. Undefined when nobody is there. */
+  ended?(): Promise<boolean>;
   hand(): Hand;
+  routines(hand: Hand): Routines;
   serve(hand: Hand): Promise<void>;
 }
 
@@ -23,6 +28,7 @@ const HELP = `deskhand: background work in the user's desktop programs, for loca
   deskhand deny <path>          never, even if something asks for it
   deskhand forget <path>        take it off the list
   deskhand list                 the list
+  deskhand teach <name> <path>  show a routine once: records what you do in this program until you press Enter here
   deskhand mcp                  serve the four tools to an MCP client on stdin and stdout
 
 <path> is the full path of the program, as \`deskhand windows\` shows it.`;
@@ -47,6 +53,18 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
       try {
         if (command === "mcp") await context.serve(hand);
         else print(windowsReport(await hand.windows()));
+      } finally {
+        hand.close();
+      }
+      return 0;
+    }
+    case "teach": {
+      const [name, path] = rest;
+      if (!name || !path || rest.length > 2) return fail('Give a name and one program: deskhand teach <name> "<path>"');
+      if (!context.ended) return fail("Only a person at a terminal can teach.");
+      const hand = context.hand();
+      try {
+        await lesson(context.routines(hand), name, path, { print, ended: context.ended });
       } finally {
         hand.close();
       }

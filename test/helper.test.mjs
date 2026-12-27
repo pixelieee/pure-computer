@@ -43,4 +43,5 @@ test("the helper's source has no call that could disturb the user", () => {
     /SetForegroundWindow|BringWindowToTop|SwitchToThisWindow|SetActiveWindow|(?<!Auto)SetFocus\b|SendInput|mouse_event|keybd_event|SetCursorPos|SetWindowPos|ShowWindow|AttachThreadInput|SetKeyboardState|0x20[0-9A-E]\b/i;
   assert.equal(forbidden.exec(source)?.[0], undefined);
   assert.match(source, /AutoSetFocus = 0/);
+  assert.doesNotMatch(source, /SetWindowsHook|GetAsyncKeyState|GetKeyState|GetKeyboardState|RawInput|RegisterHotKey/i, "nor listens to keys");
 });

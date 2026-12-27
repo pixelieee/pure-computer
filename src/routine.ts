@@ -128,6 +128,10 @@ export function toPlan(records: readonly ActionRecord[], parameters: Readonly<Re
       steps.push({ kind: "user", why: `fill in the password field ${JSON.stringify(element?.name ?? "")}` });
       return;
     }
+    if (record.refusal === "needs_foreground" && element) {
+      steps.push({ kind: "user", why: `${asked.do} on ${element.role} ${JSON.stringify(element.name)}` });
+      return;
+    }
     if (record.outcome !== "confirmed") throw new NotRoutine(`Action ${record.number} was not confirmed. A routine can only hold what worked.`);
     if (!element || !window) throw new NotRoutine(`Action ${record.number} has no element.`);
     if (program !== undefined && program !== programKey(window.program)) throw new NotRoutine("A routine works in one program. Save one for each.");
