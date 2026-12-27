@@ -158,7 +158,7 @@ test("a password is not saved: the run stops for the user and goes on after them
   const stopped = await book.tool({ do: "run", name: "sign-in" });
   assert.match(stopped.text, /^2\. the user: fill in the password field "Name": Only the user/m);
   assert.match(stopped.text, /`from: 3`/);
-  assert.match((await book.tool({ do: "run", name: "sign-in", from: 3 })).text, /done, 1 steps/);
+  assert.match((await book.tool({ do: "run", name: "sign-in", from: 3 })).text, /done, 1 step,[\s\S]*Add": done$/);
 });
 
 test("only what was confirmed can be saved, and wrong arguments are said", async () => {

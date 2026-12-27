@@ -108,14 +108,16 @@ goes back one. No model takes part, and no step that changes a program is ever l
 
 | | deskhand | Freefall (its public protocol, December 2026) | webhand |
 |---|---|---|---|
-| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it | nothing yet |
-| Finds again by | role, name, id, surroundings, place | role and label, exactly one | |
-| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request | |
-| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks | |
-| Does not find a step | stops and says so | hands the rest to its planner | |
-| Gets better | yes, from its runs | not described | |
+| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it | the same as deskhand |
+| Finds again by | role, name, id, surroundings, place | role and label, exactly one | role, name, test id or id, surroundings, a text beside it; never the place |
+| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request | the same as deskhand, also inside names and addresses |
+| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks | the same as deskhand, and a `confirm` of the page |
+| Does not find a step | stops and says so | hands the rest to its planner | the same as deskhand |
+| Gets better | yes, from its runs | not described | the same as deskhand |
 
-webhand has no routines, so there is nothing to be alike with; this file and the record are the proposal for both.
+webhand has taken over the verbs, their arguments and the rules, so that whoever knows one knows the other; its
+`docs/ROUTINES.md` says what the web makes different. In a report of a run both say of a step that it is *done*, *not needed*,
+or where the run *stopped*. What single actions are called stays each tool's own.
 
 ## What a program writes is data
 

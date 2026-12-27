@@ -58,13 +58,13 @@ export function runReport({ routine, version, replay, learned }: RunReport, opti
   const lines = [
     stop
       ? `${routine.name}: stopped at step ${stop.step} of ${steps.length}`
-      : `${routine.name}: done, ${done.length} steps confirmed or not needed, ${replay.looks} looks, ${(replay.ms / 1000).toFixed(1)} s`,
+      : `${routine.name}: done, ${done.length} step${done.length === 1 ? "" : "s"}, ${replay.looks} looks, ${(replay.ms / 1000).toFixed(1)} s`,
   ];
   for (const { step, record } of done) {
     if (stop?.why === "action" && stop.step === step) continue;
     const { effects } = record ?? {};
     const opened = effects?.opened.length ? `, opened ${effects.opened.map(({ ref, title }) => `${ref} ${quote(title)}`).join(", ")}` : "";
-    lines.push(`${stepLine(steps[step - 1]!, step - 1, version.plan)}: ${record ? "confirmed" : "not needed"}${opened}`);
+    lines.push(`${stepLine(steps[step - 1]!, step - 1, version.plan)}: ${record ? "done" : "not needed"}${opened}`);
   }
   if (stop) {
     // The report of an action begins with its number in the session.
