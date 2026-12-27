@@ -1,52 +1,18 @@
-// The four tools an agent gets: their descriptions, the check of their arguments, and what they answer.
-import { type Hand, NotShown } from "./hand.js";
+// The tools an agent gets: their descriptions, the check of their arguments, and what they answer.
+import { NotShown } from "./hand.js";
 import { HelperError } from "./protocol.js";
 import { type Step, VERBS } from "./record.js";
-import { actionReport, lookReport, stepsReport, windowsReport } from "./report.js";
-
-export interface ToolAnswer {
-  text: string;
-  /** A PNG in base64. */
-  image?: string;
-  isError?: boolean;
-}
-
-interface Tool {
-  name: string;
-  description: string;
-  inputSchema: object;
-  run(hand: Hand, input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolAnswer>;
-}
-
-/** An argument that is missing or wrong. */
-class BadInput extends Error {}
-
-function text(input: Record<string, unknown>, key: string, required: true): string;
-function text(input: Record<string, unknown>, key: string, required?: false): string | undefined;
-function text(input: Record<string, unknown>, key: string, required = false): string | undefined {
-  const value = input[key];
-  if (value === undefined && !required) return undefined;
-  if (typeof value !== "string" || (required && !value)) throw new BadInput(`\`${key}\` must be a text.`);
-  return value;
-}
-
-function flag(input: Record<string, unknown>, key: string): boolean {
-  const value = input[key];
-  if (value !== undefined && typeof value !== "boolean") throw new BadInput(`\`${key}\` must be true or false.`);
-  return value === true;
-}
-
-function only(input: Record<string, unknown>, allowed: readonly string[]): void {
-  const extra = Object.keys(input).find((key) => !allowed.includes(key));
-  if (extra !== undefined) throw new BadInput(`Unknown argument ${JSON.stringify(extra)}. There are: ${allowed.join(", ") || "none"}.`);
-}
+import { lookReport, stepsReport, windowsReport } from "./report.js";
+import { NotRoutine } from "./routine.js";
+import { ROUTINE_TOOL } from "./routine-tool.js";
+import { BadInput, flag, type Input, only, type Session, text, type Tool, type ToolAnswer } from "./tool.js";
 
 const KEYS = ["Enter", "Escape", "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown", "Backspace", "Delete"];
 const DIRECTIONS = ["up", "down", "left", "right"];
 
 function toStep(value: unknown): Step {
   if (typeof value !== "object" || value === null || Array.isArray(value)) throw new BadInput("Every step must be an object.");
-  const input = value as Record<string, unknown>;
+  const input = value as Input;
   only(input, ["do", "element", "value", "irreversible"]);
   const verb = VERBS.find((candidate) => candidate === input.do);
   if (!verb) throw new BadInput(`\`do\` must be one of ${VERBS.join(", ")}.`);
@@ -72,7 +38,7 @@ export const TOOLS: readonly Tool[] = [
       additionalProperties: false,
       properties: { query: { type: "string", description: "Only windows whose title or program contains this." } },
     },
-    async run(hand, input) {
+    async run({ hand }, input) {
       only(input, ["query"]);
       return { text: windowsReport(await hand.windows(), text(input, "query")) };
     },
@@ -92,7 +58,7 @@ export const TOOLS: readonly Tool[] = [
         picture: { type: "boolean", description: "Add a picture of the window." },
       },
     },
-    async run(hand, input) {
+    async run({ hand }, input) {
       only(input, ["window", "find", "all", "picture"]);
       const look = await hand.look(text(input, "window", true), {
         find: text(input, "find"),
@@ -141,7 +107,7 @@ export const TOOLS: readonly Tool[] = [
         },
       },
     },
-    async run(hand, input, signal) {
+    async run({ hand }, input, signal) {
       only(input, ["steps"]);
       if (!Array.isArray(input.steps) || input.steps.length < 1 || input.steps.length > MAX_STEPS)
         throw new BadInput(`\`steps\` must be a list of 1 to ${MAX_STEPS} steps.`);
@@ -150,27 +116,17 @@ export const TOOLS: readonly Tool[] = [
       return { text: stepsReport(records, steps.length), isError: records.at(-1)?.outcome === "refused" };
     },
   },
-  {
-    name: "computer_routine",
-    description: "What was done on the desktop in this session, step by step. Saving and repeating steps will come here later.",
-    inputSchema: { type: "object", additionalProperties: false, required: ["do"], properties: { do: { type: "string", enum: ["history"] } } },
-    async run(hand, input) {
-      only(input, ["do"]);
-      if (input.do !== "history") throw new BadInput("`do` must be history.");
-      const records = hand.records.all();
-      return { text: records.length ? records.map(actionReport).join("\n") : "Nothing was done yet." };
-    },
-  },
+  ROUTINE_TOOL,
 ];
 
 /** Runs a tool. Expected failures become an answer that says what to do; undefined means there is no such tool. */
-export async function callTool(hand: Hand, name: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<ToolAnswer | undefined> {
+export async function callTool(session: Session, name: string, input: Input, signal?: AbortSignal): Promise<ToolAnswer | undefined> {
   const tool = TOOLS.find((candidate) => candidate.name === name);
   if (!tool) return undefined;
   try {
-    return await tool.run(hand, input, signal);
+    return await tool.run(session, input, signal);
   } catch (error) {
-    if (error instanceof BadInput || error instanceof NotShown) return { text: error.message, isError: true };
+    if (error instanceof BadInput || error instanceof NotShown || error instanceof NotRoutine) return { text: error.message, isError: true };
     if (error instanceof HelperError) return { text: `The window could not be read: ${error.message}`, isError: true };
     return { text: `deskhand failed: ${error instanceof Error ? error.message : String(error)}`, isError: true };
   }

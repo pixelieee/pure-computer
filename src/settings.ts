@@ -4,8 +4,14 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { LEVELS, type Level, type Permissions, programKey, SETTINGS_FILE } from "./programs.js";
 
-/** Where the list is kept. `DESKHAND_HOME` moves the folder; tests use that. */
-export const settingsPath = (env: NodeJS.ProcessEnv = process.env): string => join(env.DESKHAND_HOME || join(homedir(), ".deskhand"), SETTINGS_FILE);
+/** The folder for everything that deskhand keeps. `DESKHAND_HOME` moves it; tests use that. */
+const home = (env: NodeJS.ProcessEnv) => env.DESKHAND_HOME || join(homedir(), ".deskhand");
+
+/** Where the list is kept. */
+export const settingsPath = (env: NodeJS.ProcessEnv = process.env): string => join(home(env), SETTINGS_FILE);
+
+/** Where the routines are kept. */
+export const routinesPath = (env: NodeJS.ProcessEnv = process.env): string => join(home(env), "routines");
 
 /** Reads the list. No file means an empty list; a file that cannot be understood throws, and then nothing is allowed. */
 export function readPermissions(file: string): Map<string, Level> {

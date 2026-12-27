@@ -1,6 +1,12 @@
 // A helper that serves a small made-up desktop from memory, so that the tests need neither Windows nor a window.
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after } from "node:test";
 import { Hand } from "../../dist/hand.js";
 import { HelperError } from "../../dist/protocol.js";
+import { RoutineFiles } from "../../dist/routine-file.js";
+import { Routines } from "../../dist/routines.js";
 
 export const NOTES = "C:\\Apps\\Notes\\notes.exe";
 
@@ -70,7 +76,10 @@ export class FakeHelper {
 export function desk(nodes, { info = {}, level = "act" } = {}) {
   const helper = new FakeHelper([win(info)], { a1: [node("window", "My notes", { depth: 0 }), ...nodes] });
   const permissions = new Map(level ? [[NOTES.toLowerCase(), level]] : []);
-  const hand = new Hand({ helper, permissions: () => permissions, settle: 5 });
+  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20 });
+  const folder = mkdtempSync(join(tmpdir(), "deskhand-routines-"));
+  after(() => rmSync(folder, { recursive: true, force: true }));
+  const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)) };
   /** Looks, and gives the ref of the element with this name. */
   const ref = async (name) => {
     const listed = await hand.windows();
@@ -78,5 +87,5 @@ export function desk(nodes, { info = {}, level = "act" } = {}) {
     return view.lines[0].split(" ")[0];
   };
   const act = async (name, step) => (await hand.act([{ element: await ref(name), ...step }]))[0];
-  return { helper, hand, permissions, ref, act };
+  return { helper, hand, session, folder, permissions, ref, act };
 }

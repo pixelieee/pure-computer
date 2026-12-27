@@ -7,7 +7,9 @@ import { runCli } from "./cli.js";
 import { Hand } from "./hand.js";
 import { HelperProcess } from "./helper.js";
 import { serveMcp } from "./mcp.js";
-import { readPermissions, settingsPath } from "./settings.js";
+import { RoutineFiles } from "./routine-file.js";
+import { Routines } from "./routines.js";
+import { readPermissions, routinesPath, settingsPath } from "./settings.js";
 
 const VERSION = "0.1.0";
 
@@ -33,7 +35,8 @@ try {
     print: (text) => console.log(text),
     ask: process.stdin.isTTY && process.stdout.isTTY ? ask : undefined,
     hand,
-    serve: (served) => serveMcp(served, VERSION, process.stdin, process.stdout),
+    serve: (served) =>
+      serveMcp({ hand: served, routines: new Routines(served, new RoutineFiles(routinesPath())) }, VERSION, process.stdin, process.stdout),
   });
 } catch (error) {
   console.error(`error: ${error instanceof Error ? error.message : String(error)}`);
