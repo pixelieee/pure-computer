@@ -51,10 +51,29 @@ This is a guard, not a wall: an agent that also has a shell can change files, th
 | `computer_windows` | Open windows and what is allowed in each. No titles of programs that are not allowed. |
 | `computer_look` | The controls of a window as text with refs like `e12`; `find`, `all`, `picture`. |
 | `computer_act` | Up to 20 steps: `press`, `set`, `check`, `uncheck`, `select`, `expand`, `collapse`, `scroll`, `show`, `key`. |
-| `computer_routine` | What was done in this session. Saving and repeating comes later. |
+| `computer_routine` | Saves what was done as a routine and repeats it in one call; also `history`, `list`, `show`, `mend`, `restore`. |
 
 An action ends in one of three ways: **confirmed** (its effect was seen), **sent, not confirmed** (look before you repeat
 it), or **refused** (nothing was sent).
+
+## Routines
+
+What an agent has done once it can save under a name, with parameters for what changes, and repeat with one call:
+
+```
+> computer_routine {"do": "save", "name": "add-person", "parameters": {"who": "Ada"}}
+> computer_routine {"do": "run", "name": "add-person", "parameters": {"who": "Grace"}}
+```
+
+- Elements are found again by what they are, never by their position on the screen. A run stops at the first step whose
+  element is not there exactly once, or whose effect is not confirmed, and says which.
+- A routine gives no permission. Programs you have not allowed stay closed to it. Steps that may be impossible to undo
+  need your word in every run, asked for before the first step. Passwords are never saved: the run stops there for you.
+- It gets shorter with use: what two runs in a row did not need, such as a look or a scroll, the next one tries without.
+  If that run does not get to the end, the version before is back. `restore` goes back too.
+- After a program has changed, `mend` lets one step go to the element that was used by hand instead.
+
+They are files in `~/.deskhand/routines`. A text that you do not name as a parameter is stored in them as it is.
 
 ## What works
 
@@ -91,6 +110,15 @@ in the program, or a file on the disk, shows it. No report claimed more than tha
 Only the scrolling and the combo in Character Map were judged by reading the element itself. `npm run test:everyday --
 notepad` repeats a row; the other names are files, charmap, iexpress, region and msinfo32.
 
+Routines, five runs each with other values, each in a program that was started anew. All 15 worked, judged by the file on
+the disk or by the page that the program showed in the end. By hand an agent needs a look and an act for each step.
+
+| Routine | Steps | By hand | First run | After learning |
+|---|---|---|---|---|
+| Notepad: open a file by name, replace its text, save | 5 | 10 calls | 1 call, 14 looks inside, 2.0 s | 12 looks, 1.8 s |
+| IExpress: four pages of its wizard | 5 | 10 calls | 1 call, 13 looks inside, 0.9 s | 11 looks, 0.8 s |
+| Character Map: font, box, combo, text | 4 | 8 calls | 1 call, 7 looks inside, 0.5 s | 4 looks, 0.4 s |
+
 An Electron window that was out of sight since it started describes nothing until it has been in sight once.
 
 ## Limits
@@ -102,6 +130,8 @@ An Electron window that was out of sight since it started describes nothing unti
 - A list with some hundred rows takes about 2 s to read, and each step reads it twice.
 - Programs that ask for administrator rights stay closed, such as the ODBC settings, Registry Editor and Computer
   Management.
+- A routine works in one program, and in the language that the program had when it was saved.
+- A routine in which only the user can do a step does not get shorter: no single run goes from the beginning to the end.
 - "Irreversible" is a guess from names. A harmless name can hide anything.
 - An update can move a program to a new path; then you allow it again.
 - Not tried yet: Office, Store apps and WinUI, the Explorer's own window, the old Media Player (it was never set up on

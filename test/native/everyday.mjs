@@ -4,31 +4,12 @@
 // Left out on purpose: explorer.exe and Store apps, because they open on the user's own desktop, and programs that ask
 // for administrator rights. The file view of the Explorer is used through the Open dialog of Notepad. Nothing here may
 // lead to a message box: it would make a sound.
-import { execFileSync, spawn } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { Hand } from "../../dist/hand.js";
-import { HelperProcess } from "../../dist/helper.js";
-import { programKey } from "../../dist/programs.js";
-import { assertTestDesktop } from "./windows.mjs";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { cleanUp, Driven, dist, file, folder, nap, notepad, system } from "./driven.mjs";
 
-assertTestDesktop();
 const REPEATS = Number(process.env.DESKHAND_REPEATS ?? 10);
-const dist = resolve(import.meta.dirname, "..", "..", "dist");
-const system = join(process.env.SystemRoot ?? "C:\\Windows", "System32");
-const folder = mkdtempSync(join(tmpdir(), "deskhand-everyday-"));
-const nap = (ms) => new Promise((done) => setTimeout(done, ms));
-const file = join(folder, "note1.txt");
-for (let i = 0; i < 12; i++) writeFileSync(join(folder, `note${i}.txt`), `file ${i}\n`);
-
-/** Windows sends notepad.exe on to the Store app; a copy of the classic program stays what it is. */
-function notepad() {
-  mkdirSync(join(folder, "bin", "en-US"), { recursive: true });
-  copyFileSync(join(system, "notepad.exe"), join(folder, "bin", "notepad.exe"));
-  copyFileSync(join(system, "en-US", "notepad.exe.mui"), join(folder, "bin", "en-US", "notepad.exe.mui"));
-  return [join(folder, "bin", "notepad.exe"), file];
-}
 
 /** Each action: the step for try `i`, where its element is, and what in the program shows that it worked. */
 const PROGRAMS = {
@@ -169,65 +150,6 @@ const PROGRAMS = {
   },
 };
 
-class Driven {
-  constructor(path, args) {
-    this.path = path;
-    this.child = spawn(path, args, { stdio: "ignore", windowsHide: false, cwd: folder });
-    this.hand = new Hand({
-      helper: new HelperProcess({ command: join(dist, "helper", "deskhand-helper.exe") }),
-      permissions: () => new Map([[programKey(path), "act"]]),
-    });
-  }
-  async open() {
-    for (let i = 0; i < 100 && !this.window; i++) {
-      this.window = this.main = (await this.others())[0]?.ref;
-      await nap(100);
-    }
-    if (!this.window) throw new Error("no window opened");
-  }
-  async others() {
-    return (await this.hand.windows()).filter(({ info, ref }) => info.pid === this.child.pid && ref !== this.main);
-  }
-  async lines() {
-    return (await this.hand.look(this.window, { all: true, limit: 3000 })).view.lines.map((line) => line.trim());
-  }
-  async act({ find, ...step }) {
-    const line = (await this.lines()).find((candidate) => find.test(candidate) && /^e\d+ /.test(candidate));
-    if (!line) throw new Error(`nothing to act on matches ${find}`);
-    return (await this.hand.act([{ element: line.split(" ")[0], ...step }]))[0];
-  }
-  /** Waits up to a second until a line of the window matches, or until none does when `wanted` is false. */
-  async has(pattern, wanted = true) {
-    for (let i = 0; i < 10; i++) {
-      if ((await this.lines()).some((line) => pattern.test(line)) === wanted) return true;
-      await nap(100);
-    }
-    return false;
-  }
-  /** In System Information: goes to a list that is longer than the window. */
-  async showVariables() {
-    await this.act({ do: "expand", find: /treeitem "Software Environment"/ });
-    await this.act({ do: "select", find: /treeitem "Environment Variables"/ });
-    await this.has(/list "Environment Variables"/);
-    await nap(3000);
-  }
-  async titled(pattern) {
-    return pattern.test((await this.hand.look(this.window)).info.title);
-  }
-  async openDialog() {
-    await this.act({ do: "press", find: /menuitem "Open\.\.\."/ });
-    this.window = (await this.others())[0].ref;
-  }
-  async dismiss(title) {
-    const dialog = (await this.others()).find(({ info }) => info.title === title);
-    if (!dialog) return false;
-    this.window = dialog.ref;
-    await this.act({ do: "press", find: /button "Cancel"/ });
-    this.window = this.main;
-    return true;
-  }
-}
-
 const name = process.argv[2];
 const program = PROGRAMS[name];
 if (!program) throw new Error(`Name one of ${Object.keys(PROGRAMS).join(", ")}.`);
@@ -273,9 +195,7 @@ try {
   failed = true;
   console.log(`${name}: ${error.stack}`);
 } finally {
-  driven.hand.close();
-  driven.child.kill();
-  await nap(300);
-  rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  await driven.close();
+  await cleanUp();
 }
 process.exit(failed ? 1 : 0);
