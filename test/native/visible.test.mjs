@@ -1,12 +1,9 @@
 // What only the desktop that people see can show: which window is in front. Runs on a machine that is thrown away.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
-import { ask, assertTestDesktop, electron, TestWindow } from "./windows.mjs";
+import { ask, assertTestDesktop, electron, hands, TestWindow } from "./windows.mjs";
 
 assert.equal(assertTestDesktop(), "visible");
-const hands = (...args) => execFileSync(join(resolve(import.meta.dirname, "..", ".."), "dist", "test-native", "hands.exe"), args.map(String));
 const front = () => Number(ask("front"));
 let host;
 let target;

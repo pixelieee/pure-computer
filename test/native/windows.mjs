@@ -12,6 +12,10 @@ export const programs = [targets, ...(electron ? [electron] : [])];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 export const ask = (...args) => execFileSync(targets, args, { encoding: "utf8", windowsHide: true }).trim();
 
+/** The mouse and the keyboard of the machine, as a process of its own. They work only on a machine that is thrown away. */
+export const handsExe = join(root, "dist", "test-native", "hands.exe");
+export const hands = (...args) => execFileSync(handsExe, args.map(String), { encoding: "utf8", windowsHide: true }).trim();
+
 /** A text in the field and a press on the button right after it, as a user in a hurry does it. */
 export const hurry = (window, text) =>
   window.kind === "winforms"

@@ -31,6 +31,7 @@ export type Refusal =
   | "denied"
   | "state_unknown"
   | "cancelled"
+  | "user_active"
   | "helper";
 
 /** One step as the agent asked for it. */
@@ -44,6 +45,8 @@ export interface Step {
   /** The caller says that the user wants this although it may not be possible to undo it. Where a host asks the user, it
    * does not count, and is set only after the user's yes. */
   irreversible?: boolean;
+  /** With the user's own mouse and keyboard, for what cannot be done in the background. They are asked before each one. */
+  foreground?: boolean;
 }
 
 /** The element an action was meant for, described so that it can be found again in another run. */
@@ -69,7 +72,7 @@ export interface ActionRecord {
   /** The window's ref and title and the program's path; absent when the element was unknown. */
   window?: WindowMention & { program: string; name?: string };
   element?: ElementRecord;
-  /** How it was sent: `accessibility`, `control message`, or `none`. */
+  /** How it was sent: `accessibility`, `control message`, `mouse`, `keyboard`, or `none`. */
   method: string;
   outcome: Outcome;
   evidence: Evidence;
@@ -97,7 +100,7 @@ export interface Effects {
   /** Windows of the same program that appeared or went away. */
   opened: WindowMention[];
   closed: WindowMention[];
-  /** The program put itself in front. pure-computer never asks for that. */
+  /** The program is in front now and was not before. pure-computer never asks for that in the background. */
   cameToFront: boolean;
 }
 

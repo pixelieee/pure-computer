@@ -127,9 +127,8 @@ describe("on real windows", { concurrency: kinds.length }, () => {
             let note = "";
             if (kind === "electron" && action.find === "Rich box") {
               const { view } = await hand.look(ref, { find: "Rich box" });
-              assert.match(view.lines[0], /^field "Rich box" .*rich text: only the user can type here/);
-              if (action.name === "set rich text")
-                table.push([kind, state, action.name, "", "not offered", "", "rich text: only the user can type here"]);
+              assert.match(view.lines[0], /^e\d+ field "Rich box" .*rich text: not in the background/);
+              if (action.name === "set rich text") table.push([kind, state, action.name, "", "not offered", "", "rich text: not in the background"]);
               continue;
             }
             const element = await find(action.find);

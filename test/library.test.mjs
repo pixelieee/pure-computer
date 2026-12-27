@@ -20,6 +20,7 @@ test("a risky step waits for the host, which sees the program, the step, the rec
     window: "My notes",
     does: 'press button "Send"',
     irreversible: true,
+    foreground: false,
     why: 'the word "Send" on the button',
     receiver: "ada@example.org",
     fields: [

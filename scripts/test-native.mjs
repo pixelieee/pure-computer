@@ -46,12 +46,16 @@ const run = (place, file, ...args) => {
 const screen = (...size) => execFileSync(join(out, "screen.exe"), size.map(String), { stdio: "inherit" });
 
 if (kind === "visible") {
+  run("hidden", "lent.test.mjs");
+  run("visible", "lent.test.mjs");
   run("visible", "visible.test.mjs");
   run("visible", "pictures.test.mjs");
   for (const percent of [125, 150, 175]) {
     screen(1920, 1080, percent);
     run("visible", "pictures.test.mjs");
-    if (percent === 150) run("visible", "native.test.mjs");
+    if (percent !== 150) continue;
+    run("visible", "lent.test.mjs");
+    run("visible", "native.test.mjs");
   }
   screen(1024, 768, 100);
 } else {

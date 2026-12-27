@@ -16,6 +16,8 @@ export interface Question {
   does: string;
   /** It may be impossible to undo. */
   irreversible: boolean;
+  /** It uses the user's own mouse and keyboard for a moment. */
+  foreground: boolean;
   /** Why the user is asked, such as `the word "Send" on the button`. */
   why: string;
   /** The field that seems to name who gets it. */
@@ -37,8 +39,8 @@ export const deed = (step: Pick<Step, "do" | "value">, element: Pick<TreeNode, "
     ? `${step.do} ${element.role} ${quote(element.name)}`
     : `${step.do} ${quote(step.value)} on ${element.role} ${quote(element.name)}`;
 
-/** The question for a step on `node`. */
-export function toQuestion(step: Step, node: TreeNode, window: WindowInfo, tree: Tree, why: string): Question {
+/** The question for a step on `node`. `danger` says why it may be impossible to undo. */
+export function toQuestion(step: Step, node: TreeNode, window: WindowInfo, tree: Tree, danger: string | undefined): Question {
   const filled = tree.nodes.filter((other) => !other.password && other.value && ["field", "combo", "document"].includes(other.role));
   const receiver = filled.find((other) => RECEIVER.test(other.name.trim()))?.value;
   return {
@@ -46,8 +48,9 @@ export function toQuestion(step: Step, node: TreeNode, window: WindowInfo, tree:
     ...(window.name ? { name: window.name } : {}),
     window: window.title,
     does: deed(step, node),
-    irreversible: true,
-    why,
+    irreversible: danger !== undefined,
+    foreground: step.foreground === true,
+    why: danger ?? "it cannot be done in the background",
     ...(receiver === undefined ? {} : { receiver }),
     fields: filled.slice(0, MAX_FIELDS).map(({ name, value }) => ({ name, value: value!.slice(0, MAX_VALUE) })),
   };

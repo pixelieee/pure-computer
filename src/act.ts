@@ -28,6 +28,7 @@ const REFUSALS: Partial<Record<string, Refusal>> = {
   bad_request: "invalid",
   elevated: "not_allowed",
   stopped: "cancelled",
+  interrupted: "user_active",
 };
 
 export interface Acted {
@@ -78,13 +79,14 @@ async function run(context: ActContext, asked: Step, draft: Draft, options: ActO
     draft.before = result.before;
     draft.after = result.after;
     draft.effects.cameToFront = result.cameToFront;
-    const old = mayBeOld(window);
+    const old = !step.foreground && mayBeOld(window); // With the user's hands it was in front.
     if (result.already && old)
       throw new Refused("state_unknown", "It seems to be so already, but the window is out of sight and may show an old state.");
     // Out of sight, reading the wanted state proves something only if it was different before.
     const reached = result.reached && !(old && result.before === result.after);
     if (reached) settleOutcome(draft, "confirmed", result.already ? "already_so" : "read_back");
     else draft.outcome = "not_confirmed";
+    if (result.notGivenBack) draft.note = "Windows did not let the window that was in front before come back. Tell the user.";
     if (result.unheard) draft.note = "The text shows in the box, but the program was probably not told of it. Ask the user to type it.";
   } catch (error) {
     if (!(error instanceof HelperError) || !error.sent) throw error;
@@ -105,6 +107,7 @@ const spot = ({ box }: TreeNode, { box: { width, height } }: WindowInfo): Spot |
 
 function toRequest(step: Step, target: ElementRef, node: TreeNode, settle: number): ActRequest {
   const request: ActRequest = { window: target.window, node: node.n, expect: { role: node.role, name: node.name }, do: "press", settle };
+  if (step.foreground) request.foreground = true;
   if (step.do === "check" || step.do === "uncheck") return { ...request, do: "check", value: step.do === "check" ? "on" : "off" };
   return { ...request, do: step.do, value: step.value };
 }

@@ -35,18 +35,21 @@ export function describe(node: TreeNode): string {
   const state = [
     node.password && "password, never read or filled",
     node.disabled && "disabled",
-    node.richText && "rich text: only the user can type here",
+    node.richText && "rich text: not in the background",
     node.checked,
     node.selected && "selected",
     node.expanded !== undefined && !node.dropdown && (node.expanded ? "open" : "closed"),
-    node.dropdown && !node.can.includes("select") && !node.menu && "opens a list: only the user can",
+    node.dropdown && !node.can.includes("select") && !node.menu && "opens a list: not in the background",
   ].filter(Boolean);
   if (state.length) parts.push(`(${state.join(", ")})`);
   return parts.join(" ");
 }
 
-/** Whether an agent could name the element in an action. Being scrolled into view alone does not count. */
-const actionable = (node: TreeNode) => node.can.some((ability) => ability !== "show") || (node.offscreen === true && node.can.includes("show"));
+/** Whether an agent could name the element in an action, in the background or not. Being scrolled into view alone does not count. */
+const actionable = (node: TreeNode) =>
+  node.can.some((ability) => ability !== "show") ||
+  (node.offscreen === true && node.can.includes("show")) ||
+  ((node.richText || (node.dropdown && !node.menu)) === true && !node.disabled);
 
 /** The nodes worth a line, each with its depth among the others. */
 function* shown(nodes: readonly TreeNode[]): Generator<{ node: TreeNode; depth: number }> {

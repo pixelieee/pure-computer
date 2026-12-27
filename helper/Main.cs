@@ -3,10 +3,12 @@
 //   answer    {"id":1,"ok":true,"result":{...}}  or  {"id":1,"ok":false,"error":{"code":"gone","message":"...","sent":false}}
 //   event     {"id":1,"event":"sending"}   written right before the first thing that can change the program
 //   stop      {"op":"stop","id":7}         nothing is sent for the requests up to 7 any more; it gets no answer
-// It decides nothing about permission; src/ does that. It never activates a window and never sends mouse input.
+// It decides nothing about permission; src/ does that. It activates a window and sends input only in `Lent`, for a step
+// that asks for it, and in `Front`. Started with the word `guard` it is the process that gives back what was lent.
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
@@ -18,7 +20,7 @@ class Fail : Exception {
 }
 
 static class Program {
-  const int Protocol = 3;
+  const int Protocol = 4;
   const int TimedOut = unchecked((int)0x80131505); // How UI Automation says that a program did not answer.
   static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 64 * 1024 * 1024 };
   static readonly StreamWriter Out = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
@@ -42,8 +44,9 @@ static class Program {
   }
 
   [MTAThread]
-  static void Main() {
+  static int Main(string[] args) {
     Win.SetProcessDpiAwarenessContext(new IntPtr(-4));
+    if (args.Length == 5 && args[0] == "guard") return Guard.Wait(args.Skip(1).ToArray());
     var worker = new Thread(Work) { IsBackground = true };
     worker.SetApartmentState(ApartmentState.MTA);
     worker.Start();
@@ -57,6 +60,7 @@ static class Program {
       }
     }
     Environment.Exit(0);
+    return 0;
   }
 
   /// The next request, or null when none comes in time.
@@ -104,12 +108,13 @@ static class Program {
       case "calm": Stir.Calm(Number(request, "within", 0), Number(request, "quiet", 0)); return true;
       case "watch": return Watch.Start(Win.Find(request));
       case "taught": return new Dictionary<string, object> { { "signals", Watch.Take() } };
-      case "picture": return Picture.Take(Win.Find(request), Get(request, "part") as Dictionary<string, object>, Number(request, "maxSide", 0), Get(request, "small") is bool && (bool)Get(request, "small"), Text(request, "since"));
+      case "picture": return Picture.Take(Win.Find(request), Get(request, "part") as Dictionary<string, object>, Number(request, "maxSide", 0), Flag(request, "small"), Text(request, "since"));
       default: throw new Fail("bad_request", "unknown op");
     }
   }
 
   public static object Get(Dictionary<string, object> from, string key) { object value; return from.TryGetValue(key, out value) ? value : null; }
   public static string Text(Dictionary<string, object> from, string key) { return Get(from, key) as string ?? ""; }
+  public static bool Flag(Dictionary<string, object> from, string key) { var value = Get(from, key); return value is bool && (bool)value; }
   public static int Number(Dictionary<string, object> from, string key, int otherwise) { var value = Get(from, key); return value is int ? (int)value : otherwise; }
 }

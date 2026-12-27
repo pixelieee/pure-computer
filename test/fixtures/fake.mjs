@@ -105,11 +105,11 @@ export class FakeHelper {
   }
 }
 
-/** A desktop with one window of a program that may be acted on. `ask` and `tell` are what a host would give. */
-export function desk(nodes, { info = {}, level = "act", ask, tell } = {}) {
+/** A desktop with one window of a program that may be acted on. `ask`, `lend` and `tell` are what a host would give. */
+export function desk(nodes, { info = {}, level = "act", ask, lend, tell } = {}) {
   const helper = new FakeHelper([win(info)], { a1: [node("window", "My notes", { depth: 0 }), ...nodes] });
   const permissions = new Map(level ? [[NOTES.toLowerCase(), level]] : []);
-  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20, ask, tell });
+  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20, ask, lend, tell });
   const folder = mkdtempSync(join(tmpdir(), "pure-computer-routines-"));
   after(() => rmSync(folder, { recursive: true, force: true }));
   const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)), allow: "Ask the user." };

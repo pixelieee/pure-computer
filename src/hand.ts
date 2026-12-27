@@ -77,6 +77,8 @@ export interface HandOptions {
   permissions(): Permissions;
   /** Asks the user before a step that may be impossible to undo. Without it the caller's `irreversible` decides. */
   ask?: Ask;
+  /** Asks the user to lend their mouse and keyboard for one step. Without it they are never used. */
+  lend?: Ask;
   tell?: Tell;
   /** How long to wait for an effect, in ms. */
   settle?: number;
@@ -115,9 +117,15 @@ export class Hand {
       unsure: new Set(),
       settle: options.settle ?? 500,
       ask: options.ask,
+      lend: options.lend,
       tell: this.#tell,
       signal: this.#stop.signal,
     };
+  }
+
+  /** Whether a step may ask for the user's own mouse and keyboard. */
+  get lends(): boolean {
+    return this.#context.lend !== undefined;
   }
 
   /** The open windows with what is allowed in each. The caller must not show the title of one that may not be looked at. */

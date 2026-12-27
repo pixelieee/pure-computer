@@ -1,7 +1,7 @@
 // What goes over the pipe to the native helper: one JSON per line each way. Nothing here is specific to one system,
 // so that a helper for another one can answer the same requests.
 
-export const PROTOCOL = 3;
+export const PROTOCOL = 4;
 
 /** Names one window for as long as it lives. All three must match, because systems use ids again. */
 export interface WindowKey {
@@ -87,6 +87,8 @@ export interface ActRequest {
   expect: { role: string; name: string };
   do: "press" | "set" | "check" | "select" | "expand" | "collapse" | "scroll" | "show" | "key";
   value?: string;
+  /** With the user's own mouse and keyboard, which they have lent for this. Everything is given back before the answer. */
+  foreground?: boolean;
   /** How long to wait for the wanted state, in ms. */
   settle: number;
 }
@@ -99,6 +101,8 @@ export interface ActResult {
   already: boolean;
   /** The text shows, but the program was not told that it changed. */
   unheard: boolean;
+  /** The window that was in front before could not be put back there. */
+  notGivenBack?: boolean;
   cameToFront: boolean;
   before?: string;
   after?: string;
@@ -168,6 +172,7 @@ export type HelperCode =
   | "no_option"
   | "elevated"
   | "stopped"
+  | "interrupted"
   | "busy"
   | "bad_request"
   | "internal"

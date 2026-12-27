@@ -1,5 +1,6 @@
 // The tools an agent gets: their descriptions, the check of their arguments, and what they answer.
 import { type LookOptions, NotShown } from "./hand.js";
+import { KEYS_HELP } from "./lent.js";
 import { HelperError } from "./protocol.js";
 import { type Step, VERBS } from "./record.js";
 import { lookReport, stepsReport, windowsReport } from "./report.js";
@@ -10,19 +11,28 @@ import { BadInput, type Desk, flag, type Input, only, text, type Tool, type Tool
 const KEYS = ["Enter", "Escape", "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown", "Backspace", "Delete"];
 const DIRECTIONS = ["up", "down", "left", "right"];
 
-function toStep(value: unknown, hostAsks: boolean): Step {
+/** What the caller of the tools has a say in. */
+interface Rights {
+  /** The host asks the user before a risky step, so the agent cannot say that they want it. */
+  hostAsks: boolean;
+  /** The host can ask the user for their mouse and keyboard. */
+  lends: boolean;
+}
+
+function toStep(value: unknown, { hostAsks, lends }: Rights): Step {
   if (typeof value !== "object" || value === null || Array.isArray(value)) throw new BadInput("Every step must be an object.");
   const input = value as Input;
-  only(input, ["do", "element", "value", ...(hostAsks ? [] : ["irreversible"])]);
+  only(input, ["do", "element", "value", ...(hostAsks ? [] : ["irreversible"]), ...(lends ? ["foreground"] : [])]);
   const verb = VERBS.find((candidate) => candidate === input.do);
   if (!verb) throw new BadInput(`\`do\` must be one of ${VERBS.join(", ")}.`);
   const step: Step = { do: verb, element: text(input, "element", true), value: text(input, "value") };
   if (step.value === undefined) delete step.value;
   if (flag(input, "irreversible")) step.irreversible = true;
+  if (flag(input, "foreground")) step.foreground = true;
   if (verb === "set" && step.value === undefined) throw new BadInput("`set` needs the text in `value`.");
   if (verb === "scroll" && !DIRECTIONS.includes(step.value ?? ""))
     throw new BadInput(`\`scroll\` needs a direction in \`value\`: ${DIRECTIONS.join(", ")}.`);
-  if (verb === "key" && !KEYS.includes(step.value ?? ""))
+  if (verb === "key" && !step.foreground && !KEYS.includes(step.value ?? ""))
     throw new BadInput(`\`key\` needs one of these in \`value\`: ${KEYS.join(", ")}. Shortcuts do not work in the background.`);
   return step;
 }
@@ -46,8 +56,13 @@ const IRREVERSIBLE = {
   description: "Set to true only when the user has asked for exactly this step and it may not be possible to undo it: delete, send, pay, publish.",
 };
 
-/** The tools for windows. Where a host asks the user itself, `computer_act` has no `irreversible`. */
-export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
+const FOREGROUND = {
+  type: "boolean",
+  description: `Use the user's own mouse and keyboard for this step, only after it was refused because it needs the foreground. The user is asked each time, and it stops as soon as they touch either. Works with press, set (one line) and key: ${KEYS_HELP}.`,
+};
+
+/** The tools for windows. `computer_act` has `irreversible` and `foreground` only where they mean something. */
+export const windowTools = (rights: Rights): readonly Tool<Desk>[] => [
   {
     name: "computer_windows",
     description: "List the open windows on the user's desktop, with what is allowed in each program: look, act, act without typing, or never.",
@@ -144,7 +159,8 @@ export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
                 type: "string",
                 description: `set: the text. select: the entry of a combo. scroll: ${DIRECTIONS.join(", ")}. key: ${KEYS.join(", ")}.`,
               },
-              ...(hostAsks ? {} : { irreversible: IRREVERSIBLE }),
+              ...(rights.hostAsks ? {} : { irreversible: IRREVERSIBLE }),
+              ...(rights.lends ? { foreground: FOREGROUND } : {}),
             },
           },
         },
@@ -154,7 +170,7 @@ export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
       only(input, ["steps"]);
       if (!Array.isArray(input.steps) || input.steps.length < 1 || input.steps.length > MAX_STEPS)
         throw new BadInput(`\`steps\` must be a list of 1 to ${MAX_STEPS} steps.`);
-      const steps = input.steps.map((step) => toStep(step, hostAsks)); // All are checked before the first is done.
+      const steps = input.steps.map((step) => toStep(step, rights)); // All are checked before the first is done.
       const records = await hand.act(steps, signal);
       return { text: stepsReport(records, steps.length), isError: records.at(-1)?.outcome === "refused" };
     },
@@ -162,7 +178,7 @@ export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
 ];
 
 /** What the MCP server offers: the tools for windows, and routines. */
-export const TOOLS: readonly Tool[] = [...windowTools(false), ROUTINE_TOOL];
+export const TOOLS: readonly Tool[] = [...windowTools({ hostAsks: false, lends: false }), ROUTINE_TOOL];
 
 /** Runs a tool. Expected failures become an answer that says what to do; undefined means there is no such tool. */
 export async function callTool<S>(

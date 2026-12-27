@@ -4,7 +4,7 @@
 
 pure-computer lets an agent read and use ordinary Windows programs while you go on working. It does not move your
 pointer, take the keyboard focus, bring windows to the front or open lists over what you are reading. What cannot be
-done that way is refused, with a reason.
+done that way is refused, with a reason. An app can let you lend it your mouse and keyboard for one such step at a time.
 
 ```
 > computer_act {"steps": [{"do": "set", "element": "e2", "value": "Ada"}, {"do": "press", "element": "e16"}]}
@@ -92,6 +92,11 @@ const tools = createTools(hand, "Name it in computer_open; the user is asked the
   that `stamp`. It works beside a running list of steps. Nothing is drawn unless you call it, so call it while somebody looks.
 - `hand.show(ref)` puts a window in front. Call it only for a click of the user; it is not among the tools. It gives
   `false` when Windows does not allow it.
+- `lend: async (question, signal) => …` is optional. With it, the agent can ask for a step with the user's own mouse and
+  keyboard, `foreground: true`, for what does not work in the background: `press`, a `key` such as `Ctrl+B`, and `set` in a
+  rich text box (one line, 500 letters). The user is asked for every such step; `question.foreground` is true, and
+  `question.irreversible` says whether it is risky too. The window comes to the front for about a second. The step waits
+  until the user rests, ends as soon as they touch the mouse or a key, and gives the window and the pointer back.
 - `npm run build:host` makes `dist/host`: one folder with the library, its types and the helper, without dependencies. Copy
   it into the app and import its `index.js`.
 - An app that packs its files names the helper itself: `helper: "…\\pure-computer-helper.exe"`, with `UIA.dll` beside it.
@@ -217,7 +222,8 @@ An Electron window that was out of sight since it started describes nothing unti
 
 ## Limits
 
-- No shortcuts, dragging, right click, hover or typing at the caret: they need the foreground.
+- No dragging, right click, hover or typing at the caret. Shortcuts and rich text only in a host whose user lends mouse and
+  keyboard for it. That was tried on the machines of the checks, with a process that plays the user, not yet with a person.
 - Programs that draw everything themselves describe no controls; a picture is all there is. The same goes for single
   controls, such as the grid in Character Map.
 - A window that is all of one colour, or that keeps itself out of screenshots, has no picture. The answer says so.

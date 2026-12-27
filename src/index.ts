@@ -21,6 +21,11 @@ export interface HostOptions {
   permissions(): Permissions;
   /** Asks the user before a step that may be impossible to undo. Nothing else can allow one. */
   ask: Ask;
+  /**
+   * Asks the user to lend their own mouse and keyboard for this one step, such as a shortcut or a text in a rich text box.
+   * Without it, that is never done. Everything is given back after the step, and the first touch of the user ends it.
+   */
+  lend?: Ask;
   /** Gets each thing that the hand does, as it happens. */
   tell?: Tell;
   /** Where the native helper is, when the host does not keep it beside this file. It needs its `UIA.dll` there too. */
@@ -28,9 +33,9 @@ export interface HostOptions {
 }
 
 /** Makes a hand for one task. Nothing is started before its first call. End it with `close`. */
-export function createHand({ permissions, ask, tell, helper }: HostOptions): Hand {
+export function createHand({ permissions, ask, lend, tell, helper }: HostOptions): Hand {
   // Wrapped, so that a host without types that forgets `ask` gets an error at a risky step, and not a yes from the model.
-  return new Hand({ helper: startHelper(helper), permissions, ask: (question, signal) => ask(question, signal), tell });
+  return new Hand({ helper: startHelper(helper), permissions, ask: (question, signal) => ask(question, signal), lend, tell });
 }
 
 /** The same hand as tools for a model: text answers in which a program's words are marked as data. */
@@ -42,7 +47,7 @@ export interface HandTools {
 
 /** `allow` tells the model how a program gets allowed, such as "Name it in computer_open; the user is asked then." */
 export function createTools(hand: Hand, allow: string): HandTools {
-  const tools = windowTools(true);
+  const tools = windowTools({ hostAsks: true, lends: hand.lends });
   const desk: Desk = { hand, allow };
   return {
     definitions: tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })),

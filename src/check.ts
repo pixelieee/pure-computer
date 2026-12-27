@@ -2,6 +2,7 @@
 // whether the user has to be asked first. What does not pass ends here, with nothing sent.
 import type { Tell } from "./events.js";
 import { alike } from "./find.js";
+import { unlendable } from "./lent.js";
 import { NoSuchPlace, type Pictures, type Taken, unmoved } from "./pictures.js";
 import { judge, mayAct, type Permissions, SETTINGS_FILE } from "./programs.js";
 import type { Ability, Helper, Tree, TreeNode, WindowInfo, WindowKey } from "./protocol.js";
@@ -22,6 +23,8 @@ export interface ActContext {
   settle: number;
   /** Set where a host asks the user. Then only its answer allows a risky step, whatever the step says of itself. */
   ask?: Ask;
+  /** Asks the user to lend their mouse and keyboard for one step. Without it they are never used. */
+  lend?: Ask;
   tell: Tell;
   signal: AbortSignal;
 }
@@ -96,8 +99,10 @@ export function elementRecord(tree: Tree, node: TreeNode, ref: string): ElementR
  */
 export async function check(context: ActContext, step: Step, draft: Draft, before?: Reading, picture?: Taken): Promise<Ready> {
   unlessStopped(context.signal);
+  if (step.foreground && !context.lend) throw new Refused("needs_foreground", "Nobody here can lend the user's mouse and keyboard.");
   const ready = await prepare(context, step, draft, before);
   if (picture) stillAt(picture, ready.window);
+  if (step.foreground) return approved(context, context.lend!, step, draft, ready); // One question for both.
   if (!ready.danger) return ready;
   if (context.ask) return approved(context, context.ask, step, draft, ready);
   if (!step.irreversible) throw new Refused("irreversible", `This may not be possible to undo: ${ready.danger}.`);
@@ -143,6 +148,12 @@ function usable(context: ActContext, step: Step, target: ElementRef, window: Win
   if (node.disabled) throw new Refused("disabled", "The element is disabled.");
   if (step.value?.toLowerCase().includes(SETTINGS_FILE)) throw new Refused("not_allowed", "The text names pure-computer's own settings file.");
 
+  if (step.foreground) {
+    const why = unlendable(step, node, window);
+    if (why) throw new Refused("invalid", why);
+    return node;
+  }
+
   // Asked to scroll an item, scroll the list around it.
   const ability = ABILITY[step.do];
   const acted =
@@ -164,7 +175,7 @@ function usable(context: ActContext, step: Step, target: ElementRef, window: Win
 /** Asks the user, and then makes sure that what they said yes to is still what would be done. */
 async function approved(context: ActContext, ask: Ask, step: Step, draft: Draft, ready: Ready): Promise<Ready> {
   const { signal } = context;
-  const question = (of: Ready) => toQuestion(step, of.node, of.window, of.tree, of.danger ?? "");
+  const question = (of: Ready) => toQuestion(step, of.node, of.window, of.tree, of.danger);
   const asked = question(ready);
   const stopped = new Promise<false>((resolve) => signal.addEventListener("abort", () => resolve(false), { once: true }));
   const yes = await Promise.race([ask(asked, signal), stopped]);
@@ -172,6 +183,6 @@ async function approved(context: ActContext, ask: Ask, step: Step, draft: Draft,
   if (yes !== true) throw new Refused("denied", "The user did not allow this step.");
   const now = await prepare(context, step, draft);
   if (JSON.stringify(question(now)) !== JSON.stringify(asked)) throw new Refused("stale", "The window changed while the user was asked.");
-  draft.asked.irreversible = true;
+  if (now.danger) draft.asked.irreversible = true;
   return now;
 }
