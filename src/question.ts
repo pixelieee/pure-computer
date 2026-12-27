@@ -8,6 +8,8 @@ import { quote } from "./view.js";
 export interface Question {
   /** Full path of the program. */
   program: string;
+  /** What the program calls itself in the user's language, such as "Notepad". */
+  name?: string;
   /** The window's title. */
   window: string;
   /** What the step does, such as `press button "Send"`. */
@@ -41,6 +43,7 @@ export function toQuestion(step: Step, node: TreeNode, window: WindowInfo, tree:
   const receiver = filled.find((other) => RECEIVER.test(other.name.trim()))?.value;
   return {
     program: window.program,
+    ...(window.name ? { name: window.name } : {}),
     window: window.title,
     does: deed(step, node),
     irreversible: true,

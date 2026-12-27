@@ -11,6 +11,8 @@ host ──import──▶ index ─▶ hand, tools                             
 user ──terminal──▶ main ─▶ cli ─▶ settings                                    Act      one action
                             └ lesson ─▶ teach ─▶ record, routines             Picture  one picture
                                                                               Stir     changed? at rest?
+                                                                              Capture  the system's picture
+                                                                              Front    show, for the user only
                                                                               Watch    what the user does
                                                                               Notices  heard by Stir and Watch
 ```
@@ -22,6 +24,7 @@ user ──terminal──▶ main ─▶ cli ─▶ settings                    
 | `programs`, `settings`, `risk` | What is never allowed; the user's list on disk; names that warn. |
 | `refs`, `view` | Names that are never used twice; controls as lines, and the difference of two readings. |
 | `check`, `act`, `observe` | All that is known before sending; one action from request to record; what came of it. |
+| `pictures` | The pictures that were given out: what a point in one of them means, and until when. |
 | `question`, `events` | What a host's user is asked before a risky step; what a host can show while the hand works. |
 | `hand` | A session: one call after the other, and the stop. |
 | `report`, `tools` | Text for the agent; the tools. |
@@ -58,6 +61,26 @@ rests after 250 ms. A notice only says when to look. What counts is still what i
 
 In a list of steps the reading after one step is the reading before the next one, if both are in the same window. The
 helper compares the control with it once more right before it acts. Five seconds after the last action it stops listening.
+
+## Pictures
+
+`Win.Frame` is the one origin: a window's box on the screen, its controls and its pictures all count from the visible
+corner of the window, in real pixels. A picture for the agent is at most 1568 px long, since models make larger ones
+smaller themselves, and gets a name (`p2`). The lines of that look give each control's middle in the picture's own pixels.
+A part of it is taken from the window at full resolution and is a picture with a name too. Once the window has moved, or
+has another size, the names of its pictures no longer lead anywhere.
+
+The window draws itself into the picture (`PrintWindow`). Where that gives one colour, `helper/Capture` asks
+Windows.Graphics.Capture. **That part is not tested:** Windows refuses it on a desktop that is not shown, where all tests
+run. In `docs/probe` the same calls took 26 to 59 ms on a shown one.
+
+`hand.picture` is for a person who watches. It draws only when it is called, does not wait for the steps that run, reads
+no controls, and gives nothing when the picture would be the same as the one with the stamp that the caller has. A call
+takes 17 ms for the Electron test window and 33 ms for the WinForms one. Nearly all of that is the window drawing itself,
+so it is the same when nothing has changed.
+
+`hand.show` is the only way to the front, for a click of the user in the host. No tool leads there, and a test checks that
+nothing else in the helper does.
 
 ## Who says yes, and who stops
 

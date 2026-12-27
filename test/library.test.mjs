@@ -16,6 +16,7 @@ test("a risky step waits for the host, which sees the program, the step, the rec
   assert.equal(helper.sent.length, 0);
   assert.deepEqual(questions[0], {
     program: NOTES,
+    name: "Notes",
     window: "My notes",
     does: 'press button "Send"',
     irreversible: true,
@@ -97,7 +98,7 @@ test("the host hears which window is used, what is done and where", async () => 
   const { act, hand } = desk([send()], { ask: async () => true, tell: (event) => events.push(event) });
   await act("Send", { do: "press" });
   hand.stop();
-  const window = { ref: "w1", title: "My notes", program: NOTES };
+  const window = { ref: "w1", title: "My notes", program: NOTES, name: "Notes" };
   assert.deepEqual(events.slice(0, 2), [
     { type: "looked", window },
     { type: "begins", window, does: 'press button "Send"', at: { x: 60, y: 35, width: 400, height: 300 } },

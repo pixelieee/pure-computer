@@ -69,7 +69,7 @@ static class Tree {
     Walk(root, 0, false, before, now, nodes, ref values, ref cut);
     foreach (var gone in new List<IntPtr>(Windows.Keys)) if (!Win.IsWindow(gone)) Windows.Remove(gone);
     Windows[window] = now; // What is gone from the window loses its number for good.
-    return new Dictionary<string, object> { { "nodes", nodes }, { "cut", cut }, { "undescribed", undescribed }, { "minimised", Win.IsIconic(window) }, { "width", frame.R - frame.L }, { "height", frame.B - frame.T } };
+    return new Dictionary<string, object> { { "nodes", nodes }, { "cut", cut }, { "undescribed", undescribed }, { "minimised", Win.IsIconic(window) } };
   }
 
   static bool Empty(IUIAutomationElement root) {

@@ -44,12 +44,13 @@ test("a helper of another version and one that does not start are said to be so"
 
 test("the helper's source has no call that could disturb the user", () => {
   const folder = join(import.meta.dirname, "..", "helper");
-  const source = readdirSync(folder)
-    .map((file) => readFileSync(join(folder, file), "utf8").replace(/^\s*\/\/.*$/gm, ""))
-    .join("\n");
+  // Front.cs puts a window in front when the user has asked for it, and only `show` leads there.
+  const files = readdirSync(folder).filter((file) => file !== "Front.cs");
+  const source = files.map((file) => readFileSync(join(folder, file), "utf8").replace(/^\s*\/\/.*$/gm, "")).join("\n");
   const forbidden =
     /SetForegroundWindow|BringWindowToTop|SwitchToThisWindow|SetActiveWindow|(?<!Auto)SetFocus\b|SendInput|mouse_event|keybd_event|SetCursorPos|SetWindowPos|ShowWindow|AttachThreadInput|SetKeyboardState|0x20[0-9A-E]\b/i;
   assert.equal(forbidden.exec(source)?.[0], undefined);
+  assert.deepEqual(source.match(/.*\bFront\..*/g), ['      case "show": return Front.Show(Win.Find(request));']);
   assert.match(source, /AutoSetFocus = 0/);
   assert.doesNotMatch(source, /SetWindowsHook|GetAsyncKeyState|GetKeyState|GetKeyboardState|RawInput|RegisterHotKey/i, "nor listens to keys");
 });

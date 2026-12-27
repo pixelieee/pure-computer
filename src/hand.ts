@@ -3,7 +3,8 @@
 import { act } from "./act.js";
 import { type ActContext, type Draft, mayBeOld, type Reading, showsSettings } from "./check.js";
 import type { Tell, UsedWindow } from "./events.js";
-import { type Helper, HelperError, type Picture, type WindowInfo } from "./protocol.js";
+import { FULL, inPicture, NoSuchPlace, Pictures, SMALL, type Taken, toWindow } from "./pictures.js";
+import { type Box, type Helper, HelperError, type WindowInfo } from "./protocol.js";
 import { judge, judgeProgram, type Permissions, programKey, type Verdict } from "./programs.js";
 import type { Ask } from "./question.js";
 import { type ActionRecord, Records, type Step } from "./record.js";
@@ -18,6 +19,40 @@ export interface Listed {
   ref: string;
   info: WindowInfo;
   verdict: Verdict;
+}
+
+/** A picture that was taken, or why there is none. */
+interface Drawing {
+  taken?: Taken;
+  png?: string;
+  why?: string;
+}
+
+/** A picture that goes with a look. */
+export interface Picture {
+  /** Its name, for a step at a point of it and for a part of it: `p2`. */
+  ref: string;
+  /** Base64. */
+  png: string;
+  width: number;
+  height: number;
+}
+
+/** A small picture for a person to follow the work. */
+export interface LivePicture {
+  /** Base64. */
+  jpeg: string;
+  width: number;
+  height: number;
+  /** For `since` in the next call. */
+  stamp: string;
+}
+
+export interface LookOptions extends Pick<ViewOptions, "find" | "all" | "limit"> {
+  /** Also a picture of the window; its controls then say where they are in it: `@120,45`. */
+  picture?: boolean;
+  /** A picture of this part of an earlier one, in the pixels of that one, as sharp as the window itself. Only what is in it is listed. */
+  zoom?: Box & { picture: string };
 }
 
 export interface Look extends Listed {
@@ -55,11 +90,12 @@ const STOPPED = "The user has stopped this.";
 
 const mayLook = ({ level }: Verdict): boolean => level === "look" || level === "act";
 
-const used = ({ ref, info }: Listed): UsedWindow => ({ ref, title: info.title, program: info.program });
+const used = ({ ref, info }: Listed): UsedWindow => ({ ref, title: info.title, program: info.program, name: info.name });
 
 export class Hand {
   readonly records = new Records();
   readonly #refs = new Refs();
+  readonly #pictures = new Pictures();
   readonly #context: ActContext;
   readonly #helper: Helper;
   readonly #patience: number;
@@ -67,6 +103,7 @@ export class Hand {
   #last: Promise<unknown> = Promise.resolve();
   /** Aborted by `stop`; `resume` puts a new one in its place. */
   #stop = new AbortController();
+  #closed = false;
 
   constructor(options: HandOptions) {
     this.#helper = options.helper;
@@ -112,38 +149,55 @@ export class Hand {
     });
   }
 
-  look(ref: string, options: ViewOptions & { picture?: boolean } = {}): Promise<Look> {
+  look(ref: string, options: LookOptions = {}): Promise<Look> {
     return this.#inOrder(async () => {
       this.#unlessStopped();
-      const windows = await this.#list();
-      const info = this.#refs.findWindow(
-        ref,
-        windows.map((listed) => listed.info),
-      );
-      const listed = windows.find((candidate) => candidate.info === info);
-      if (!listed) throw new NotShown(`There is no open window ${ref}. List the windows again.`);
-      if (!mayLook(listed.verdict)) throw new NotShown(`Not allowed: ${listed.verdict.why}.`);
-      const window = { id: listed.info.id, pid: listed.info.pid, started: listed.info.started };
+      const listed = await this.#find(ref);
+      const { info } = listed;
+      const window = { id: info.id, pid: info.pid, started: info.started };
+      const { taken, png, why }: Drawing = options.picture || options.zoom ? await this.#draw(info, options.zoom) : {};
       const tree = await this.#helper.request("tree", { window });
       if (showsSettings(tree)) throw new NotShown("Not allowed: the window shows pure-computer's own settings.");
       this.#tell({ type: "looked", window: used(listed) });
-      const look: Look = {
+      const place = taken && ((box: Box) => inPicture(taken, box));
+      return {
         ...listed,
-        view: view(tree, (node) => this.#refs.element(window, this.#helper.generation, node), options),
+        view: view(tree, (node) => this.#refs.element(window, this.#helper.generation, node), {
+          ...options,
+          place,
+          placed: !!(taken && options.zoom),
+        }),
         cut: tree.cut,
         undescribed: tree.undescribed,
-        old: mayBeOld(listed.info),
+        old: mayBeOld(info),
+        picture: taken && png ? { ref: taken.ref, png, width: taken.width, height: taken.height } : undefined,
+        noPicture: why,
       };
-      if (options.picture) {
-        try {
-          look.picture = await this.#helper.request("picture", { window, maxSide: 1280 });
-        } catch (error) {
-          if (!(error instanceof HelperError)) throw error;
-          look.noPicture = error.message;
-        }
-      }
-      return look;
     });
+  }
+
+  /**
+   * A small picture of a window for a person to follow the work, or undefined when it is still the one with the stamp
+   * `since`. It is drawn when this is called and at no other time, and it does not wait for the steps that are running.
+   */
+  async picture(ref: string, { since, maxSide = SMALL }: { since?: string; maxSide?: number } = {}): Promise<LivePicture | undefined> {
+    const { id, pid, started } = (await this.#find(ref)).info;
+    try {
+      const { data, width, height, stamp } = await this.#helper.request("picture", { window: { id, pid, started }, maxSide, small: true, since });
+      return data === undefined ? undefined : { jpeg: data, width, height, stamp };
+    } catch (error) {
+      if (error instanceof HelperError) throw new NotShown(error.message);
+      throw error;
+    }
+  }
+
+  /**
+   * Puts a window in front of the others, restored if it was minimised. Only for a click of the user on something that says
+   * so, never for the agent. Gives whether the system let it: Windows does while the user is in the host's own window.
+   */
+  async show(ref: string): Promise<boolean> {
+    const { id, pid, started } = (await this.#find(ref)).info;
+    return this.#helper.request("show", { window: { id, pid, started } });
   }
 
   /** Does the steps in order and stops after the first one that is not confirmed. Gives a record for each step tried. */
@@ -191,11 +245,41 @@ export class Hand {
 
   /** Ends the helper process. Refs that were given out mean nothing after it. */
   close(): void {
+    this.#closed = true;
     this.#stop.abort();
     this.#helper.close();
   }
 
+  /** Takes a picture of a window, or of a part of an earlier picture of it. */
+  async #draw(info: WindowInfo, zoom?: LookOptions["zoom"]): Promise<Drawing> {
+    const { id, pid, started, box } = info;
+    let part: Box = { x: 0, y: 0, width: box.width, height: box.height };
+    try {
+      if (zoom) part = toWindow(this.#pictures.inWindow(zoom.picture, info), zoom);
+      const drawn = await this.#helper.request("picture", { window: { id, pid, started }, part, maxSide: FULL, small: false });
+      return { taken: this.#pictures.add(info, part, drawn), png: drawn.data };
+    } catch (error) {
+      if (error instanceof NoSuchPlace) throw new NotShown(error.message);
+      if (error instanceof HelperError) return { why: error.message };
+      throw error;
+    }
+  }
+
+  /** An open window that may be looked at. */
+  async #find(ref: string): Promise<Listed> {
+    const windows = await this.#list();
+    const info = this.#refs.findWindow(
+      ref,
+      windows.map((listed) => listed.info),
+    );
+    const listed = windows.find((candidate) => candidate.info === info);
+    if (!listed) throw new NotShown(`There is no open window ${ref}. List the windows again.`);
+    if (!mayLook(listed.verdict)) throw new NotShown(`Not allowed: ${listed.verdict.why}.`);
+    return listed;
+  }
+
   async #list(): Promise<Listed[]> {
+    if (this.#closed) throw new NotShown("The hand was closed.");
     const permissions = this.#context.permissions();
     const windows = await this.#helper.request("windows", {});
     return windows.map((info) => ({ ref: this.#refs.window(info), info, verdict: judge(info, permissions) }));

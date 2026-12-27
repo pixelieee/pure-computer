@@ -50,7 +50,7 @@ This is a guard, not a wall: an agent that also has a shell can change files, th
 |---|---|
 | `computer_windows` | Open windows and what is allowed in each. No titles of programs that are not allowed. |
 | `computer_open` | The windows of an allowed program; it is started when it has none. |
-| `computer_look` | The controls of a window as text with refs like `e12`; `find`, `all`, `picture`. |
+| `computer_look` | The controls of a window as text with refs like `e12`; `find`, `all`. With `picture` also a picture of the window, and where each control is in it; `zoom` shows a part of it sharply. |
 | `computer_act` | Up to 20 steps: `press`, `set`, `check`, `uncheck`, `select`, `expand`, `collapse`, `scroll`, `show`, `key`. |
 | `computer_routine` | Saves what was done as a routine and repeats it in one call; also `history`, `list`, `show`, `mend`, `restore`. |
 
@@ -81,6 +81,14 @@ const tools = createTools(hand, "Name it in computer_open; the user is asked the
   Only its `true` lets the step go. If the window has changed by then, the step is refused. In a host the agent's tool has
   no `irreversible`.
 - Every step has its record: what was asked, what was seen to change, and whether that is confirmed.
+- `hand.look(ref, { picture: true })` gives a PNG with a name, and lines that say where a control is in it:
+  `e2 button "Save" @120,45`. `{ zoom: { picture: "p1", x, y, width, height } }` gives a part of it at full resolution.
+- `hand.picture(ref, { since })` is for a live view: a small JPEG, or `undefined` when nothing has changed since the one with
+  that `stamp`. It works beside a running list of steps. Nothing is drawn unless you call it, so call it while somebody looks.
+- `hand.show(ref)` puts a window in front. Call it only for a click of the user; it is not among the tools. It gives
+  `false` when Windows does not allow it.
+- `npm run build:host` makes `dist/host`: one folder with the library, its types and the helper, without dependencies. Copy
+  it into the app and import its `index.js`.
 - An app that packs its files names the helper itself: `helper: "…\\pure-computer-helper.exe"`, with `UIA.dll` beside it.
 
 ## Routines
@@ -129,18 +137,19 @@ is.
 ## What works
 
 Measured with this tool on our own test windows on an invisible desktop, 10 tries each. Judged by what the windows
-themselves logged; no report claimed more than they did. Times are medians for the whole step with its check.
+themselves logged; no report claimed more than they did. Times are medians of 100 single steps with their checks, one
+program at a time (`node scripts/test-native.mjs speed`). In a list of ten each step took 0.14 s, 0.07 s and 0.06 s.
 
 | | WinForms | WPF | Electron |
 |---|---|---|---|
-| Look | 0.12 s, 219 controls | 0.16 s | 0.10 s |
-| Press | 10/10, 0.48 s | 10/10, 0.67 s | 10/10, 0.28 s |
-| Set a field | 10/10, 0.27 s | 10/10, 0.41 s | 10/10, 0.13 s |
+| Read the controls | 0.09 s, 234 of them | 0.03 s | 0.03 s |
+| Press | 10/10, 0.22 s | 10/10, 0.11 s | 10/10, 0.10 s |
+| Set a field | 10/10, 0.20 s | 10/10, 0.10 s | 10/10, 0.08 s |
 | Set rich text | 10/10 | refused | refused |
 | Check a box | 10/10 | 10/10 | 10/10 |
 | Select from a combo | 10/10 | 10/10 | refused |
 | Scroll | 10/10 | 10/10 | 10/10, but 9 not confirmed |
-| Key Enter | 10/10, not confirmed | refused | refused |
+| Key Enter | 10/10 | refused | refused |
 | Picture | yes | not on the invisible desktop | yes |
 
 All windows were covered completely. Minimised, WinForms and WPF do the same, without pictures. Electron does the same too,

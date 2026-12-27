@@ -1,5 +1,6 @@
 // Plays the native helper over the pipe. The request's node says how it behaves.
 import { createInterface } from "node:readline";
+import { PROTOCOL } from "../../dist/protocol.js";
 
 const later = new Map();
 const write = (message) => process.stdout.write(`${JSON.stringify(message)}\n`);
@@ -9,7 +10,7 @@ for await (const line of createInterface({ input: process.stdin })) {
     for (const [waiting, answer] of later) if (waiting <= id) answer();
     continue;
   }
-  if (op === "hello") write({ id, ok: true, result: { protocol: Number(process.argv[2] ?? 2), platform: "test" } });
+  if (op === "hello") write({ id, ok: true, result: { protocol: Number(process.argv[2] ?? PROTOCOL), platform: "test" } });
   else if (op === "windows") write({ id, ok: true, result: [] });
   else if (node === "hang") write({ id, event: "sending" });
   else if (node === "crash") {

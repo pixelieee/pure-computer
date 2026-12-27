@@ -2,8 +2,8 @@
 // window, for a cursor of the host's own.
 import type { ActionRecord, WindowMention } from "./record.js";
 
-/** A window that is being used. */
-export type UsedWindow = WindowMention & { program: string };
+/** A window that is being used, with its program's path and the program's name for the user. */
+export type UsedWindow = WindowMention & { program: string; name?: string };
 
 /** A point in a window and the window's size, in the window's own pixels. The size places the point in any picture of it. */
 export interface Spot {

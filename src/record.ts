@@ -66,7 +66,7 @@ export interface ActionRecord {
   at: string;
   asked: Step;
   /** The window's ref and title and the program's path; absent when the element was unknown. */
-  window?: WindowMention & { program: string };
+  window?: WindowMention & { program: string; name?: string };
   element?: ElementRecord;
   /** How it was sent: `accessibility`, `control message`, or `none`. */
   method: string;

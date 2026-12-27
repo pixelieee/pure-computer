@@ -26,8 +26,8 @@ compile("user");
 compile("targets", ...wpf, "/r:System.Xaml.dll", "/r:System.Windows.Forms.dll", "/r:System.Drawing.dll");
 const [kind, ...rest] = process.argv.slice(2);
 let failed = false;
-for (const file of kind ? [`${kind}.mjs`] : ["native.test.mjs", "teach.test.mjs", "library.test.mjs"]) {
-  const run = spawnSync(join(out, "desk.exe"), [kind === "speed" ? "600" : "120", process.execPath, join(source, file), ...rest], {
+for (const file of kind ? [`${kind}.mjs`] : ["native.test.mjs", "teach.test.mjs", "library.test.mjs", "pictures.test.mjs"]) {
+  const run = spawnSync(join(out, "desk.exe"), [kind === "speed" ? "600" : "300", process.execPath, join(source, file), ...rest], {
     stdio: ["ignore", "inherit", "inherit"],
     windowsHide: true,
   });

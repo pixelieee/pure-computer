@@ -59,7 +59,7 @@ static class Win {
     return inner; // 0: not known, and a window of an unknown program is refused.
   }
 
-  class Owned { public string Path = "", Started = "", Original = ""; public bool Elevated = true; }
+  class Owned { public string Path = "", Started = "", Original = "", Name = ""; public bool Elevated = true; }
 
   static Owned Describe(int pid) {
     var owned = new Owned();
@@ -78,7 +78,11 @@ static class Win {
         CloseHandle(token);
       }
     } finally { CloseHandle(process); }
-    try { owned.Original = FileVersionInfo.GetVersionInfo(owned.Path).OriginalFilename ?? ""; } catch (Exception) { }
+    try {
+      var version = FileVersionInfo.GetVersionInfo(owned.Path);
+      owned.Original = version.OriginalFilename ?? "";
+      owned.Name = (version.FileDescription ?? "").Trim();
+    } catch (Exception) { }
     return owned;
   }
 
@@ -96,10 +100,12 @@ static class Win {
     Owned owned;
     if (!known.TryGetValue(pid, out owned)) known[pid] = owned = Describe(pid);
     var name = Class(window);
+    var frame = Frame(window);
+    var box = new Dictionary<string, object> { { "x", frame.L }, { "y", frame.T }, { "width", frame.R - frame.L }, { "height", frame.B - frame.T } };
     return new Dictionary<string, object> {
-      { "id", window.ToInt64().ToString("x") }, { "pid", pid }, { "started", owned.Started }, { "program", owned.Path }, { "originalName", owned.Original },
+      { "id", window.ToInt64().ToString("x") }, { "pid", pid }, { "started", owned.Started }, { "program", owned.Path }, { "originalName", owned.Original }, { "name", owned.Name },
       { "title", Title(window) }, { "kind", Terminals.Contains(name) ? "terminal" : Credentials.Contains(name) ? "credentials" : "normal" },
-      { "elevated", owned.Elevated }, { "minimised", IsIconic(window) }, { "hidden", Hidden(window) }, { "pausesWhenHidden", PausesWhenHidden(window) } };
+      { "elevated", owned.Elevated }, { "box", box }, { "minimised", IsIconic(window) }, { "hidden", Hidden(window) }, { "pausesWhenHidden", PausesWhenHidden(window) } };
   }
 
   /// Whether a top-level window is one for the user, and not an unnamed part of another such as an open list.

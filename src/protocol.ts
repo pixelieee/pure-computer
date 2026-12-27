@@ -1,7 +1,7 @@
 // What goes over the pipe to the native helper: one JSON per line each way. Nothing here is specific to one system,
 // so that a helper for another one can answer the same requests.
 
-export const PROTOCOL = 2;
+export const PROTOCOL = 3;
 
 /** Names one window for as long as it lives. All three must match, because systems use ids again. */
 export interface WindowKey {
@@ -15,11 +15,15 @@ export interface WindowInfo extends WindowKey {
   program: string;
   /** The file name the maker gave the program; shows a renamed copy. */
   originalName: string;
+  /** What the program calls itself in the user's language, empty when it does not say. */
+  name?: string;
   title: string;
   kind: "normal" | "terminal" | "credentials";
   /** Runs with more rights than the user's ordinary programs. */
   elevated: boolean;
   minimised: boolean;
+  /** Where it is on the screen, in pixels, without the invisible edge that some systems add. */
+  box: Box;
   /** No part of it can be seen. */
   hidden: boolean;
   /** Its engine may stop updating while it is hidden, so that what is read can be old. */
@@ -74,9 +78,6 @@ export interface Tree {
   /** The program has not described its content yet. An engine that pauses out of sight does so when it is first seen. */
   undescribed: boolean;
   minimised: boolean;
-  /** The window's size in pixels, without the invisible edge that some systems add. */
-  width: number;
-  height: number;
 }
 
 export interface ActRequest {
@@ -104,11 +105,25 @@ export interface ActResult {
   ms: number;
 }
 
-export interface Picture {
-  /** Base64. */
-  png: string;
+export interface PictureRequest {
+  window: WindowKey;
+  /** In the window's pixels; all of it when missing. */
+  part?: Box;
+  /** The long edge at most, in pixels. A picture is never made larger than what it shows. */
+  maxSide: number;
+  /** For a person's quick look: a JPEG instead of a PNG, and made smaller in a simpler way. */
+  small: boolean;
+  /** The stamp of an earlier picture. When this one would be the same, it is left out. */
+  since?: string;
+}
+
+/** A picture as the helper gives it. */
+export interface Drawn {
+  /** Base64. Missing when it is still the picture with the stamp `since`. */
+  data?: string;
   width: number;
   height: number;
+  stamp: string;
 }
 
 /** Something that the user did while they show a routine. */
@@ -127,6 +142,8 @@ export interface Requests {
   /** Starts a program by its full path, and asks it not to come to the front. */
   start: { in: { program: string }; out: true };
   act: { in: ActRequest; out: ActResult };
+  /** Puts the window in front, restored if minimised. Gives whether the system let it. */
+  show: { in: { window: WindowKey }; out: boolean };
   /** Waits until the program of the last action has changed something, at most `within` ms, and then until it has changed
    * nothing for `quiet` ms. A program that says nothing of its changes is waited for in full. */
   calm: { in: { within: number; quiet: number }; out: true };
@@ -134,7 +151,7 @@ export interface Requests {
   watch: { in: { window: WindowKey }; out: true };
   /** What was heard in the watched windows since the last call. */
   taught: { in: Record<never, never>; out: { signals: Signal[] } };
-  picture: { in: { window: WindowKey; maxSide: number }; out: Picture };
+  picture: { in: PictureRequest; out: Drawn };
 }
 export type Op = keyof Requests;
 

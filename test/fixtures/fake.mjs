@@ -16,10 +16,12 @@ export const win = (over = {}) => ({
   started: "100",
   program: NOTES,
   originalName: "notes.exe",
+  name: "Notes",
   title: "My notes",
   kind: "normal",
   elevated: false,
   minimised: false,
+  box: { x: 50, y: 40, width: 400, height: 300 },
   hidden: false,
   pausesWhenHidden: false,
   ...over,
@@ -36,6 +38,8 @@ export class FakeHelper {
   stopped = 0;
   /** How often a window was read. */
   looks = 0;
+  /** Windows that were put in front. */
+  shown = [];
   /** Windows that are listened to, and what will be heard from them. */
   watched = [];
   signals = [];
@@ -46,7 +50,7 @@ export class FakeHelper {
     this.onAct = () => ({});
     /** The program comes to rest. */
     this.onCalm = () => new Promise((done) => setTimeout(done, 1));
-    this.onPicture = () => ({ png: "cGljdHVyZQ==", width: 10, height: 10 });
+    this.onPicture = () => ({ data: "cGljdHVyZQ==", width: 10, height: 10, stamp: "1" });
   }
 
   async request(op, input) {
@@ -64,8 +68,6 @@ export class FakeHelper {
           cut: false,
           undescribed: this.undescribed === true,
           minimised: this.windows.find((info) => info.id === input.window.id).minimised,
-          width: 400,
-          height: 300,
         });
       case "start":
         await this.onStart(input.program);
@@ -84,7 +86,11 @@ export class FakeHelper {
       case "taught":
         return { signals: this.signals.splice(0) };
       case "picture":
-        return this.onPicture();
+        known();
+        return this.onPicture(input);
+      case "show":
+        this.shown.push(input.window.id);
+        return true;
       default:
         throw new Error(op);
     }

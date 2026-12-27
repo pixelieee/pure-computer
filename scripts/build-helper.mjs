@@ -27,5 +27,15 @@ if (process.platform !== "win32") {
     .filter((entry) => entry.isFile() && entry.name.endsWith(".cs"))
     .map((entry) => join(root, "helper", entry.name));
   const flags = ["/nologo", "/optimize", "/target:exe", "/platform:x64", "/out:pure-computer-helper.exe", "/link:UIA.dll"];
-  run(join(framework, "csc.exe"), [...flags, "/r:System.Drawing.dll", "/r:System.Web.Extensions.dll", ...sources]);
+  // The last five are for Windows.Graphics.Capture, which .NET knows from the descriptions that come with Windows.
+  const metadata = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "WinMetadata");
+  const libraries = [
+    "System.Drawing.dll",
+    "System.Web.Extensions.dll",
+    ...["Windows.Foundation.winmd", "Windows.Graphics.winmd"].map((file) => join(metadata, file)),
+    ...["System.Runtime.dll", "System.Runtime.WindowsRuntime.dll", "System.Runtime.InteropServices.WindowsRuntime.dll"].map((file) =>
+      join(framework, file),
+    ),
+  ];
+  run(join(framework, "csc.exe"), [...flags, ...libraries.map((file) => `/r:${file}`), ...sources]);
 }

@@ -1,5 +1,5 @@
 // The tools an agent gets: their descriptions, the check of their arguments, and what they answer.
-import { NotShown } from "./hand.js";
+import { type LookOptions, NotShown } from "./hand.js";
 import { HelperError } from "./protocol.js";
 import { type Step, VERBS } from "./record.js";
 import { lookReport, stepsReport, windowsReport } from "./report.js";
@@ -25,6 +25,18 @@ function toStep(value: unknown, hostAsks: boolean): Step {
   if (verb === "key" && !KEYS.includes(step.value ?? ""))
     throw new BadInput(`\`key\` needs one of these in \`value\`: ${KEYS.join(", ")}. Shortcuts do not work in the background.`);
   return step;
+}
+
+function toZoom(value: unknown): LookOptions["zoom"] {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) throw new BadInput("`zoom` must be an object.");
+  const input = value as Input;
+  only(input, ["picture", "x", "y", "width", "height"]);
+  const pixels = (key: string, least: number) => {
+    const number = input[key];
+    if (!Number.isInteger(number) || (number as number) < least) throw new BadInput(`\`${key}\` must be a whole number from ${least}.`);
+    return number as number;
+  };
+  return { picture: text(input, "picture", true), x: pixels("x", 0), y: pixels("y", 0), width: pixels("width", 1), height: pixels("height", 1) };
 }
 
 const MAX_STEPS = 20;
@@ -75,15 +87,26 @@ export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
         window: { type: "string", description: "A window from computer_windows, like w3." },
         find: { type: "string", description: "Only elements whose line contains this, also those scrolled out of view." },
         all: { type: "boolean", description: "Also everything scrolled out of view." },
-        picture: { type: "boolean", description: "Add a picture of the window." },
+        picture: { type: "boolean", description: "Add a picture of the window. Controls then say where they are in it: @120,45." },
+        zoom: {
+          type: "object",
+          additionalProperties: false,
+          required: ["picture", "x", "y", "width", "height"],
+          properties: {
+            picture: { type: "string", description: "A picture from an earlier look, like p2." },
+            ...Object.fromEntries(["x", "y", "width", "height"].map((side) => [side, { type: "integer" }])),
+          },
+          description: "Add a picture of only this part of an earlier one, in full sharpness. The numbers are pixels of the earlier one.",
+        },
       },
     },
     async run({ hand }, input) {
-      only(input, ["window", "find", "all", "picture"]);
+      only(input, ["window", "find", "all", "picture", "zoom"]);
       const look = await hand.look(text(input, "window", true), {
         find: text(input, "find"),
         all: flag(input, "all"),
         picture: flag(input, "picture"),
+        zoom: input.zoom === undefined ? undefined : toZoom(input.zoom),
       });
       return { text: lookReport(look), image: look.picture?.png };
     },

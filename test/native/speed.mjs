@@ -84,6 +84,21 @@ for (const [column, kind] of ["winforms", "wpf", ...(electron ? ["electron"] : [
       confirmed += records.filter(({ outcome }) => outcome === "confirmed").length;
     }
     rows.push([kind, "set, 10 at once", "", `${confirmed}/${times.length * LIST}`, median(times), slow(times), "", "for each of the ten"]);
+    const pictures = async (name, take) => {
+      const spent = [];
+      for (let i = 0; i < REPEATS; i++) {
+        const start = performance.now();
+        await take();
+        spent.push(performance.now() - start);
+      }
+      rows.push([kind, name, "", "", median(spent), slow(spent), "", ""]);
+    };
+    if (await hand.picture(ref).catch(() => undefined)) {
+      await pictures("look with picture", () => hand.look(ref, { picture: true }));
+      await pictures("live picture", () => hand.picture(ref));
+      const { stamp } = await hand.picture(ref);
+      await pictures("the same again", () => hand.picture(ref, { since: stamp }));
+    }
   } finally {
     hand.close();
     await window.close();
@@ -91,6 +106,6 @@ for (const [column, kind] of ["winforms", "wpf", ...(electron ? ["electron"] : [
 }
 console.log(
   rows
-    .map((row) => row.map((cell, i) => String(typeof cell === "number" ? Math.round(cell) : cell).padEnd(i === 1 ? 16 : i < 7 ? 10 : 0)).join(" "))
+    .map((row) => row.map((cell, i) => String(typeof cell === "number" ? Math.round(cell) : cell).padEnd(i === 1 ? 18 : i < 7 ? 10 : 0)).join(" "))
     .join("\n"),
 );

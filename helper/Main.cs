@@ -18,7 +18,7 @@ class Fail : Exception {
 }
 
 static class Program {
-  const int Protocol = 2;
+  const int Protocol = 3;
   static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 64 * 1024 * 1024 };
   static readonly StreamWriter Out = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
   static readonly Queue<string> Lines = new Queue<string>();
@@ -98,11 +98,12 @@ static class Program {
       case "windows": return Win.List();
       case "tree": return Tree.Read(Win.Find(request));
       case "start": return Launch.Start(Text(request, "program"));
+      case "show": return Front.Show(Win.Find(request));
       case "act": return Act.Run(Win.Find(request), request);
       case "calm": Stir.Calm(Number(request, "within", 0), Number(request, "quiet", 0)); return true;
       case "watch": return Watch.Start(Win.Find(request));
       case "taught": return new Dictionary<string, object> { { "signals", Watch.Take() } };
-      case "picture": return Picture.Take(Win.Find(request), Number(request, "maxSide", 1280));
+      case "picture": return Picture.Take(Win.Find(request), Get(request, "part") as Dictionary<string, object>, Number(request, "maxSide", 0), Get(request, "small") is bool && (bool)Get(request, "small"), Text(request, "since"));
       default: throw new Fail("bad_request", "unknown op");
     }
   }

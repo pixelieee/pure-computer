@@ -107,6 +107,8 @@ export function lookReport(look: Look): string {
     );
     return report.join("\n");
   }
+  if (look.picture)
+    report.push(`Picture ${look.picture.ref}, ${look.picture.width} x ${look.picture.height}: @x,y is the middle of a control in it.`);
   if (look.old) report.push("Careful: this program may stop updating while its window is out of sight. What follows can be old.");
   report.push(...(lines.length ? marked(lines) : ["Nothing to show: no element matches, or the program describes none."]));
   if (inMenus) report.push(`${inMenus} entries in closed menus can be pressed without opening them: use \`find\`, or \`all\`.`);

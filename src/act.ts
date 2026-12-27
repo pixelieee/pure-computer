@@ -3,7 +3,7 @@
 import { ABILITY, type ActContext, check, type Draft, mayBeOld, type Reading, Refused, unlessStopped } from "./check.js";
 import type { Spot } from "./events.js";
 import { doubt, observe, settleOutcome } from "./observe.js";
-import { type ActRequest, HelperError, type Tree, type TreeNode } from "./protocol.js";
+import { type ActRequest, HelperError, type TreeNode, type WindowInfo } from "./protocol.js";
 import { deed } from "./question.js";
 import type { Refusal, Step } from "./record.js";
 import type { ElementRef } from "./refs.js";
@@ -67,7 +67,7 @@ async function run(context: ActContext, step: Step, draft: Draft, options: ActOp
   const ready = await check(context, step, draft, options.before);
   const { target, window, node } = ready;
   unlessStopped(context.signal);
-  context.tell({ type: "begins", window: draft.window!, does: deed(step, node), at: spot(node, ready.tree) });
+  context.tell({ type: "begins", window: draft.window!, does: deed(step, node), at: spot(node, window) });
 
   try {
     const result = await context.helper.request("act", toRequest(step, target, node, context.settle));
@@ -97,7 +97,7 @@ async function run(context: ActContext, step: Step, draft: Draft, options: ActOp
 }
 
 /** The middle of an element in its window. */
-const spot = ({ box }: TreeNode, { width, height }: Tree): Spot | undefined =>
+const spot = ({ box }: TreeNode, { box: { width, height } }: WindowInfo): Spot | undefined =>
   box && { x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2), width, height };
 
 function toRequest(step: Step, target: ElementRef, node: TreeNode, settle: number): ActRequest {

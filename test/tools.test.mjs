@@ -58,6 +58,10 @@ test("look: a picture is given, or the reason why not", async () => {
   const { hand, helper, session } = desk([]);
   await hand.windows();
   assert.equal((await callTool(TOOLS, session, "computer_look", { window: "w1", picture: true })).image, "cGljdHVyZQ==");
+  const zoom = { picture: "p1", x: 0, y: 0, width: 5, height: 5 };
+  assert.ok((await callTool(TOOLS, session, "computer_look", { window: "w1", zoom })).image);
+  for (const wrong of [{ ...zoom, x: -1 }, { ...zoom, width: 0 }, { ...zoom, y: "1" }, { x: 1 }, "p1"])
+    assert.equal((await callTool(TOOLS, session, "computer_look", { window: "w1", zoom: wrong })).isError, true, JSON.stringify(wrong));
   helper.onPicture = () => {
     throw new HelperError("unavailable", "A minimised window has no picture.", false);
   };

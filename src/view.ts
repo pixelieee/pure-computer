@@ -1,5 +1,5 @@
 // Turns the controls of a window into lines for the agent, and compares two readings of the same window.
-import type { Tree, TreeNode } from "./protocol.js";
+import type { Box, Tree, TreeNode } from "./protocol.js";
 
 const MAX_NAME = 200;
 const MAX_VALUE = 600;
@@ -74,6 +74,10 @@ export interface ViewOptions {
   /** Also what is scrolled out of view. */
   all?: boolean;
   limit?: number;
+  /** Where a control is in the picture that goes with the lines; undefined when it is not in it. */
+  place?(box: Box): { x: number; y: number } | undefined;
+  /** Only what is in the picture. */
+  placed?: boolean;
 }
 
 export interface View {
@@ -91,12 +95,18 @@ export function view(tree: Tree, ref: (node: TreeNode) => string, options: ViewO
   const result: View = { lines: [], outOfView: 0, inMenus: 0, tooMany: 0 };
   for (const { node, depth } of shown(tree.nodes)) {
     const text = describe(node);
+    const at = node.box && options.place?.(node.box);
+    if (options.placed && !at) continue;
     if (find !== undefined && !text.toLowerCase().includes(find)) continue;
     if (node.inMenu && !options.all && find === undefined) result.inMenus++;
     // In a minimised window everything counts as out of view, so it says nothing there.
     else if (node.offscreen && !tree.minimised && !options.all && find === undefined) result.outOfView++;
     else if (result.lines.length >= (options.limit ?? 250)) result.tooMany++;
-    else result.lines.push(`${find === undefined ? "  ".repeat(Math.min(depth, 12)) : ""}${actionable(node) ? `${ref(node)} ` : ""}${text}`);
+    else {
+      const known = actionable(node);
+      const place = known && at ? ` @${at.x},${at.y}` : "";
+      result.lines.push(`${find === undefined ? "  ".repeat(Math.min(depth, 12)) : ""}${known ? `${ref(node)} ` : ""}${text}${place}`);
+    }
   }
   return result;
 }

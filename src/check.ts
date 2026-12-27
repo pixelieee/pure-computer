@@ -112,7 +112,7 @@ async function prepare(context: ActContext, step: Step, draft: Draft, reading?: 
 
   const tree = before?.tree ?? (await helper.request("tree", { window: target.window }));
   if (showsSettings(tree)) throw new Refused("not_allowed", "The window shows pure-computer's own settings.");
-  draft.window = { ref: refs.window(window), title: window.title, program: window.program };
+  draft.window = { ref: refs.window(window), title: window.title, program: window.program, name: window.name };
   const named = tree.nodes.find((candidate) => candidate.n === target.node);
   if (!named) throw new Refused("stale", "The element is no longer in the window.");
   draft.element = elementRecord(tree, named, target.ref);

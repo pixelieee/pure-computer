@@ -1,7 +1,11 @@
 // The library against real windows: a stop in the middle of the work, and a program that is started.
 import assert from "node:assert/strict";
-import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
+import { pathToFileURL } from "node:url";
 import { createHand, programKey } from "../../dist/index.js";
 import { startHelper } from "../../dist/helper.js";
 import { assertTestDesktop, programs, TestWindow } from "./windows.mjs";
@@ -75,10 +79,28 @@ test("what the helper holds back because the program is busy is not sent once it
   }
 });
 
+test("the folder for a host works wherever it is copied to", async () => {
+  const root = resolve(import.meta.dirname, "..", "..");
+  execFileSync(process.execPath, [join(root, "scripts", "build-host.mjs")], { windowsHide: true });
+  const copied = mkdtempSync(join(tmpdir(), "pure-computer-host-"));
+  cpSync(join(root, "dist", "host"), copied, { recursive: true });
+  assert.ok(!existsSync(join(copied, "main.js")), "the terminal program is not in it");
+  const library = await import(pathToFileURL(join(copied, "index.js")).href);
+  const other = library.createHand({ permissions: () => allowed, ask: async () => false });
+  try {
+    assert.ok((await other.windows()).some(({ info }) => info.pid === window.child.pid));
+  } finally {
+    other.close();
+    // Windows lets go of the helper's file only once its process has ended.
+    rmSync(copied, { recursive: true, force: true, maxRetries: 20, retryDelay: 50 });
+  }
+});
+
 test("a program that is not open is started, and only once", async () => {
   const [{ info }] = await hand.open(charmap);
   try {
     assert.equal(programKey(info.program), programKey(charmap));
+    assert.ok(info.name && !/\.exe/i.test(info.name), "it has a name for the user");
     assert.equal((await hand.open(charmap))[0].info.pid, info.pid);
   } finally {
     process.kill(info.pid);

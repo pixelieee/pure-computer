@@ -9,9 +9,9 @@ import type { Desk, Input, ToolAnswer } from "./tool.js";
 import { callTool, windowTools } from "./tools.js";
 
 export type { HandEvent, Spot, Tell, UsedWindow } from "./events.js";
-export { type Hand, type Listed, type Look, NotShown } from "./hand.js";
+export { type Hand, type Listed, type LivePicture, type Look, type LookOptions, NotShown, type Picture } from "./hand.js";
 export { judgeProgram, type Level, type Permissions, programKey, type Verdict } from "./programs.js";
-export { type Box, HelperError, type Picture, type WindowInfo } from "./protocol.js";
+export { type Box, HelperError, type WindowInfo } from "./protocol.js";
 export type { Ask, Question } from "./question.js";
 export type { ActionRecord, Effects, Outcome, Refusal, Step, Verb } from "./record.js";
 export type { ToolAnswer } from "./tool.js";
