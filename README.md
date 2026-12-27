@@ -165,7 +165,7 @@ program at a time (`node scripts/test-native.mjs speed`). In a list of ten each 
 | Select from a combo | 10/10 | 10/10 | refused |
 | Scroll | 10/10 | 10/10 | 10/10, but 9 not confirmed |
 | Key Enter | 10/10 | refused | refused |
-| Picture | yes | not on the invisible desktop | yes |
+| Picture | yes | on a visible desktop only | yes |
 
 All windows were covered completely. Minimised, WinForms and WPF do the same, without pictures. Electron does the same too,
 but most of it is not confirmed, and changing a box a second time is refused because its state cannot be seen.
@@ -220,6 +220,7 @@ An Electron window that was out of sight since it started describes nothing unti
 - No shortcuts, dragging, right click, hover or typing at the caret: they need the foreground.
 - Programs that draw everything themselves describe no controls; a picture is all there is. The same goes for single
   controls, such as the grid in Character Map.
+- A window that is all of one colour, or that keeps itself out of screenshots, has no picture. The answer says so.
 - Menus work without opening them only in classic windows. In WinForms' newer menus, WPF and Electron only the user can.
 - A list with some hundred rows takes about 2 s to read, and each step reads it after itself; the first one of a list also before.
 - Programs that ask for administrator rights stay closed, such as the ODBC settings, Registry Editor and Computer
@@ -237,7 +238,8 @@ An Electron window that was out of sight since it started describes nothing unti
 - "Irreversible" is a guess from names. A harmless name can hide anything.
 - An update can move a program to a new path; then you allow it again.
 - Not tried yet: Office, Store apps and WinUI, the Explorer's own window, the old Media Player (it was never set up on
-  the test computer), several screens, other display scaling, minimised everyday programs.
+  the test computer), several screens at once, minimised everyday programs. A scaled display (125, 150 and
+  175 %) is tried with our own test windows only.
 
 `npm test` runs everywhere, without a window. `npm run test:native` needs Windows and shows nothing on your screen; set
 `PURE_COMPUTER_ELECTRON` to an electron.exe for its Electron part. [ARCHITECTURE.md](ARCHITECTURE.md) says how it is built.

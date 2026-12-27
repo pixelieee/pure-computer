@@ -52,3 +52,8 @@ jobs:
         env:
           PURE_COMPUTER_ELECTRON: ${{ github.workspace }}\test\native\electron\node_modules\electron\dist\electron.exe
           PURE_COMPUTER_REPEATS: 3
+      - run: node scripts/test-native.mjs visible
+        if: ${{ !cancelled() }}
+        env:
+          PURE_COMPUTER_ELECTRON: ${{ github.workspace }}\test\native\electron\node_modules\electron\dist\electron.exe
+          PURE_COMPUTER_REPEATS: 3

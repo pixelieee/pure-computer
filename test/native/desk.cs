@@ -1,7 +1,8 @@
-// desk.exe <seconds> <command> <arguments...>: runs a command on a desktop of its own that nobody sees, passes its
+// desk.exe hidden|visible <seconds> <command> <arguments...>: runs a command on a desktop of its own that nobody sees, passes its
 // output on and gives its exit code. What runs there cannot reach the user's screen, focus or pointer. When this
 // program ends, in whatever way, the system ends everything it started. Where this program has administrator rights, as
 // on the machines of the checks, the command does not get them: pure-computer refuses programs that have them.
+// With `visible` it runs on the desktop that people see. That is for a machine that is thrown away, and refused elsewhere.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,7 +13,7 @@ using System.Text;
 
 static class Desk {
   /// One for each run, so that the windows of runs side by side do not cover each other.
-  static readonly string Name = "pure-computer-test-" + System.Diagnostics.Process.GetCurrentProcess().Id;
+  static readonly string Name = Place.Hidden + System.Diagnostics.Process.GetCurrentProcess().Id;
   [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct Startup { public int size; public string r, desktop, title; public int x, y, w, h, cx, cy, fill, flags; public short show, r2; public IntPtr r3, input, output, error; }
   [StructLayout(LayoutKind.Sequential)] struct Started { public IntPtr process, thread; public int pid, tid; }
   [StructLayout(LayoutKind.Sequential)] struct Limits { public long a, b; public int flags; public UIntPtr c, d; public int e; public UIntPtr f; public int g, h; public ulong i1, i2, i3, i4, i5, i6; public UIntPtr j, k, l, m; }
@@ -38,12 +39,14 @@ static class Desk {
 
   static int Main(string[] args) {
     var user = WindowsIdentity.GetCurrent(TokenAccessLevels.MaximumAllowed);
-    int ms = int.Parse(args[0]) * 1000;
+    int ms = int.Parse(args[1]) * 1000;
+    if (args[0] != "hidden" && !Place.ThrownAway) { Console.WriteLine("The visible desktop is used only on a machine that is thrown away."); return 1; }
     // Without the rights of an administrator from here on: a desktop that was made with them is closed to who has none.
     if (new WindowsPrincipal(user).IsInRole(WindowsBuiltInRole.Administrator))
       return Run(Lowered(user), null, new[] { System.Diagnostics.Process.GetCurrentProcess().MainModule.FileName }.Concat(args), ms + 5000);
+    if (args[0] != "hidden") return Run(user.Token, null, args.Skip(2), ms);
     Must(CreateDesktop(Name, IntPtr.Zero, IntPtr.Zero, 0, 0x10000000, IntPtr.Zero) != IntPtr.Zero);
-    return Run(user.Token, Name, args.Skip(1), ms);
+    return Run(user.Token, Name, args.Skip(2), ms);
   }
 
   static IntPtr Lowered(WindowsIdentity user) {

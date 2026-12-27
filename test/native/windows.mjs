@@ -22,10 +22,11 @@ export const hurry = (window, text) =>
       )
     : window.order(`user hurry ${text}`);
 
-/** Everything here ends at once when it would run where the user could see it. */
+/** Everything here ends at once when it would run where the user could see it. Gives `hidden`, or `visible` on a machine of the checks. */
 export function assertTestDesktop() {
-  if (!ask("desktop").startsWith("pure-computer-test-"))
-    throw new Error("Run this with `npm run test:native`: it must not run on the user's desktop.");
+  const place = ask("desktop");
+  if (place !== "hidden" && place !== "visible") throw new Error("Run this with `npm run test:native`: it must not run on the user's desktop.");
+  return place;
 }
 
 export class TestWindow {

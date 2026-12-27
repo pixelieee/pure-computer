@@ -11,6 +11,9 @@ using System.Runtime.InteropServices;
 
 static class Picture {
   [DllImport("user32")] static extern bool PrintWindow(IntPtr window, IntPtr context, int flags);
+  [DllImport("user32")] static extern int GetDpiForWindow(IntPtr window);
+  [DllImport("user32")] static extern IntPtr MonitorFromWindow(IntPtr window, int otherwise);
+  [DllImport("shcore")] static extern int GetDpiForMonitor(IntPtr monitor, int kind, out int across, out int down);
   static readonly ImageCodecInfo Jpeg = ImageCodecInfo.GetImageEncoders().First(codec => codec.FormatID == ImageFormat.Jpeg.Guid);
 
   /// `part` is in pixels of the window, or null for all of it. When the picture still has the stamp `since`, only that
@@ -42,28 +45,47 @@ static class Picture {
     }
   }
 
-  /// The whole window. It draws itself; where that gives nothing, the system's own copy of it is taken.
+  /// The whole window. It draws itself; where that gives nothing, the system's own copy of it is taken. That can be empty
+  /// too: a window may ask Windows to leave it out of pictures.
+  /// A program that knows nothing of the screen's scaling draws itself in its own size, and Windows stretches that on the
+  /// screen. So does this, since everything else counts in pixels of the screen.
   static Bitmap Draw(IntPtr window, Win.Rect frame) {
     Win.Rect r;
     Win.GetWindowRect(window, out r);
-    var bounds = new Rectangle(frame.L - r.L, frame.T - r.T, frame.R - frame.L, frame.B - frame.T);
-    using (var full = new Bitmap(r.R - r.L, r.B - r.T, PixelFormat.Format32bppRgb)) {
+    int its = GetDpiForWindow(window), screen, ignored;
+    if (its == 0 || GetDpiForMonitor(MonitorFromWindow(window, 2), 0, out screen, out ignored) != 0) throw new Fail("gone", "The window is closed.");
+    Func<int, int> own = pixels => (int)Math.Round((double)pixels * its / screen);
+    var bounds = new Rectangle(own(frame.L - r.L), own(frame.T - r.T), own(frame.R - frame.L), own(frame.B - frame.T));
+    using (var full = new Bitmap(own(r.R - r.L), own(r.B - r.T), PixelFormat.Format32bppRgb)) {
       bool ok;
       using (var g = Graphics.FromImage(full)) {
         var context = g.GetHdc();
         try { ok = PrintWindow(window, context, 2); } finally { g.ReleaseHdc(context); }
       }
-      if (ok && !Blank(full)) return full.Clone(Rectangle.Intersect(bounds, new Rectangle(Point.Empty, full.Size)), full.PixelFormat);
+      if (ok && !Blank(full, its)) {
+        return Fit(full.Clone(Rectangle.Intersect(bounds, new Rectangle(Point.Empty, full.Size)), full.PixelFormat), frame);
+      }
     }
-    try { return Capture.Take(window); } catch (Exception) { throw new Fail("unavailable", "The window gave an empty picture."); }
+    Bitmap copy = null;
+    try { copy = Capture.Take(window); } catch (Exception) { }
+    if (copy != null && !Blank(copy, screen)) return Fit(copy, frame);
+    if (copy != null) copy.Dispose();
+    throw new Fail("unavailable", "The window gave an empty picture.");
+  }
+
+  /// Stretches a picture to the window's size on the screen.
+  static Bitmap Fit(Bitmap picture, Win.Rect frame) {
+    var size = new Size(frame.R - frame.L, frame.B - frame.T);
+    if (picture.Size == size) return picture;
+    using (picture) return new Bitmap(picture, size);
   }
 
   /// One colour everywhere below the title bar: programs that draw with the graphics card can answer like that.
-  static bool Blank(Bitmap picture) {
-    int first = 0;
+  static bool Blank(Bitmap picture, int dpi) {
+    int first = 0, bar = 40 * dpi / 96;
     bool any = false;
     for (int i = 1; i < 40; i++) for (int j = 1; j < 40; j++) {
-      int y = 40 + (picture.Height - 50) * j / 40, x = 10 + (picture.Width - 20) * i / 40;
+      int y = bar + (picture.Height - bar - 10) * j / 40, x = 10 + (picture.Width - 20) * i / 40;
       if (x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) continue;
       int colour = picture.GetPixel(x, y).ToArgb();
       if (!any) { first = colour; any = true; } else if (colour != first) return false;

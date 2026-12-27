@@ -60,6 +60,10 @@ its notices only to one who also listens through UI Automation). The request `ca
 then nothing more for 15 ms, or 30 ms after a press. A program that gives no sign is read after 100 ms, one that never
 rests after 250 ms. A notice only says when to look. What counts is still what is read afterwards.
 
+That reading is always of the whole window, although a WinForms window with 234 controls takes 200 ms for it. Reading only
+what sent a notice would miss true changes. Measured with WinForms: a label's new text, a replaced row of a list, a new
+value in a table, the chosen entry of a drop-down list and everything a control draws by itself send no notice at all.
+
 In a list of steps the reading after one step is the reading before the next one, if both are in the same window. The
 helper compares the control with it once more right before it acts. Five seconds after the last action it stops listening.
 
@@ -77,8 +81,11 @@ the picture, and from then on the step is an ordinary one on that control, with 
 the refusal if it has changed. Two controls that overlap, or none, are refused.
 
 The window draws itself into the picture (`PrintWindow`). Where that gives one colour, `helper/Capture` asks
-Windows.Graphics.Capture. **That part is not tested:** Windows refuses it on a desktop that is not shown, where all tests
-run. In `docs/probe` the same calls took 26 to 59 ms on a shown one.
+Windows.Graphics.Capture, which Windows refuses on a desktop that is not shown. One colour there too means that there is no
+picture: the window is empty, or keeps itself out of screenshots. In `docs/probe` these calls took 26 to 59 ms.
+
+On a scaled display, a program that knows nothing of scaling draws itself in its own size, and Windows stretches that. The
+helper stretches the picture likewise, or no position in it would be right.
 
 `hand.picture` is for a person who watches. It draws only when it is called, does not wait for the steps that run, reads
 no controls, and gives nothing when the picture would be the same as the one with the stamp that the caller has. A call
@@ -208,6 +215,10 @@ Every pull request runs all of them on GitHub's `windows-latest`. Looked up ther
 pure-computer refuses programs with administrator rights, there too. So `desk` gives these rights up for what it starts:
 a restricted token, medium integrity, and a default access list with the user in it. Without that list the command
 cannot open the console and the desktop that are made for it, and ends with 0xC0000142.
+
+`node scripts/test-native.mjs visible` needs the desktop that people see: pictures at 100, 125, 150 and 175 %, the system's
+own picture, all native tests once more at 150 %, and `show`. It changes the size of the screen and uses the mouse, so
+it runs only on GitHub's own machines. The script and each of its programs check that for themselves.
 
 ## Later, on purpose not here
 

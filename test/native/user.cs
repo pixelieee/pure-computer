@@ -17,17 +17,12 @@ static class User {
   [DllImport("user32", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr window, StringBuilder text, int max);
   [DllImport("user32", CharSet = CharSet.Unicode, EntryPoint = "SendMessageW")] static extern IntPtr GetText(IntPtr window, int message, IntPtr max, StringBuilder text);
   [DllImport("user32", EntryPoint = "PostMessageW")] static extern bool Post(IntPtr window, int message, IntPtr w, IntPtr l);
-  [DllImport("user32")] static extern IntPtr GetThreadDesktop(int thread);
-  [DllImport("kernel32")] static extern int GetCurrentThreadId();
-  [DllImport("user32", CharSet = CharSet.Unicode)] static extern bool GetUserObjectInformation(IntPtr handle, int what, StringBuilder text, int size, out int need);
 
   static string Class(IntPtr w) { var s = new StringBuilder(256); GetClassName(w, s, 256); return s.ToString(); }
   static string Text(IntPtr w) { var s = new StringBuilder(512); GetText(w, 0xD, (IntPtr)512, s); return s.ToString().Replace("&", ""); }
 
   static int Main(string[] all) {
-    int need; var desk = new StringBuilder(256);
-    GetUserObjectInformation(GetThreadDesktop(GetCurrentThreadId()), 2, desk, 512, out need);
-    if (!desk.ToString().StartsWith("pure-computer-test-")) { Console.WriteLine("not on the test desktop"); return 1; }
+    if (Place.Kind() == "not ours") { Console.WriteLine("not on the test desktop"); return 1; }
     for (var rest = all.Skip(1); rest.Any(); rest = rest.SkipWhile(word => word != "then").Skip(1)) {
       int failed = Act(new[] { all[0] }.Concat(rest.TakeWhile(word => word != "then")).ToArray());
       if (failed != 0) return failed;
