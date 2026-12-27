@@ -58,6 +58,18 @@ for (const kind of ["winforms", ...(electron ? ["electron"] : [])]) {
         assert.equal(sharp.at(dx, dy), picture.at(x - 30 + dx, y - 40 + dy));
     });
 
+    test("a step at a point presses the button that is there", async () => {
+      const look = await hand.look(ref, { picture: true });
+      const [x, y] = button(look);
+      const from = window.log().length;
+      const [record] = await hand.act([{ do: "press", element: `${look.picture.ref}@${x},${y}` }]);
+      assert.deepEqual([record.outcome, record.element.name], ["confirmed", "Press me"]);
+      assert.ok(await window.logged(/^click/, from));
+      window.place("away");
+      const [moved] = await hand.act([{ do: "press", element: `${look.picture.ref}@${x},${y}` }]);
+      assert.deepEqual([moved.refusal, /moved/.test(moved.note)], ["stale", true]);
+    });
+
     test("the live picture is small, and comes again only when something changed", async () => {
       const first = await hand.picture(ref);
       assert.equal(Math.max(first.width, first.height), 360);

@@ -25,6 +25,7 @@ user ──terminal──▶ main ─▶ cli ─▶ settings                    
 | `refs`, `view` | Names that are never used twice; controls as lines, and the difference of two readings. |
 | `check`, `act`, `observe` | All that is known before sending; one action from request to record; what came of it. |
 | `pictures` | The pictures that were given out: what a point in one of them means, and until when. |
+| `point` | Which control is at a point of a picture, and what a click does on it. |
 | `question`, `events` | What a host's user is asked before a risky step; what a host can show while the hand works. |
 | `hand` | A session: one call after the other, and the stop. |
 | `report`, `tools` | Text for the agent; the tools. |
@@ -69,6 +70,11 @@ corner of the window, in real pixels. A picture for the agent is at most 1568 px
 smaller themselves, and gets a name (`p2`). The lines of that look give each control's middle in the picture's own pixels.
 A part of it is taken from the window at full resolution and is a picture with a name too. Once the window has moved, or
 has another size, the names of its pictures no longer lead anywhere.
+
+A step can name a point of a picture instead of an element (`p2@120,45`). No click is sent: it would bring the window to
+the front, and nobody would know what it hits. `point` finds the control there among those that the agent was shown with
+the picture, and from then on the step is an ordinary one on that control, with its name, the check for risky words, and
+the refusal if it has changed. Two controls that overlap, or none, are refused.
 
 The window draws itself into the picture (`PrintWindow`). Where that gives one colour, `helper/Capture` asks
 Windows.Graphics.Capture. **That part is not tested:** Windows refuses it on a desktop that is not shown, where all tests

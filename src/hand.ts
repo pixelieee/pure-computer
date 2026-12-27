@@ -3,8 +3,8 @@
 import { act } from "./act.js";
 import { type ActContext, type Draft, mayBeOld, type Reading, showsSettings } from "./check.js";
 import type { Tell, UsedWindow } from "./events.js";
-import { FULL, inPicture, NoSuchPlace, Pictures, SMALL, type Taken, toWindow } from "./pictures.js";
-import { type Box, type Helper, HelperError, type WindowInfo } from "./protocol.js";
+import { FULL, inPicture, NoSuchPlace, Pictures, SMALL, toWindow, unmoved } from "./pictures.js";
+import { type Box, type Drawn, type Helper, HelperError, type WindowInfo } from "./protocol.js";
 import { judge, judgeProgram, type Permissions, programKey, type Verdict } from "./programs.js";
 import type { Ask } from "./question.js";
 import { type ActionRecord, Records, type Step } from "./record.js";
@@ -21,10 +21,10 @@ export interface Listed {
   verdict: Verdict;
 }
 
-/** A picture that was taken, or why there is none. */
+/** A picture of a part of a window, or why there is none. */
 interface Drawing {
-  taken?: Taken;
-  png?: string;
+  part: Box;
+  drawn?: Drawn;
   why?: string;
 }
 
@@ -112,6 +112,7 @@ export class Hand {
     this.#context = {
       helper: options.helper,
       refs: this.#refs,
+      pictures: this.#pictures,
       permissions: options.permissions,
       unsure: new Set(),
       settle: options.settle ?? 500,
@@ -155,10 +156,11 @@ export class Hand {
       const listed = await this.#find(ref);
       const { info } = listed;
       const window = { id: info.id, pid: info.pid, started: info.started };
-      const { taken, png, why }: Drawing = options.picture || options.zoom ? await this.#draw(info, options.zoom) : {};
+      const picture = options.picture || options.zoom ? await this.#draw(info, options.zoom) : undefined;
       const tree = await this.#helper.request("tree", { window });
       if (showsSettings(tree)) throw new NotShown("Not allowed: the window shows pure-computer's own settings.");
       this.#tell({ type: "looked", window: used(listed) });
+      const taken = picture?.drawn && this.#pictures.add(info, picture.part, picture.drawn, tree.nodes, this.#helper.generation);
       const place = taken && ((box: Box) => inPicture(taken, box));
       return {
         ...listed,
@@ -170,8 +172,8 @@ export class Hand {
         cut: tree.cut,
         undescribed: tree.undescribed,
         old: mayBeOld(info),
-        picture: taken && png ? { ref: taken.ref, png, width: taken.width, height: taken.height } : undefined,
-        noPicture: why,
+        picture: taken && { ref: taken.ref, png: picture?.drawn?.data ?? "", width: taken.width, height: taken.height },
+        noPicture: picture?.why,
       };
     });
   }
@@ -255,12 +257,17 @@ export class Hand {
     const { id, pid, started, box } = info;
     let part: Box = { x: 0, y: 0, width: box.width, height: box.height };
     try {
-      if (zoom) part = toWindow(this.#pictures.inWindow(zoom.picture, info), zoom);
+      if (zoom) {
+        const from = this.#pictures.find(zoom.picture);
+        if (!from) throw new NoSuchPlace(`There is no picture ${zoom.picture} any more. Take a new one.`);
+        unmoved(from, info);
+        part = toWindow(from, zoom);
+      }
       const drawn = await this.#helper.request("picture", { window: { id, pid, started }, part, maxSide: FULL, small: false });
-      return { taken: this.#pictures.add(info, part, drawn), png: drawn.data };
+      return { part, drawn };
     } catch (error) {
       if (error instanceof NoSuchPlace) throw new NotShown(error.message);
-      if (error instanceof HelperError) return { why: error.message };
+      if (error instanceof HelperError) return { part, why: error.message };
       throw error;
     }
   }

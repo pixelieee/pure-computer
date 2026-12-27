@@ -82,7 +82,8 @@ const tools = createTools(hand, "Name it in computer_open; the user is asked the
   no `irreversible`.
 - Every step has its record: what was asked, what was seen to change, and whether that is confirmed.
 - `hand.look(ref, { picture: true })` gives a PNG with a name, and lines that say where a control is in it:
-  `e2 button "Save" @120,45`. `{ zoom: { picture: "p1", x, y, width, height } }` gives a part of it at full resolution.
+  `e2 button "Save" @120,45`. A step can name a point instead of an element, `element: "p1@120,45"`; it goes to the
+  control there, or is refused. `{ zoom: { picture: "p1", x, y, width, height } }` gives a part of it at full resolution.
 - `hand.picture(ref, { since })` is for a live view: a small JPEG, or `undefined` when nothing has changed since the one with
   that `stamp`. It works beside a running list of steps. Nothing is drawn unless you call it, so call it while somebody looks.
 - `hand.show(ref)` puts a window in front. Call it only for a click of the user; it is not among the tools. It gives

@@ -2,6 +2,7 @@
 // whether the user has to be asked first. What does not pass ends here, with nothing sent.
 import type { Tell } from "./events.js";
 import { alike } from "./find.js";
+import { NoSuchPlace, type Pictures, type Taken, unmoved } from "./pictures.js";
 import { judge, type Permissions, SETTINGS_FILE } from "./programs.js";
 import type { Ability, Helper, Tree, TreeNode, WindowInfo, WindowKey } from "./protocol.js";
 import { type Ask, toQuestion } from "./question.js";
@@ -13,6 +14,7 @@ import { closest, pathOf, quote } from "./view.js";
 export interface ActContext {
   helper: Helper;
   refs: Refs;
+  pictures: Pictures;
   permissions(): Permissions;
   /** Boxes whose last change was not confirmed, by ref. */
   unsure: Set<string>;
@@ -88,14 +90,26 @@ export function elementRecord(tree: Tree, node: TreeNode, ref: string): ElementR
   return { ref, role: node.role, name: node.name, id: node.id, path: pathOf(tree.nodes, node), place };
 }
 
-/** Checks a step, and has the user asked where that is needed. Fills in the record's window and element. */
-export async function check(context: ActContext, step: Step, draft: Draft, before?: Reading): Promise<Ready> {
+/**
+ * Checks a step, and has the user asked where that is needed. Fills in the record's window and element. A step at a point
+ * of a picture holds only while the window is where it was in it.
+ */
+export async function check(context: ActContext, step: Step, draft: Draft, before?: Reading, picture?: Taken): Promise<Ready> {
   unlessStopped(context.signal);
   const ready = await prepare(context, step, draft, before);
+  if (picture) stillAt(picture, ready.window);
   if (!ready.danger) return ready;
   if (context.ask) return approved(context, context.ask, step, draft, ready);
   if (!step.irreversible) throw new Refused("irreversible", `This may not be possible to undo: ${ready.danger}.`);
   return ready;
+}
+
+function stillAt(picture: Taken, window: WindowInfo): void {
+  try {
+    unmoved(picture, window);
+  } catch (error) {
+    throw error instanceof NoSuchPlace ? new Refused("stale", error.message) : error;
+  }
 }
 
 async function prepare(context: ActContext, step: Step, draft: Draft, reading?: Reading): Promise<Ready> {

@@ -1,13 +1,14 @@
 // The pictures that the agent was given, by name (`p2`). A point in one of them means a place in its window for as long
 // as the window stays where it was and as large as it was; after that it could mean something else, and is refused.
-import type { Box, Drawn, WindowInfo, WindowKey } from "./protocol.js";
+import type { Box, Drawn, TreeNode, WindowInfo, WindowKey } from "./protocol.js";
 import { sameWindow } from "./refs.js";
 
 /** The long edge of a picture for a model, in pixels. Larger ones are made smaller by the models themselves. */
 export const FULL = 1568;
 /** The long edge of a live view, in pixels. */
 export const SMALL = 360;
-const KEPT = 50;
+/** So many can still be pointed into. Each keeps the controls of its window. */
+const KEPT = 10;
 
 /** A picture that was given out. */
 export interface Taken {
@@ -19,6 +20,9 @@ export interface Taken {
   part: Box;
   width: number;
   height: number;
+  /** The controls that the agent was shown with it, and the helper process that numbered them. */
+  nodes: readonly TreeNode[];
+  generation: number;
 }
 
 /** A point, or a part, in a picture that was given out. The message is for the agent. */
@@ -30,9 +34,9 @@ export class Pictures {
   readonly #taken: Taken[] = [];
   #next = 1;
 
-  add(window: WindowInfo, part: Box, { width, height }: Drawn): Taken {
+  add(window: WindowInfo, part: Box, { width, height }: Drawn, nodes: readonly TreeNode[], generation: number): Taken {
     const { id, pid, started, box } = window;
-    const taken = { ref: `p${this.#next++}`, window: { id, pid, started }, screen: box, part, width, height };
+    const taken = { ref: `p${this.#next++}`, window: { id, pid, started }, screen: box, part, width, height, nodes, generation };
     this.#taken.push(taken);
     if (this.#taken.length > KEPT) this.#taken.shift();
     return taken;
@@ -41,16 +45,13 @@ export class Pictures {
   find(ref: string): Taken | undefined {
     return this.#taken.find((taken) => taken.ref === ref);
   }
+}
 
-  /** The picture, if it shows this window and the window is still as it was then. Throws otherwise. */
-  inWindow(ref: string, now: WindowInfo): Taken {
-    const taken = this.find(ref);
-    if (!taken) throw new NoSuchPlace(`There is no picture ${ref}. Take a new one.`);
-    if (!sameWindow(taken.window, now)) throw new NoSuchPlace(`Picture ${ref} shows another window.`);
-    if (now.minimised) throw new NoSuchPlace("The window was minimised since that picture.");
-    if (!same(now.box, taken.screen)) throw new NoSuchPlace("The window moved or changed its size since that picture. Take a new one.");
-    return taken;
-  }
+/** Throws when the picture shows another window, or when the window is no longer as it was in it. */
+export function unmoved({ ref, window, screen }: Taken, now: WindowInfo): void {
+  if (!sameWindow(window, now)) throw new NoSuchPlace(`Picture ${ref} shows another window.`);
+  if (now.minimised) throw new NoSuchPlace("The window was minimised since that picture.");
+  if (!same(now.box, screen)) throw new NoSuchPlace("The window moved or changed its size since that picture. Take a new one.");
 }
 
 /** A box of a picture in the window's pixels. */

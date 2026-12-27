@@ -3,6 +3,7 @@
 import { ABILITY, type ActContext, check, type Draft, mayBeOld, type Reading, Refused, unlessStopped } from "./check.js";
 import type { Spot } from "./events.js";
 import { doubt, observe, settleOutcome } from "./observe.js";
+import { place } from "./point.js";
 import { type ActRequest, HelperError, type TreeNode, type WindowInfo } from "./protocol.js";
 import { deed } from "./question.js";
 import type { Refusal, Step } from "./record.js";
@@ -63,8 +64,10 @@ export async function act(context: ActContext, step: Step, options: ActOptions =
   return { draft, after };
 }
 
-async function run(context: ActContext, step: Step, draft: Draft, options: ActOptions): Promise<Reading | undefined> {
-  const ready = await check(context, step, draft, options.before);
+async function run(context: ActContext, asked: Step, draft: Draft, options: ActOptions): Promise<Reading | undefined> {
+  const { step, picture } = place(context, asked);
+  if (picture) Object.assign(draft.asked, { do: step.do, element: step.element });
+  const ready = await check(context, step, draft, options.before, picture);
   const { target, window, node } = ready;
   unlessStopped(context.signal);
   context.tell({ type: "begins", window: draft.window!, does: deed(step, node), at: spot(node, window) });

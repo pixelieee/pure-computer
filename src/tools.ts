@@ -135,7 +135,11 @@ export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
                 description:
                   "set replaces the whole text of a field. show scrolls an element into view. key sends one plain key to a classic control.",
               },
-              element: { type: "string", description: "A ref from computer_look, like e12." },
+              element: {
+                type: "string",
+                description:
+                  "A ref from computer_look, like e12. Or a point in a picture of the window, like p2@120,45: the control there is used, and press does what a click does.",
+              },
               value: {
                 type: "string",
                 description: `set: the text. select: the entry of a combo. scroll: ${DIRECTIONS.join(", ")}. key: ${KEYS.join(", ")}.`,

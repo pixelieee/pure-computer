@@ -61,6 +61,76 @@ test("a part is refused once the window is not as it was in the picture", async 
   await assert.rejects(zoom({}), /moved or changed its size/);
 });
 
+test("a step at a point goes to the control that was there, by its name", async () => {
+  const { hand, helper } = desk(
+    [
+      node("group", "Options", { box: box(0, 0, 300, 200) }),
+      node("button", "Delete all", { can: ["press"], box: box(10, 10) }),
+      node("text", "Delete all", { depth: 2, box: box(15, 12, 20, 10) }),
+      node("checkbox", "Wrap", { can: ["check"], checked: "on", box: box(10, 50) }),
+      node("item", "Row", { can: ["select"], box: box(10, 90) }),
+      node("field", "Name", { can: ["set"], box: box(10, 130) }),
+      node("field", "Secret", { password: true, box: box(10, 160) }),
+      node("button", "Gone", { can: ["press"], offscreen: true, box: box(100, 10) }),
+      node("button", "Under", { can: ["press"], box: box(200, 10) }),
+      node("button", "Over", { can: ["press"], box: box(205, 15, 10, 10) }),
+      node("button", "Half", { can: ["press"], box: box(100, 50) }),
+      node("text", "Note", { box: box(120, 50) }),
+    ],
+    { info: { box: { x: 5, y: 5, width: 400, height: 300 } } },
+  );
+  helper.onPicture = () => ({ data: "cA==", stamp: "1", width: 200, height: 150 });
+  helper.onAct = () => ({ reached: true });
+  await hand.windows();
+  await hand.look("w1", { picture: true });
+  const at = async (x, y, step) => (await hand.act([{ do: "press", element: `p1@${x},${y}`, ...step }]))[0];
+
+  const risky = await at(10, 8);
+  assert.deepEqual([risky.refusal, risky.element.name, risky.element.role], ["irreversible", "Delete all", "button"]);
+  assert.deepEqual(helper.sent, []);
+  const done = [
+    [await at(10, 8, { irreversible: true }), "press", "Delete all"],
+    [await at(10, 28), "uncheck", "Wrap"],
+    [await at(10, 48), "select", "Row"],
+    [await at(10, 68, { do: "set", value: "Ada" }), "set", "Name"],
+  ];
+  for (const [record, verb, name] of done) {
+    assert.deepEqual([record.outcome, record.asked.do, record.element.name], ["confirmed", verb, name]);
+    assert.equal(record.asked.element, record.element.ref);
+  }
+  helper.sent.length = 0;
+  for (const [x, y, step, refusal, note] of [
+    [10, 82, { do: "set", value: "x" }, "password", /password/],
+    [10, 82, {}, "password", /password/],
+    [55, 8, {}, "needs_foreground", /does not offer/],
+    [190, 140, {}, "needs_foreground", /no control at this point/],
+    [104, 9, {}, "stale", /Two things .*"Over" and .*"Under"/],
+    [62, 28, {}, "stale", /Two things .*"Half" and .*"Note"/],
+    [200, 8, {}, "invalid", /outside of picture p1/],
+  ]) {
+    const record = await at(x, y, step);
+    assert.equal(record.refusal, refusal, `${x},${y}: ${record.note}`);
+    assert.match(record.note, note);
+  }
+  assert.equal((await hand.act([{ do: "press", element: "p7@1,1" }]))[0].refusal, "stale");
+  assert.deepEqual(helper.sent, []);
+});
+
+test("a step at a point is refused once the window has moved, or shows another control there", async () => {
+  const { hand, helper } = drawn();
+  await hand.windows();
+  await hand.look("w1", { picture: true });
+  const press = async () => (await hand.act([{ do: "press", element: "p1@60,35" }]))[0];
+  helper.windows[0].box.x += 1;
+  assert.match((await press()).note, /moved or changed its size/);
+  helper.windows[0].box.x -= 1;
+  helper.trees.a1[1].name = "Discard";
+  assert.match((await press()).note, /changed since you saw it: it was button "Save"/);
+  helper.trees.a1.splice(1, 1);
+  assert.match((await press()).note, /no longer in the window/);
+  assert.deepEqual(helper.sent, []);
+});
+
 test("the live picture does not wait for the steps, tells nothing, and is left out while it stays the same", async () => {
   const events = [];
   const { hand, helper, ref, asked, permissions } = drawn({ tell: ({ type }) => events.push(type) });

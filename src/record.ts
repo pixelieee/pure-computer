@@ -36,7 +36,8 @@ export type Refusal =
 /** One step as the agent asked for it. */
 export interface Step {
   do: Verb;
-  /** The element, as named by the last look: `e12`. */
+  /** The element, as named by the last look: `e12`. Or a point in a picture, `p2@120,45`: the control there is used, and
+   * the record names it. `press` there does what a click does: it also checks a box and selects an entry. */
   element: string;
   /** The text for `set`, the entry for `select` on a combo, the direction for `scroll`, the key for `key`. */
   value?: string;
