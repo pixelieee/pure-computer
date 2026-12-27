@@ -54,7 +54,7 @@ function sameKind(one: string, other: string): boolean {
   return a!.length > 1 && b!.length > 1 && a!.at(-1) === b!.at(-1);
 }
 
-/** Runs the plan once. Every end is a result; only faults of deskhand itself are thrown. */
+/** Runs the plan once. Every end is a result; only faults of pure-computer itself are thrown. */
 export async function replay(context: ReplayContext, plan: Plan, options: ReplayOptions): Promise<Replay> {
   const start = Date.now();
   const result: Replay = { done: [], learned: [], looks: 0, ms: 0 };

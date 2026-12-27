@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper ──one JSON per line──▶ deskhand-helper.exe ─▶ the program
+agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper ──one JSON per line──▶ pure-computer-helper.exe ─▶ the program
                                 │       ├ programs, settings   may it?        Main     the pipe
                                 │       ├ risk                 can it be undone?  Win  windows
                                 ├ refs  └ view                 what changed?  Tree     controls
@@ -69,7 +69,7 @@ with an agent both end in the same records, and both become a routine the same w
 | `find` | Finds an element again, exactly one or none. |
 | `replay` | Repeats a plan step by step, each through `act`. |
 | `improve` | What the records of runs change in a routine, and the way back. |
-| `routine-file`, `routines` | One file for each routine in `~/.deskhand/routines`; what can be done with them. |
+| `routine-file`, `routines` | One file for each routine in `~/.pure-computer/routines`; what can be done with them. |
 | `tool`, `routine-tool`, `routine-report` | What a tool is; the fourth tool; its words. |
 | `helper/Watch` | Where the user did something in one program, from its accessibility events. |
 | `teach` | What it was, from two readings of the window, as records. |
@@ -91,7 +91,7 @@ clicked, a menu says which entry was chosen. There is no hook for keys or the po
 helper answers only when it is asked, with a list of element numbers and `press`, `text` or `state`. What happened is
 read from the window itself, by comparing it with the reading before. Changes count only where the keyboard focus is,
 since programs change their own controls all the time. A typed text becomes a parameter at once and gets into no record.
-A password field that is used, and anything that deskhand cannot do in the background, becomes a step for the user.
+A password field that is used, and anything that pure-computer cannot do in the background, becomes a step for the user.
 Records and plans are the same as for an agent's actions, so nothing after that knows of teaching.
 
 **Refused, whatever the file says.** A routine is no permission: each step goes through `act` with all its checks, so
@@ -106,16 +106,16 @@ at once. That run may have stopped for another reason, so the change is tried on
 that no longer finds its element is mended with an action that was done by hand. Five older versions stay, and `restore`
 goes back one. No model takes part, and no step that changes a program is ever left out.
 
-| | deskhand | Freefall (its public protocol, December 2026) | webhand |
+| | pure-computer | Freefall (its public protocol, December 2026) | pure-browser |
 |---|---|---|---|
-| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it | the same as deskhand |
+| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it | the same as pure-computer |
 | Finds again by | role, name, id, surroundings, place | role and label, exactly one | role, name, test id or id, surroundings, a text beside it; never the place |
-| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request | the same as deskhand, also inside names and addresses |
-| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks | the same as deskhand, and a `confirm` of the page |
-| Does not find a step | stops and says so | hands the rest to its planner | the same as deskhand |
-| Gets better | yes, from its runs | not described | the same as deskhand |
+| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request | the same as pure-computer, also inside names and addresses |
+| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks | the same as pure-computer, and a `confirm` of the page |
+| Does not find a step | stops and says so | hands the rest to its planner | the same as pure-computer |
+| Gets better | yes, from its runs | not described | the same as pure-computer |
 
-webhand has taken over the verbs, their arguments and the rules, so that whoever knows one knows the other; its
+pure-browser has taken over the verbs, their arguments and the rules, so that whoever knows one knows the other; its
 `docs/ROUTINES.md` says what the web makes different. In a report of a run both say of a step that it is *done*, *not needed*,
 or where the run *stopped*. What single actions are called stays each tool's own.
 

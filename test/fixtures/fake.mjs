@@ -86,7 +86,7 @@ export function desk(nodes, { info = {}, level = "act" } = {}) {
   const helper = new FakeHelper([win(info)], { a1: [node("window", "My notes", { depth: 0 }), ...nodes] });
   const permissions = new Map(level ? [[NOTES.toLowerCase(), level]] : []);
   const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20 });
-  const folder = mkdtempSync(join(tmpdir(), "deskhand-routines-"));
+  const folder = mkdtempSync(join(tmpdir(), "pure-computer-routines-"));
   after(() => rmSync(folder, { recursive: true, force: true }));
   const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)) };
   /** Looks, and gives the ref of the element with this name. */

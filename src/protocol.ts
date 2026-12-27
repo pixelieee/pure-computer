@@ -147,7 +147,7 @@ export class HelperError extends Error {
   }
 }
 
-/** The helper as the rest of deskhand sees it. Tests put a fake in its place. */
+/** The helper as the rest of pure-computer sees it. Tests put a fake in its place. */
 export interface Helper {
   request<K extends Op>(op: K, input: Requests[K]["in"]): Promise<Requests[K]["out"]>;
   /** Grows by one with every new helper process; element numbers count within one of them. */

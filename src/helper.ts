@@ -40,7 +40,7 @@ export class HelperProcess implements Helper {
       const hello = (await this.#send("hello", {})) as Requests["hello"]["out"];
       if (hello.protocol !== PROTOCOL) {
         this.close();
-        throw new HelperError("internal", "The helper is from another version of deskhand. Run `npm run build`.", false);
+        throw new HelperError("internal", "The helper is from another version of pure-computer. Run `npm run build`.", false);
       }
     }
     return (await this.#send(op, input)) as Requests[K]["out"];

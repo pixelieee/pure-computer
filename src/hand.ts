@@ -74,7 +74,7 @@ export class Hand {
       if (listed.verdict.level !== "look" && listed.verdict.level !== "act") throw new NotShown(`Not allowed: ${listed.verdict.why}.`);
       const window = { id: listed.info.id, pid: listed.info.pid, started: listed.info.started };
       const tree = await this.#helper.request("tree", { window });
-      if (showsSettings(tree)) throw new NotShown("Not allowed: the window shows deskhand's own settings.");
+      if (showsSettings(tree)) throw new NotShown("Not allowed: the window shows pure-computer's own settings.");
       const look: Look = {
         ...listed,
         view: view(tree, (node) => this.#refs.element(window, this.#helper.generation, node), options),

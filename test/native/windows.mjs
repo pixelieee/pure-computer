@@ -6,14 +6,14 @@ import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const targets = join(root, "dist", "test-native", "targets.exe");
-export const electron = process.env.DESKHAND_ELECTRON;
+export const electron = process.env.PURE_COMPUTER_ELECTRON;
 export const programs = [targets, ...(electron ? [electron] : [])];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 export const ask = (...args) => execFileSync(targets, args, { encoding: "utf8", windowsHide: true }).trim();
 
 /** Everything here ends at once when it would run where the user could see it. */
 export function assertTestDesktop() {
-  if (ask("desktop") !== "deskhand-test") throw new Error("Run this with `npm run test:native`: it must not run on the user's desktop.");
+  if (ask("desktop") !== "pure-computer-test") throw new Error("Run this with `npm run test:native`: it must not run on the user's desktop.");
 }
 
 export class TestWindow {
@@ -21,7 +21,7 @@ export class TestWindow {
   /** `column` keeps the windows of tests that run side by side from covering each other. */
   constructor(kind, column = 0) {
     this.kind = kind;
-    this.dir = mkdtempSync(join(tmpdir(), "deskhand-test-"));
+    this.dir = mkdtempSync(join(tmpdir(), "pure-computer-test-"));
     mkdirSync(this.dir, { recursive: true });
     const box = `${20 + column * 480},100,460,640`;
     const [file, args] =

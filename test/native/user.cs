@@ -1,5 +1,5 @@
 // Plays the user in a classic program on the test desktop: posts the messages that a mouse and a keyboard would have
-// put into the program's queue. deskhand itself has nothing like it.
+// put into the program's queue. pure-computer itself has nothing like it.
 //   user.exe <pid> click <control> [x,y]     a control by its text, or by its class and number such as Edit:0
 //   user.exe <pid> type <control> <text>
 //   user.exe <pid> menu <letters>            Alt and a letter, then more letters
@@ -26,7 +26,7 @@ static class User {
   static int Main(string[] a) {
     int need; var desk = new StringBuilder(256);
     GetUserObjectInformation(GetThreadDesktop(GetCurrentThreadId()), 2, desk, 512, out need);
-    if (desk.ToString() != "deskhand-test") { Console.WriteLine("not on the test desktop"); return 1; }
+    if (desk.ToString() != "pure-computer-test") { Console.WriteLine("not on the test desktop"); return 1; }
     var windows = new List<IntPtr>();
     EnumWindows((w, x) => { int pid; GetWindowThreadProcessId(w, out pid); if (pid == int.Parse(a[0]) && IsWindowVisible(w) && IsWindowEnabled(w) && Text(w) != "") windows.Add(w); return true; }, IntPtr.Zero);
     if (windows.Count == 0) { Console.WriteLine("no window"); return 1; }

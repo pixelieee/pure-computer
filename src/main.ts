@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The `deskhand` command: joins the real helper, the user's settings and the terminal to the rest.
+// The `pure-computer` command: joins the real helper, the user's settings and the terminal to the rest.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { runCli } from "./cli.js";
@@ -14,9 +14,9 @@ import { ask, ended } from "./terminal.js";
 const VERSION = "0.1.0";
 
 function hand(): Hand {
-  if (process.platform !== "win32") throw new Error("deskhand works on Windows only for now.");
-  const command = join(import.meta.dirname, "helper", "deskhand-helper.exe");
-  if (!existsSync(command)) throw new Error("The native helper is not built. Run `npm run build` in deskhand's folder.");
+  if (process.platform !== "win32") throw new Error("pure-computer works on Windows only for now.");
+  const command = join(import.meta.dirname, "helper", "pure-computer-helper.exe");
+  if (!existsSync(command)) throw new Error("The native helper is not built. Run `npm run build` in pure-computer's folder.");
   return new Hand({ helper: new HelperProcess({ command }), permissions: () => readPermissions(settingsPath()) });
 }
 

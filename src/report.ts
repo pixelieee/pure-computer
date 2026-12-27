@@ -1,5 +1,5 @@
 // Writes what the agent reads. Whatever comes from a program is in quotes, or between marks that the program cannot
-// know, so that it cannot pass its words off as deskhand's or the user's.
+// know, so that it cannot pass its words off as pure-computer's or the user's.
 import { randomBytes } from "node:crypto";
 import { basename } from "node:path/win32";
 import type { Listed, Look } from "./hand.js";
@@ -21,12 +21,12 @@ const EVIDENCE: Record<Evidence, string> = {
 
 /** What the agent can do instead, by the reason of the refusal. */
 const INSTEAD: Record<Refusal, string> = {
-  not_allowed: "ask the user; only they can change this, with `deskhand allow` in their own terminal.",
+  not_allowed: "ask the user; only they can change this, with `pure-computer allow` in their own terminal.",
   invalid: "correct the call.",
   stale: "look at the window again and use the new ref.",
   disabled: "see what the window still needs before this can be used.",
   password: "ask the user to fill it in; do not ask them to tell you the password.",
-  needs_foreground: "ask the user to do this step, then look again. deskhand does not take the foreground.",
+  needs_foreground: "ask the user to do this step, then look again. pure-computer does not take the foreground.",
   irreversible: "if the user has asked for exactly this, repeat the step with `irreversible: true`; otherwise ask them first.",
   state_unknown: "ask the user to bring the window into view, then look again.",
   cancelled: "",
@@ -92,7 +92,7 @@ export function windowsReport(windows: readonly Listed[], query?: string): strin
   }
   const rest = [...others.keys()].filter((line) => !wanted || line.toLowerCase().includes(wanted)).sort();
   if (rest.length) lines.push("Other programs with open windows:", ...rest.map((line) => `  ${line}`));
-  if (rest.some((line) => line.endsWith("not allowed yet"))) lines.push('The user can allow one in their own terminal: deskhand allow "<path>"');
+  if (rest.some((line) => line.endsWith("not allowed yet"))) lines.push('The user can allow one in their own terminal: pure-computer allow "<path>"');
   return lines.join("\n");
 }
 

@@ -1,4 +1,4 @@
-// Which programs deskhand may look at or act on. The user's list decides, within limits that no list can lift.
+// Which programs pure-computer may look at or act on. The user's list decides, within limits that no list can lift.
 import { win32 } from "node:path";
 import type { WindowInfo } from "./protocol.js";
 
@@ -10,7 +10,7 @@ export type Level = (typeof LEVELS)[number];
 export type Permissions = ReadonlyMap<string, Level>;
 
 /** The settings file has a name of its own, so that a window that shows it can be told by its text. */
-export const SETTINGS_FILE = "deskhand-programs.json";
+export const SETTINGS_FILE = "pure-computer-programs.json";
 
 const words = (text: string) => new Set(text.trim().split(/\s+/));
 
@@ -86,11 +86,11 @@ export function judge(window: WindowInfo, permissions: Permissions): Verdict {
   const refused = refusedProgram(window.program, window.originalName);
   if (refused) return { level: "never", why: refused };
   if (window.elevated) return { level: "never", why: "it runs with administrator rights" };
-  if (window.title.toLowerCase().includes(SETTINGS_FILE)) return { level: "never", why: "it shows deskhand's own settings" };
+  if (window.title.toLowerCase().includes(SETTINGS_FILE)) return { level: "never", why: "it shows pure-computer's own settings" };
   const level = permissions.get(programKey(window.program));
   if (!level) return { level: "none", why: "the user has not allowed this program" };
   if (level === "never") return { level, why: "the user has forbidden this program" };
   if (level === "act" && isBrowser(window.program, window.originalName))
-    return { level: "look", why: "browsers can only be looked at; use webhand to act on web pages" };
+    return { level: "look", why: "browsers can only be looked at; use pure-browser to act on web pages" };
   return { level, why: level === "look" ? "the user has allowed looking only" : "" };
 }

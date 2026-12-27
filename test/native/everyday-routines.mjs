@@ -8,7 +8,7 @@ import { Routines } from "../../dist/routines.js";
 import { callTool } from "../../dist/tools.js";
 import { cleanUp, Driven, file, folder, notepad, system } from "./driven.mjs";
 
-const RUNS = Number(process.env.DESKHAND_REPEATS ?? 5);
+const RUNS = Number(process.env.PURE_COMPUTER_REPEATS ?? 5);
 const files = new RoutineFiles(join(folder, "routines"));
 
 const ROUTINES = {

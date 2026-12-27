@@ -92,7 +92,7 @@ export interface Effects {
   /** Windows of the same program that appeared or went away. */
   opened: WindowMention[];
   closed: WindowMention[];
-  /** The program put itself in front. deskhand never asks for that. */
+  /** The program put itself in front. pure-computer never asks for that. */
   cameToFront: boolean;
 }
 

@@ -16,7 +16,7 @@ const run = (file, args) => {
 };
 
 if (process.platform !== "win32") {
-  console.log("deskhand helper: Windows only for now, not built here");
+  console.log("pure-computer helper: Windows only for now, not built here");
 } else {
   mkdirSync(out, { recursive: true });
   // The wrapper for UI Automation is made from the description that Windows ships in its own library, once.
@@ -26,6 +26,6 @@ if (process.platform !== "win32") {
   const sources = readdirSync(join(root, "helper"), { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".cs"))
     .map((entry) => join(root, "helper", entry.name));
-  const flags = ["/nologo", "/optimize", "/target:exe", "/platform:x64", "/out:deskhand-helper.exe", "/link:UIA.dll"];
+  const flags = ["/nologo", "/optimize", "/target:exe", "/platform:x64", "/out:pure-computer-helper.exe", "/link:UIA.dll"];
   run(join(framework, "csc.exe"), [...flags, "/r:System.Drawing.dll", "/r:System.Web.Extensions.dll", ...sources]);
 }

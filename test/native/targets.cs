@@ -1,5 +1,5 @@
 // WinForms and WPF test windows, and the plain window that covers them. They log what they themselves received, so
-// that a test does not have to believe deskhand's own report. They open on the test desktop only.
+// that a test does not have to believe pure-computer's own report. They open on the test desktop only.
 //   targets.exe winforms|wpf|cover <outDir> <x,y,w,h>
 //   targets.exe desktop                        prints the name of the desktop it runs on
 //   targets.exe place <pid> top|bottom|min|active|away  moves, minimises or activates a window of one of these programs
@@ -25,14 +25,14 @@ static class T {
   static IntPtr Top(int pid) { var found = IntPtr.Zero; EnumWindows((h, x) => { int p; GetWindowThreadProcessId(h, out p); if (p != pid || !IsWindowVisible(h) || GetWindowTextLength(h) == 0) return true; found = h; return false; }, IntPtr.Zero); return found; }
   [STAThread] static int Main(string[] a) {
     if (a[0] == "desktop") { Console.WriteLine(Desktop()); return 0; }
-    if (Desktop() != "deskhand-test") { Console.WriteLine("not on the test desktop"); return 1; }
+    if (Desktop() != "pure-computer-test") { Console.WriteLine("not on the test desktop"); return 1; }
     if (a[0] == "place") { var h = Top(int.Parse(a[1])); if (a[2] == "active") { int p, me = GetCurrentThreadId(), its = GetWindowThreadProcessId(h, out p); AttachThreadInput(me, its, true); SetActiveWindow(h); AttachThreadInput(me, its, false); } else if (a[2] == "min") ShowWindow(h, 7); else if (a[2] == "away") SetWindowPos(h, IntPtr.Zero, 500, 250, 640, 500, 0x14); else { ShowWindow(h, 4); SetWindowPos(h, (IntPtr)(a[2] == "bottom" ? 1 : 0), 0, 0, 0, 0, 0x13); } return 0; }
     if (a[0] == "active") { int p; var g = new Gui(); g.size = Marshal.SizeOf(g); GetGUIThreadInfo(GetWindowThreadProcessId(Top(int.Parse(a[1])), out p), ref g); Console.WriteLine(g.active != IntPtr.Zero ? "yes" : "no"); return 0; }
     log = Path.Combine(a[1], a[0] + ".log"); cmd = Path.Combine(a[1], a[0] + ".cmd");
     var b = a[2].Split(',').Select(int.Parse).ToArray();
     if (a[0] == "wpf") { new WpfWin(b).Run(); return 0; }
     Application.EnableVisualStyles();
-    Application.Run(a[0] == "cover" ? (Form)new Quiet { Text = "deskhand-test cover", BackColor = System.Drawing.Color.DarkSlateBlue, StartPosition = FormStartPosition.Manual, Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]) } : new WinF(b));
+    Application.Run(a[0] == "cover" ? (Form)new Quiet { Text = "pure-computer-test cover", BackColor = System.Drawing.Color.DarkSlateBlue, StartPosition = FormStartPosition.Manual, Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]) } : new WinF(b));
     return 0;
   }
 }
@@ -42,7 +42,7 @@ class Quiet : Form {
 }
 class WinF : Quiet {
   public WinF(int[] b) {
-    Text = "deskhand-test winforms"; StartPosition = FormStartPosition.Manual; Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]);
+    Text = "pure-computer-test winforms"; StartPosition = FormStartPosition.Manual; Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]);
     bool quiet = false, between = false; var strip = new Panel { Bounds = R(0,0,600,60), BackColor = System.Drawing.Color.Gray }; int presses = 0; var said = new Label { Text = "Pressed 0 times", Bounds = R(215,75,200,20) }; Controls.Add(said);
     var btn = new Button { Text = "Press me", Bounds = R(8,70,200,28) };
     var field = new TextBox { AccessibleName = "Text field", Bounds = R(8,105,300,24), Text = "seed" };
@@ -87,7 +87,7 @@ class WinF : Quiet {
 class WpfWin {
   readonly W.Window win = new W.Window();
   public WpfWin(int[] b) {
-    win.Title = "deskhand-test wpf"; win.ShowActivated = false; win.ShowInTaskbar = false; win.WindowStartupLocation = W.WindowStartupLocation.Manual;
+    win.Title = "pure-computer-test wpf"; win.ShowActivated = false; win.ShowInTaskbar = false; win.WindowStartupLocation = W.WindowStartupLocation.Manual;
     win.Left = b[0]; win.Top = b[1]; win.Width = b[2]; win.Height = b[3];
     var p = new WC.StackPanel();
     var strip = new WC.Border { Height = 60, Background = WM.Brushes.Gray };

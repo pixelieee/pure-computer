@@ -18,7 +18,7 @@ import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs
 assertTestDesktop();
 const root = resolve(import.meta.dirname, "..", "..");
 const allowed = new Map(programs.map((path) => [programKey(path), "act"]));
-const folder = mkdtempSync(join(tmpdir(), "deskhand-teach-"));
+const folder = mkdtempSync(join(tmpdir(), "pure-computer-teach-"));
 after(() => rmSync(folder, { recursive: true, force: true }));
 const nap = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -70,7 +70,7 @@ const KINDS = {
 async function withWindow(kind, use) {
   const window = new TestWindow(kind);
   const hand = new Hand({
-    helper: new HelperProcess({ command: join(root, "dist", "helper", "deskhand-helper.exe") }),
+    helper: new HelperProcess({ command: join(root, "dist", "helper", "pure-computer-helper.exe") }),
     permissions: () => allowed,
     patience: 1500,
   });
@@ -108,7 +108,7 @@ async function teach(window, routines, name, program, acts) {
 }
 
 const kinds = Object.keys(KINDS).filter(
-  (kind) => (kind !== "electron" || electron) && (!process.env.DESKHAND_KIND || kind === process.env.DESKHAND_KIND),
+  (kind) => (kind !== "electron" || electron) && (!process.env.PURE_COMPUTER_KIND || kind === process.env.PURE_COMPUTER_KIND),
 );
 for (const kind of kinds) {
   const { program, acts, steps, logs, secret } = KINDS[kind];
@@ -174,7 +174,7 @@ for (const kind of kinds) {
       const last = steps.length;
       const stopped = await run(true, async (routines, replay) => {
         const { hand } = routines;
-        const { ref } = (await hand.windows()).find(({ info }) => info.pid && info.title.startsWith("deskhand-test"));
+        const { ref } = (await hand.windows()).find(({ info }) => info.pid && info.title.startsWith("pure-computer-test"));
         const { view } = await hand.look(ref, { find: "Bitte klicken" });
         assert.equal(replay.stop?.step, last);
         const [record] = await hand.act([{ do: "press", element: view.lines[0].split(" ")[0] }]);

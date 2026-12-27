@@ -1,4 +1,4 @@
-// What a tool of deskhand is, and how it reads its arguments. They come from a model, so each is checked.
+// What a tool of pure-computer is, and how it reads its arguments. They come from a model, so each is checked.
 import type { Hand } from "./hand.js";
 import type { Routines } from "./routines.js";
 

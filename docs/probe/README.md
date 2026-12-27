@@ -38,5 +38,5 @@ ends. The WPF list test opens a visible drop-down on the user's desktop.
 `results/real.csv` is the full run on a user's desktop, `results/hidden.csv` the one on the invisible desktop. Both hold
 only what the test windows logged. In `real.csv` the state `front` was still covered by other windows.
 
-deskhand's own tests later corrected one reading: setting the text of an Electron rich text box (`type`, `uia-value`)
-counts as failed here because the page logged no input event. The text does change; the page is not told.
+pure-computer's own tests later corrected one reading: setting the text of an Electron rich text box (`type`,
+`uia-value`) counts as failed here because the page logged no input event. The text does change; the page is not told.

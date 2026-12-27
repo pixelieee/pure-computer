@@ -1,5 +1,5 @@
 // Tests the native helper against test windows of our own, on a desktop that nobody sees. Nothing appears on the
-// user's screen. The Electron part runs when DESKHAND_ELECTRON names an electron.exe. With the word `everyday` and the
+// user's screen. The Electron part runs when PURE_COMPUTER_ELECTRON names an electron.exe. With the word `everyday` and the
 // name of a program, or with `everyday-routines` or `everyday-teach`, it uses programs that come with Windows instead.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";

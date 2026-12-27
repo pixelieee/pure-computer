@@ -20,18 +20,18 @@ export interface CliContext {
   serve(hand: Hand): Promise<void>;
 }
 
-const HELP = `deskhand: background work in the user's desktop programs, for local agents
+const HELP = `pure-computer: background work in the user's desktop programs, for local agents
 
-  deskhand windows              open windows and what is allowed in them
-  deskhand allow <path>         let agents look at a program and act in it
-  deskhand allow <path> --look  let agents look at it only
-  deskhand deny <path>          never, even if something asks for it
-  deskhand forget <path>        take it off the list
-  deskhand list                 the list
-  deskhand teach <name> <path>  show a routine once: records what you do in this program until you press Enter here
-  deskhand mcp                  serve the four tools to an MCP client on stdin and stdout
+  pure-computer windows              open windows and what is allowed in them
+  pure-computer allow <path>         let agents look at a program and act in it
+  pure-computer allow <path> --look  let agents look at it only
+  pure-computer deny <path>          never, even if something asks for it
+  pure-computer forget <path>        take it off the list
+  pure-computer list                 the list
+  pure-computer teach <name> <path>  show a routine once: records what you do in this program until you press Enter here
+  pure-computer mcp                  serve the four tools to an MCP client on stdin and stdout
 
-<path> is the full path of the program, as \`deskhand windows\` shows it.`;
+<path> is the full path of the program, as \`pure-computer windows\` shows it.`;
 
 /** Runs one command and gives the exit code. */
 export async function runCli(args: readonly string[], context: CliContext): Promise<number> {
@@ -60,7 +60,7 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
     }
     case "teach": {
       const [name, path] = rest;
-      if (!name || !path || rest.length > 2) return fail('Give a name and one program: deskhand teach <name> "<path>"');
+      if (!name || !path || rest.length > 2) return fail('Give a name and one program: pure-computer teach <name> "<path>"');
       if (!context.ended) return fail("Only a person at a terminal can teach.");
       const hand = context.hand();
       try {
@@ -80,7 +80,7 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
     case "forget": {
       const look = command === "allow" && rest.includes("--look");
       const paths = rest.filter((word) => !(look && word === "--look"));
-      if (paths.length !== 1 || paths[0]!.startsWith("--")) return fail(`Give one program: deskhand ${command} "<path>"`);
+      if (paths.length !== 1 || paths[0]!.startsWith("--")) return fail(`Give one program: pure-computer ${command} "<path>"`);
       let path = paths[0]!;
       if (!isAbsolute(path)) return fail("Give the full path of the program, not only its name.");
       if (command !== "forget" && !existsSync(path)) return fail("There is no such program.");
@@ -95,7 +95,7 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
         const answer = await context.ask(`Agents will be able to ${what}\n  ${path}\nType yes to allow it: `);
         if (answer.trim().toLowerCase() !== "yes") return fail("Not allowed. Nothing was changed.");
         list.set(programKey(path), level);
-        if (!look && level === "look") print("This is a browser: agents can only look at it. Use webhand to act on web pages.");
+        if (!look && level === "look") print("This is a browser: agents can only look at it. Use pure-browser to act on web pages.");
       } else if (command === "deny") list.set(programKey(path), "never");
       else if (!list.delete(programKey(path))) return fail("This program is not on the list.");
       writePermissions(file, list);
@@ -103,6 +103,6 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
       return 0;
     }
     default:
-      return fail(`Unknown command ${JSON.stringify(command)}. See \`deskhand help\`.`);
+      return fail(`Unknown command ${JSON.stringify(command)}. See \`pure-computer help\`.`);
   }
 }

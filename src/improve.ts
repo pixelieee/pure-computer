@@ -136,7 +136,7 @@ export function restore(routine: Routine): Version {
 export function mend(routine: Routine, number: number, record: ActionRecord): Version {
   const plan = structuredClone(routine.current.plan);
   const step = plan.steps[number - 1];
-  if (step?.kind !== "act") throw new NotRoutine(`Step ${number} is not one that deskhand does.`);
+  if (step?.kind !== "act") throw new NotRoutine(`Step ${number} is not one that pure-computer does.`);
   if (record.outcome !== "confirmed" || !record.element) throw new NotRoutine(`Action ${record.number} was not confirmed.`);
   if (record.asked.do !== step.do) throw new NotRoutine(`Step ${number} is "${step.do}", but action ${record.number} is "${record.asked.do}".`);
   const target = toTarget(record.element, (text) => ({ kind: "text", text }));

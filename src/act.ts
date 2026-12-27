@@ -76,7 +76,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Whether what is read from the window can be old: engines such as Electron's stop working while nobody can see them. */
 export const mayBeOld = (window: WindowInfo): boolean => window.pausesWhenHidden && (window.minimised || window.hidden);
 
-/** Whether deskhand's own settings show in a window, whatever program has it open. */
+/** Whether pure-computer's own settings show in a window, whatever program has it open. */
 export const showsSettings = (tree: Tree): boolean =>
   tree.nodes.some((node) => `${node.name}\n${node.value ?? ""}`.toLowerCase().includes(SETTINGS_FILE));
 
@@ -161,7 +161,7 @@ function settleOutcome(draft: Draft, outcome: Outcome, evidence: Evidence): void
 
 /** Everything that can be known before sending. Fills in the record's window and element; throws `Refused`. */
 function check(context: ActContext, step: Step, target: ElementRef, window: WindowInfo, tree: Tree, draft: Draft): TreeNode {
-  if (showsSettings(tree)) throw new Refused("not_allowed", "The window shows deskhand's own settings.");
+  if (showsSettings(tree)) throw new Refused("not_allowed", "The window shows pure-computer's own settings.");
   draft.window = { ref: context.refs.window(window), title: window.title, program: window.program };
   const node = tree.nodes.find((candidate) => candidate.n === target.node);
   if (!node) throw new Refused("stale", "The element is no longer in the window.");
@@ -170,7 +170,7 @@ function check(context: ActContext, step: Step, target: ElementRef, window: Wind
     throw new Refused("stale", `The element changed since you saw it: it was ${target.role} ${quote(target.name)}.`);
   if (node.password) throw new Refused("password", "This is a password field.");
   if (node.disabled) throw new Refused("disabled", "The element is disabled.");
-  if (step.value?.toLowerCase().includes(SETTINGS_FILE)) throw new Refused("not_allowed", "The text names deskhand's own settings file.");
+  if (step.value?.toLowerCase().includes(SETTINGS_FILE)) throw new Refused("not_allowed", "The text names pure-computer's own settings file.");
 
   // Asked to scroll an item, scroll the list around it.
   const ability = ABILITY[step.do];

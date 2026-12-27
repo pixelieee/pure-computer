@@ -128,6 +128,6 @@ export async function callTool(session: Session, name: string, input: Input, sig
   } catch (error) {
     if (error instanceof BadInput || error instanceof NotShown || error instanceof NotRoutine) return { text: error.message, isError: true };
     if (error instanceof HelperError) return { text: `The window could not be read: ${error.message}`, isError: true };
-    return { text: `deskhand failed: ${error instanceof Error ? error.message : String(error)}`, isError: true };
+    return { text: `pure-computer failed: ${error instanceof Error ? error.message : String(error)}`, isError: true };
   }
 }

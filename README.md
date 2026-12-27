@@ -1,10 +1,10 @@
-# deskhand
+# pure-computer
 
-**A hand on the desktop for local agents. It works in the background and says what each action actually did.**
+**Computer use for local agents. It works in the background and says what each action actually did.**
 
-deskhand lets an agent read and use ordinary Windows programs while you go on working. It does not move your pointer,
-take the keyboard focus, bring windows to the front or open lists over what you are reading. What cannot be done that way
-is refused, with a reason. It is the sibling of webhand, which does the same for web pages.
+pure-computer lets an agent read and use ordinary Windows programs while you go on working. It does not move your
+pointer, take the keyboard focus, bring windows to the front or open lists over what you are reading. What cannot be
+done that way is refused, with a reason. It is the sibling of pure-browser, which does the same for web pages.
 
 ```
 > computer_act {"steps": [{"do": "set", "element": "e2", "value": "Ada"}, {"do": "press", "element": "e16"}]}
@@ -28,19 +28,19 @@ node dist/main.js allow "C:\Program Files\Notes\notes.exe" # asks you to type ye
 Then tell your MCP client:
 
 ```json
-{ "mcpServers": { "deskhand": { "command": "node", "args": ["D:\\path\\to\\deskhand\\dist\\main.js", "mcp"] } } }
+{ "mcpServers": { "pure-computer": { "command": "node", "args": ["D:\\path\\to\\pure-computer\\dist\\main.js", "mcp"] } } }
 ```
 
 ## What you allow
 
 Nothing is open to an agent until you allow the program, by its full path. `allow` gives look and act, `allow --look`
 looking only, `deny` never, `forget` takes it off the list, `list` shows it. A change counts at once. The list is in
-`~/.deskhand/deskhand-programs.json`.
+`~/.pure-computer/pure-computer-programs.json`.
 
-No list opens these: terminals and shells, password managers, security and sign-in dialogs, programs with administrator
-rights, Pure Studio, Claude, Codex and other agent apps, and windows that show deskhand's own list. Browsers can only be
-looked at. Password fields are never read or filled. Names like Delete, Send or Pay, in English and Chinese, need
-`irreversible: true` in the call.
+No list opens these: terminals and shells, password managers, security and sign-in dialogs, programs with
+administrator rights, Pure Studio, Claude, Codex and other agent apps, and windows that show pure-computer's own list.
+Browsers can only be looked at. Password fields are never read or filled. Names like Delete, Send or Pay, in English
+and Chinese, need `irreversible: true` in the call.
 
 This is a guard, not a wall: an agent that also has a shell can change files, this list too.
 
@@ -90,13 +90,14 @@ RECORDING what you do in C:\Tools\notepad.exe
 5. press on menuitem "Save"
 ```
 
-Enter in the terminal saves it, Esc throws it away. deskhand hears the accessibility events of that one program: which
-button, entry or field you used. It does not listen to keys or to the pointer. What you type is not kept; each text
-becomes a parameter with the name of its field. An agent cannot start a lesson. Go slowly, and wait for each line: what
-you do in a new window before its line has appeared is missed. A run puts the whole text into a field, not only the
-letters that you added.
+Enter in the terminal saves it, Esc throws it away. pure-computer hears the accessibility events of that one program:
+which button, entry or field you used. It does not listen to keys or to the pointer. What you type is not kept; each
+text becomes a parameter with the name of its field. An agent cannot start a lesson. Go slowly, and wait for each
+line: what you do in a new window before its line has appeared is missed. A run puts the whole text into a field, not
+only the letters that you added.
 
-Routines are files in `~/.deskhand/routines`. A text that you do not name as a parameter is stored in them as it is.
+Routines are files in `~/.pure-computer/routines`. A text that you do not name as a parameter is stored in them as it
+is.
 
 ## What works
 
@@ -173,8 +174,8 @@ An Electron window that was out of sight since it started describes nothing unti
 - A window that opens during a run needs the title from before; only the document in front of ` - Program` may differ. Two
   dialogs with the same title and the same button cannot be told apart.
 - A lesson does not see: keys such as Enter or Ctrl+S, double clicks, dragging, right clicks, and the menus of WPF
-  programs. deskhand says so when a window opens or closes without a cause it knows. The rest is simply missing, so read
-  the steps before you use them. An entry that you pick from a list is kept by its name, not as a parameter.
+  programs. pure-computer says so when a window opens or closes without a cause it knows. The rest is simply missing,
+  so read the steps before you use them. An entry that you pick from a list is kept by its name, not as a parameter.
 - Lessons were tested with that stand-in only, not yet with a person at a real mouse, keyboard and terminal.
 - "Irreversible" is a guess from names. A harmless name can hide anything.
 - An update can move a program to a new path; then you allow it again.
@@ -182,4 +183,8 @@ An Electron window that was out of sight since it started describes nothing unti
   the test computer), several screens, other display scaling, minimised everyday programs.
 
 `npm test` runs everywhere, without a window. `npm run test:native` needs Windows and shows nothing on your screen; set
-`DESKHAND_ELECTRON` to an electron.exe for its Electron part. [ARCHITECTURE.md](ARCHITECTURE.md) says how it is built.
+`PURE_COMPUTER_ELECTRON` to an electron.exe for its Electron part. [ARCHITECTURE.md](ARCHITECTURE.md) says how it is built.
+
+Changed on 2026-12-27: deskhand is called pure-computer now, and nothing looks for the old names. To do once, if it was
+used here: rename `~/.deskhand` to `~/.pure-computer` and in it `deskhand-programs.json` to `pure-computer-programs.json`,
+and rename the MCP entry and the `DESKHAND_*` variables.

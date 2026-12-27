@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 
 static class Desk {
-  const string Name = "deskhand-test";
+  const string Name = "pure-computer-test";
   [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct Startup { public int size; public string r, desktop, title; public int x, y, w, h, cx, cy, fill, flags; public short show, r2; public IntPtr r3, input, output, error; }
   [StructLayout(LayoutKind.Sequential)] struct Started { public IntPtr process, thread; public int pid, tid; }
   [StructLayout(LayoutKind.Sequential)] struct Limits { public long a, b; public int flags; public UIntPtr c, d; public int e; public UIntPtr f; public int g, h; public ulong i1, i2, i3, i4, i5, i6; public UIntPtr j, k, l, m; }

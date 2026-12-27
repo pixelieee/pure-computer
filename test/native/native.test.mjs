@@ -1,5 +1,5 @@
-// The finished tool against real windows. Each action is judged by what the window logged, not by deskhand's report,
-// and a report that says more than the log is a failure. Prints a table with the numbers.
+// The finished tool against real windows. Each action is judged by what the window logged, not by pure-computer's
+// report, and a report that says more than the log is a failure. Prints a table with the numbers.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -15,8 +15,8 @@ import { callTool } from "../../dist/tools.js";
 import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();
-const REPEATS = Number(process.env.DESKHAND_REPEATS ?? 2);
-const command = join(resolve(import.meta.dirname, "..", ".."), "dist", "helper", "deskhand-helper.exe");
+const REPEATS = Number(process.env.PURE_COMPUTER_REPEATS ?? 2);
+const command = join(resolve(import.meta.dirname, "..", ".."), "dist", "helper", "pure-computer-helper.exe");
 const allowed = new Map(programs.map((path) => [programKey(path), "act"]));
 const table = [];
 const median = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
@@ -69,7 +69,7 @@ const ACTIONS = [
 ];
 
 const kinds = ["winforms", "wpf", ...(electron ? ["electron"] : [])].filter(
-  (kind) => !process.env.DESKHAND_KIND || kind === process.env.DESKHAND_KIND,
+  (kind) => !process.env.PURE_COMPUTER_KIND || kind === process.env.PURE_COMPUTER_KIND,
 );
 describe("on real windows", { concurrency: kinds.length }, () => {
   for (const kind of kinds) {
@@ -224,8 +224,8 @@ describe("on real windows", { concurrency: kinds.length }, () => {
 
       if (kind === "winforms") {
         test("works as an MCP client starts it", async () => {
-          const home = mkdtempSync(join(tmpdir(), "deskhand-home-"));
-          const env = { ...process.env, DESKHAND_HOME: home };
+          const home = mkdtempSync(join(tmpdir(), "pure-computer-home-"));
+          const env = { ...process.env, PURE_COMPUTER_HOME: home };
           const server = spawn(process.execPath, [join(command, "..", "..", "main.js"), "mcp"], {
             env,
             stdio: ["pipe", "pipe", "inherit"],
@@ -237,10 +237,10 @@ describe("on real windows", { concurrency: kinds.length }, () => {
             return JSON.parse((await lines.next()).value).result;
           };
           const tool = async (name, args) => (await call("tools/call", { name, arguments: args })).content[0].text;
-          assert.equal((await call("initialize", { protocolVersion: "2025-06-18" })).serverInfo.name, "deskhand");
+          assert.equal((await call("initialize", { protocolVersion: "2025-06-18" })).serverInfo.name, "pure-computer");
           assert.match(await tool("computer_windows", {}), /targets\.exe": not allowed yet/);
           writePermissions(settingsPath(env), allowed);
-          const listed = /^(w\d+) "targets.exe" "deskhand-test winforms": act/m.exec(await tool("computer_windows", {}));
+          const listed = /^(w\d+) "targets.exe" "pure-computer-test winforms": act/m.exec(await tool("computer_windows", {}));
           const field = /^(e\d+) field "Text field"/m.exec(await tool("computer_look", { window: listed[1] }));
           const from = window.log().length;
           assert.match(await tool("computer_act", { steps: [{ do: "set", element: field[1], value: "over mcp" }] }), /confirmed, read back/);

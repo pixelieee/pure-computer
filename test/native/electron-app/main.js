@@ -28,7 +28,7 @@ app.whenReady().then(() => {
     width: w,
     height: h,
     show: false,
-    title: "deskhand-test electron",
+    title: "pure-computer-test electron",
     skipTaskbar: true,
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, "preload.js") },

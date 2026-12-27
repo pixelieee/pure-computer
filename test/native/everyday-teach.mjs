@@ -12,7 +12,7 @@ import { callTool } from "../../dist/tools.js";
 import { ask } from "./windows.mjs";
 import { cleanUp, Driven, dist, folder, nap, notepad, system } from "./driven.mjs";
 
-const RUNS = Number(process.env.DESKHAND_REPEATS ?? 5);
+const RUNS = Number(process.env.PURE_COMPUTER_REPEATS ?? 5);
 const files = new RoutineFiles(join(folder, "routines"));
 let failed = false;
 const check = (what, good, more = "") => {
