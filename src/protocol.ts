@@ -127,6 +127,9 @@ export interface Requests {
   /** Starts a program by its full path, and asks it not to come to the front. */
   start: { in: { program: string }; out: true };
   act: { in: ActRequest; out: ActResult };
+  /** Waits until the program of the last action has changed something, at most `within` ms, and then until it has changed
+   * nothing for `quiet` ms. A program that says nothing of its changes is waited for in full. */
+  calm: { in: { within: number; quiet: number }; out: true };
   /** Begins to listen to a window of the one program that a helper can watch. */
   watch: { in: { window: WindowKey }; out: true };
   /** What was heard in the watched windows since the last call. */

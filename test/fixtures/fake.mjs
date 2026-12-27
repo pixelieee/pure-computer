@@ -34,6 +34,8 @@ export class FakeHelper {
   sent = [];
   closed = false;
   stopped = 0;
+  /** How often a window was read. */
+  looks = 0;
   /** Windows that are listened to, and what will be heard from them. */
   watched = [];
   signals = [];
@@ -42,6 +44,8 @@ export class FakeHelper {
     this.trees = trees;
     /** What an action does. Gives a part of the result, or throws a HelperError. */
     this.onAct = () => ({});
+    /** The program comes to rest. */
+    this.onCalm = () => new Promise((done) => setTimeout(done, 1));
     this.onPicture = () => ({ png: "cGljdHVyZQ==", width: 10, height: 10 });
   }
 
@@ -54,6 +58,7 @@ export class FakeHelper {
         return structuredClone(this.windows);
       case "tree":
         known();
+        this.looks++;
         return structuredClone({
           nodes: this.trees[input.window.id],
           cut: false,
@@ -69,6 +74,9 @@ export class FakeHelper {
         known();
         this.sent.push(input);
         return { method: "accessibility", reached: false, already: false, unheard: false, cameToFront: false, ms: 1, ...(await this.onAct(input)) };
+      case "calm":
+        await this.onCalm(input);
+        return true;
       case "watch":
         known();
         this.watched.push(input.window.id);

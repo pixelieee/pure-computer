@@ -166,7 +166,8 @@ for (const kind of kinds) {
       for (let i = 0; i < 5; i++) runs.push(await run(false));
       assert.ok(runs.every(({ stop, pressed }) => !stop && pressed));
       t.diagnostic(`looks ${runs.map(({ looks }) => looks).join(", ")}; ms ${runs.map(({ ms }) => ms).join(", ")}`);
-      assert.ok(runs[4].looks < runs[0].looks, "it looks less often");
+      // Without what was learned each step looks before and after. The runs in the test before count as well.
+      assert.ok(runs[4].looks < 2 * steps.length, "it looks less often");
       if (kind === "electron") return;
 
       const files = new RoutineFiles(folder);

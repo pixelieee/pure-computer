@@ -3,7 +3,7 @@
 import type { Tell } from "./events.js";
 import { alike } from "./find.js";
 import { judge, type Permissions, SETTINGS_FILE } from "./programs.js";
-import type { Ability, Helper, Tree, TreeNode, WindowInfo } from "./protocol.js";
+import type { Ability, Helper, Tree, TreeNode, WindowInfo, WindowKey } from "./protocol.js";
 import { type Ask, toQuestion } from "./question.js";
 import type { ActionRecord, ElementRecord, Refusal, Step, Verb } from "./record.js";
 import { type ElementRef, type Refs, sameWindow } from "./refs.js";
@@ -30,6 +30,8 @@ export type Draft = Omit<ActionRecord, "number">;
 /** The windows and the controls of one of them, read together. */
 export interface Reading {
   windows: WindowInfo[];
+  /** The one whose controls these are. */
+  window: WindowKey;
   tree: Tree;
 }
 
@@ -96,10 +98,11 @@ export async function check(context: ActContext, step: Step, draft: Draft, befor
   return ready;
 }
 
-async function prepare(context: ActContext, step: Step, draft: Draft, before?: Reading): Promise<Ready> {
+async function prepare(context: ActContext, step: Step, draft: Draft, reading?: Reading): Promise<Ready> {
   const { helper, refs } = context;
   const target = refs.find(step.element);
   if (!target) throw new Refused("stale", `No element was ever called ${step.element}.`);
+  const before = reading && sameWindow(reading.window, target.window) ? reading : undefined;
   const windows = before?.windows ?? (await helper.request("windows", {}));
   const window = windows.find((info) => sameWindow(info, target.window));
   if (!window) throw new Refused("stale", "Its window is closed.");

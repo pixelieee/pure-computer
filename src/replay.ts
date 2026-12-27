@@ -124,7 +124,7 @@ class Player {
     const early =
       (step.do === "scroll" || step.do === "show") && next?.kind === "act" && next.window === step.window && this.#find(reading, next).kind === "one";
     const options: ActOptions = { before: reading, noLookAfter: step.noLookAfter };
-    const record = this.#context.keep(await act(this.#context, asked, options));
+    const record = this.#context.keep((await act(this.#context, asked, options)).draft);
     this.result.done.push({ step: i + 1, record });
     if (record.outcome !== "confirmed") throw new Stopped({ why: "action", step: i + 1, record });
     const { opened, closed } = record.effects;
@@ -141,7 +141,7 @@ class Player {
       let missing: Stop;
       if (typeof window === "string") missing = { why: "window", step: i + 1, note: window };
       else {
-        const reading: Reading = { windows, tree: await this.#read(window) };
+        const reading: Reading = { windows, window, tree: await this.#read(window) };
         const found = this.#find(reading, step);
         if (found.kind === "one") {
           this.#bound.set(step.window, window);
@@ -164,7 +164,7 @@ class Player {
     if (next?.kind !== "act") return false;
     const windows = await this.#open();
     const window = this.#bind(next.window, windows);
-    return typeof window !== "string" && this.#find({ windows, tree: await this.#read(window) }, next).kind === "one";
+    return typeof window !== "string" && this.#find({ windows, window, tree: await this.#read(window) }, next).kind === "one";
   }
 
   #find(reading: Reading, step: ActStep): Found {

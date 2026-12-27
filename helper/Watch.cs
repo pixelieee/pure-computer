@@ -4,15 +4,10 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using System.Threading;
 using UIA;
 
 class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandler {
-  delegate void Notice(IntPtr hook, int what, IntPtr window, int part, int child, int thread, int time);
-  [StructLayout(LayoutKind.Sequential)] struct Message { public IntPtr window; public int id; public IntPtr w, l; public int time, x, y; }
   [StructLayout(LayoutKind.Sequential)] struct Gui { public int size, flags; public IntPtr active, focus, capture, menu, move, caret; public int l, t, r, b; }
-  [DllImport("user32")] static extern IntPtr SetWinEventHook(int first, int last, IntPtr module, Notice notice, int pid, int thread, int flags);
-  [DllImport("user32")] static extern int GetMessage(out Message message, IntPtr window, int first, int last);
   [DllImport("user32")] static extern bool GetGUIThreadInfo(int thread, ref Gui gui);
   [DllImport("user32")] static extern bool IsChild(IntPtr parent, IntPtr window);
 
@@ -23,8 +18,8 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
 
   static readonly List<Signal> Heard = new List<Signal>();
   static readonly HashSet<IntPtr> Watched = new HashSet<IntPtr>();
-  static readonly Notice OnNotice = Hear; // Kept, because Windows holds only a pointer to it.
   static readonly Watch Handler = new Watch();
+  static Notices notices;
   static int program;
   static IntPtr held; // The classic button that the pointer or a key holds down, and when it last changed its look.
   static int changed;
@@ -37,14 +32,7 @@ class Watch : IUIAutomationEventHandler, IUIAutomationPropertyChangedEventHandle
     Win.GetWindowThreadProcessId(window, out pid);
     if (program == 0) {
       program = pid;
-      var ready = new ManualResetEvent(false);
-      new Thread(() => {
-        SetWinEventHook(CaptureStart, Invoked, IntPtr.Zero, OnNotice, pid, 0, 0);
-        ready.Set();
-        Message message;
-        while (GetMessage(out message, IntPtr.Zero, 0, 0) > 0) { }
-      }) { IsBackground = true }.Start();
-      ready.WaitOne();
+      notices = new Notices(pid, CaptureStart, Invoked, Hear);
     }
     if (pid != program) throw new Fail("bad_request", "Only one program can be watched.");
     if (!Watched.Add(window)) return true;

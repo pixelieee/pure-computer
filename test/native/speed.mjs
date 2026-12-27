@@ -11,6 +11,7 @@ const REPEATS = Number(process.env.PURE_COMPUTER_REPEATS ?? 100);
 const command = join(resolve(import.meta.dirname, "..", ".."), "dist", "helper", "pure-computer-helper.exe");
 const allowed = new Map(programs.map((path) => [programKey(path), "act"]));
 const median = (list) => [...list].sort((a, b) => a - b)[list.length >> 1] ?? 0;
+const LIST = 10;
 const slow = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length * 0.9)] ?? 0;
 
 /** Each step, and the line that the window logs for it. */
@@ -35,18 +36,21 @@ class Timed extends HelperProcess {
   }
 }
 
+// "program" is the time from sending to the line in the window's log; the rest of a step is looking before and after.
 const rows = [["window", "step", "arrived", "confirmed", "median", "90%", "program", "in the helper, each request with its number per step"]];
 for (const [column, kind] of ["winforms", "wpf", ...(electron ? ["electron"] : [])].entries()) {
   const window = new TestWindow(kind, column);
   const helper = new Timed({ command });
-  const hand = new Hand({ helper, permissions: () => allowed });
+  let sent = 0;
+  const hand = new Hand({ helper, permissions: () => allowed, tell: ({ type }) => type === "begins" && (sent = Date.now()) });
   try {
     if (!(await window.logged(/^ready/, 0, 15_000))) throw new Error(`${kind} did not open`);
     let ref;
     while (!ref) ref = (await hand.windows()).find(({ info }) => info.pid === window.child.pid)?.ref;
     while ((await hand.look(ref)).undescribed);
+    const named = async (find) => (await hand.look(ref, { find })).view.lines.map((line) => line.split(" ")[0]).find((word) => /^e\d+$/.test(word));
     for (const [name, find, step, log] of STEPS) {
-      const element = (await hand.look(ref, { find })).view.lines.map((line) => line.split(" ")[0]).find((word) => /^e\d+$/.test(word));
+      const element = await named(find);
       const [times, own] = [[], []];
       let [arrived, confirmed] = [0, 0];
       helper.spent = {};
@@ -62,7 +66,7 @@ for (const [column, kind] of ["winforms", "wpf", ...(electron ? ["electron"] : [
           .split(/(?<=\n)/)
           .find((text) => (log(i) instanceof RegExp ? log(i).test(text) : text.includes(log(i))));
         if (line) arrived++;
-        if (line) own.push(Number(line.split("|")[0]) - Date.parse(record.at));
+        if (line) own.push(Number(line.split("|")[0]) - sent);
         if (record.outcome === "confirmed") confirmed++;
       }
       const parts = Object.keys(helper.spent).map(
@@ -70,11 +74,23 @@ for (const [column, kind] of ["winforms", "wpf", ...(electron ? ["electron"] : [
       );
       rows.push([kind, name, `${arrived}/${REPEATS}`, `${confirmed}/${REPEATS}`, median(times), slow(times), median(own), parts.join(", ")]);
     }
+    const element = await named("Text field");
+    const times = [];
+    let confirmed = 0;
+    for (let i = 0; i < REPEATS / LIST; i++) {
+      const start = performance.now();
+      const records = await hand.act(Array.from({ length: LIST }, (_, k) => ({ do: "set", element, value: `list${i}-${k}` })));
+      times.push((performance.now() - start) / LIST);
+      confirmed += records.filter(({ outcome }) => outcome === "confirmed").length;
+    }
+    rows.push([kind, "set, 10 at once", "", `${confirmed}/${times.length * LIST}`, median(times), slow(times), "", "for each of the ten"]);
   } finally {
     hand.close();
     await window.close();
   }
 }
 console.log(
-  rows.map((row) => row.map((cell, i) => String(typeof cell === "number" ? Math.round(cell) : cell).padEnd(i < 7 ? 10 : 0)).join(" ")).join("\n"),
+  rows
+    .map((row) => row.map((cell, i) => String(typeof cell === "number" ? Math.round(cell) : cell).padEnd(i === 1 ? 16 : i < 7 ? 10 : 0)).join(" "))
+    .join("\n"),
 );

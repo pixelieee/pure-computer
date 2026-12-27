@@ -1,7 +1,7 @@
 // One session with the desktop: lists windows, looks into one, acts, and remembers what was done. Calls run one after
 // the other, so that the reading before an action and the one after it belong together.
 import { act } from "./act.js";
-import { type ActContext, type Draft, mayBeOld, showsSettings } from "./check.js";
+import { type ActContext, type Draft, mayBeOld, type Reading, showsSettings } from "./check.js";
 import type { Tell, UsedWindow } from "./events.js";
 import { type Helper, HelperError, type Picture, type WindowInfo } from "./protocol.js";
 import { judge, judgeProgram, type Permissions, programKey, type Verdict } from "./programs.js";
@@ -150,8 +150,11 @@ export class Hand {
   act(steps: readonly Step[], signal?: AbortSignal): Promise<ActionRecord[]> {
     return this.#sending(signal, async (until) => {
       const done: ActionRecord[] = [];
+      let before: Reading | undefined;
       for (const step of steps) {
-        const record = this.#keep(await act({ ...this.#context, signal: until }, step));
+        const { draft, after } = await act({ ...this.#context, signal: until }, step, { before });
+        before = after;
+        const record = this.#keep(draft);
         done.push(record);
         if (record.outcome !== "confirmed") break;
       }

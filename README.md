@@ -193,7 +193,7 @@ An Electron window that was out of sight since it started describes nothing unti
 - Programs that draw everything themselves describe no controls; a picture is all there is. The same goes for single
   controls, such as the grid in Character Map.
 - Menus work without opening them only in classic windows. In WinForms' newer menus, WPF and Electron only the user can.
-- A list with some hundred rows takes about 2 s to read, and each step reads it twice.
+- A list with some hundred rows takes about 2 s to read, and each step reads it after itself; the first one of a list also before.
 - Programs that ask for administrator rights stay closed, such as the ODBC settings, Registry Editor and Computer
   Management.
 - A routine works in one program, and in the language that the program had when it was saved.

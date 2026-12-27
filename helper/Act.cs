@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using System.Threading;
 using System.Threading.Tasks;
 using UIA;
 
@@ -64,6 +63,8 @@ static class Act {
     var watch = Stopwatch.StartNew();
     string what = Program.Text(request, "do");
     if (e == null && what != "press") throw new Fail("unavailable", "A menu entry can only be pressed.");
+    Stir.Listen(window);
+    Stir.Forget();
     Done done;
     if (e == null) { Menu.Choose(window, known.Entry); done = new Done { Method = "control message" }; }
     else done = Perform(window, e, role, what, Program.Text(request, "value"), settle);
@@ -183,8 +184,8 @@ static class Act {
     for (;;) {
       try { done.After = read(); } catch (COMException) { return done; } // The element went away with the change.
       done.Reached = reached(done.After);
-      if (done.Reached || watch.ElapsedMilliseconds >= settle) return done;
-      Thread.Sleep(15);
+      if (done.Reached || watch.ElapsedMilliseconds >= settle || Program.Stopped) return done;
+      Stir.Next(15);
     }
   }
 

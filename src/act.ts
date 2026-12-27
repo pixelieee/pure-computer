@@ -9,7 +9,7 @@ import type { Refusal, Step } from "./record.js";
 import type { ElementRef } from "./refs.js";
 
 export interface ActOptions {
-  /** A reading from right before; without it the window is read first. */
+  /** A reading of the element's window from right before; without it, or with one of another window, it is read first. */
   before?: Reading;
   /** Does not read the window again when the effect was read back from the element. */
   noLookAfter?: boolean;
@@ -29,8 +29,14 @@ const REFUSALS: Partial<Record<string, Refusal>> = {
   stopped: "cancelled",
 };
 
+export interface Acted {
+  draft: Draft;
+  /** The window as it was read last, for a next step that follows at once. */
+  after?: Reading;
+}
+
 /** Does one step. Every end is a record; only a host that fails to answer makes it throw, with nothing sent. */
-export async function act(context: ActContext, step: Step, options: ActOptions = {}): Promise<Draft> {
+export async function act(context: ActContext, step: Step, options: ActOptions = {}): Promise<Acted> {
   const start = Date.now();
   const { irreversible, ...asked } = step;
   const draft: Draft = {
@@ -42,8 +48,9 @@ export async function act(context: ActContext, step: Step, options: ActOptions =
     effects: { changes: [], opened: [], closed: [], cameToFront: false },
     ms: 0,
   };
+  let after: Reading | undefined;
   try {
-    await run(context, step, draft, options);
+    after = await run(context, step, draft, options);
   } catch (error) {
     if (!(error instanceof Refused) && !(error instanceof HelperError)) throw error;
     draft.outcome = "refused";
@@ -53,10 +60,10 @@ export async function act(context: ActContext, step: Step, options: ActOptions =
   // What was meant for a password field is not kept, wherever it would have gone.
   if (draft.refusal === "password" && draft.asked.value !== undefined) draft.asked.value = "(left out)";
   draft.ms = Date.now() - start;
-  return draft;
+  return { draft, after };
 }
 
-async function run(context: ActContext, step: Step, draft: Draft, options: ActOptions): Promise<void> {
+async function run(context: ActContext, step: Step, draft: Draft, options: ActOptions): Promise<Reading | undefined> {
   const ready = await check(context, step, draft, options.before);
   const { target, window, node } = ready;
   unlessStopped(context.signal);
@@ -81,9 +88,12 @@ async function run(context: ActContext, step: Step, draft: Draft, options: ActOp
     draft.outcome = "not_confirmed";
     draft.note = error.message;
   }
-  if (draft.evidence !== "already_so" && !(options.noLookAfter && draft.evidence === "read_back")) await observe(context, window, ready, draft);
+  let after: Reading | undefined = ready;
+  if (draft.evidence !== "already_so")
+    after = options.noLookAfter && draft.evidence === "read_back" ? undefined : await observe(context, window, ready, draft);
   if (ABILITY[step.do] === "check") context.unsure[draft.outcome === "confirmed" ? "delete" : "add"](step.element);
   if (draft.outcome === "not_confirmed") draft.note = [draft.note, doubt(step, window, draft)].filter(Boolean).join(" ");
+  return after;
 }
 
 /** The middle of an element in its window. */

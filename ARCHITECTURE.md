@@ -10,7 +10,9 @@ agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper �
 host ──import──▶ index ─▶ hand, tools                                         Launch   start a program
 user ──terminal──▶ main ─▶ cli ─▶ settings                                    Act      one action
                             └ lesson ─▶ teach ─▶ record, routines             Picture  one picture
+                                                                              Stir     changed? at rest?
                                                                               Watch    what the user does
+                                                                              Notices  heard by Stir and Watch
 ```
 
 | Module | Its one job |
@@ -45,6 +47,17 @@ what fails after it is `not_confirmed`. Every request is written once and never 
 
 Chrome's engine, and so Electron, may stop updating a window that is minimised or covered. There an old reading proves
 nothing: only a value that changed to the wanted one confirms, and a box whose last change was not seen is not touched.
+
+## When a window is read
+
+Reading a window is most of what a step costs, so it is read as seldom as the contract allows and as soon as it makes
+sense. `helper/Stir` listens to the program from the first action on (`SetWinEventHook` for that process only; WPF sends
+its notices only to one who also listens through UI Automation). The request `calm` answers when something has changed and
+then nothing more for 15 ms, or 30 ms after a press. A program that gives no sign is read after 100 ms, one that never
+rests after 250 ms. A notice only says when to look. What counts is still what is read afterwards.
+
+In a list of steps the reading after one step is the reading before the next one, if both are in the same window. The
+helper compares the control with it once more right before it acts. Five seconds after the last action it stops listening.
 
 ## Who says yes, and who stops
 

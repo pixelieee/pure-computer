@@ -28,10 +28,13 @@ static class Program {
 
   static void Write(Dictionary<string, object> message) { lock (Out) Out.WriteLine(Json.Serialize(message)); }
 
+  /// The request that is being worked on was stopped.
+  public static bool Stopped { get { return current is int && (int)current <= stopped; } }
+
   /// Says that the next call can change the program. The caller of the helper counts on this order, and on this being
   /// asked before every such call: here a request ends that was stopped.
   public static void Sending() {
-    if (current is int && (int)current <= stopped) throw new Fail("stopped", "It was stopped.");
+    if (Stopped) throw new Fail("stopped", "It was stopped.");
     if (sent) return;
     sent = true;
     Write(new Dictionary<string, object> { { "id", current }, { "event", "sending" } });
@@ -55,6 +58,14 @@ static class Program {
     Environment.Exit(0);
   }
 
+  /// The next request, or null when none comes in time.
+  static string Next(int ms) {
+    lock (Lines) {
+      while (Lines.Count == 0) if (!Monitor.Wait(Lines, ms)) return null;
+      return Lines.Dequeue();
+    }
+  }
+
   static bool Stops(string line) {
     if (!line.StartsWith("{\"op\":\"stop\"", StringComparison.Ordinal)) return false;
     stopped = Number(new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(line), "id", 0);
@@ -64,7 +75,8 @@ static class Program {
   static void Work() {
     for (;;) {
       string line;
-      lock (Lines) { while (Lines.Count == 0) Monitor.Wait(Lines); line = Lines.Dequeue(); }
+      line = Next(Stir.IdleMs);
+      if (line == null) { Stir.Rest(); line = Next(Timeout.Infinite); } else Stir.RestWhenIdle();
       if (line.Trim().Length == 0) continue;
       current = null;
       sent = false;
@@ -87,6 +99,7 @@ static class Program {
       case "tree": return Tree.Read(Win.Find(request));
       case "start": return Launch.Start(Text(request, "program"));
       case "act": return Act.Run(Win.Find(request), request);
+      case "calm": Stir.Calm(Number(request, "within", 0), Number(request, "quiet", 0)); return true;
       case "watch": return Watch.Start(Win.Find(request));
       case "taught": return new Dictionary<string, object> { { "signals", Watch.Take() } };
       case "picture": return Picture.Take(Win.Find(request), Number(request, "maxSide", 1280));
