@@ -98,7 +98,7 @@ export function windowsReport(windows: readonly Listed[], query?: string): strin
 
 /** The report of a look. */
 export function lookReport(look: Look): string {
-  const { lines, outOfView, tooMany } = look.view;
+  const { lines, outOfView, inMenus, tooMany } = look.view;
   const report = [`${look.ref} ${quote(look.info.title)} of ${quote(basename(look.info.program))}: ${look.verdict.level}${flags(look).join("")}`];
   if (look.undescribed) {
     report.push(
@@ -108,6 +108,7 @@ export function lookReport(look: Look): string {
   }
   if (look.old) report.push("Careful: this program may stop updating while its window is out of sight. What follows can be old.");
   report.push(...(lines.length ? marked(lines) : ["Nothing to show: no element matches, or the program describes none."]));
+  if (inMenus) report.push(`${inMenus} entries in closed menus can be pressed without opening them: use \`find\`, or \`all\`.`);
   if (outOfView) report.push(`${outOfView} elements are scrolled out of view: use \`find\`, or \`all\`.`);
   if (tooMany || look.cut) report.push(`${tooMany || "Some"} more elements were left out: use \`find\`.`);
   if (look.noPicture) report.push(`No picture: ${look.noPicture}`);

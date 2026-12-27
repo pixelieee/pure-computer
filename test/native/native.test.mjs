@@ -48,6 +48,16 @@ const ACTIONS = [
     log: () => /^pick\|Beta/,
     works: ["winforms", "wpf"],
   },
+  {
+    name: "select from a list",
+    only: "winforms",
+    find: "Row 3",
+    step: () => ({ do: "select" }),
+    log: () => /^row\|Row 3$/,
+  },
+  { name: "select a tab", only: "winforms", find: "Two", step: () => ({ do: "select" }), log: () => /^tab\|Two$/ },
+  { name: "menu entry", only: "winforms", find: "Wrap lines", step: () => ({ do: "press" }), log: () => /^menu\|wrap$/ },
+  { name: "menu in a menu", only: "winforms", find: "Count", step: () => ({ do: "press" }), log: () => /^menu\|count$/ },
   { name: "scroll", find: "Scroll area", step: () => ({ do: "scroll", value: "down" }), log: () => /^scroll\|[1-9]/ },
   {
     name: "key Enter",

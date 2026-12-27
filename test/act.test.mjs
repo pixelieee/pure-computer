@@ -181,3 +181,37 @@ test("a program that comes to the front by itself is reported", async () => {
   helper.onAct = () => ({ cameToFront: true });
   assert.equal((await act("Next", { do: "press" })).effects.cameToFront, true);
 });
+
+test("a change of the title is an effect, and parts that a program only makes anew are not", async () => {
+  const status = node("text", "Ready");
+  const { act, helper } = desk([node("button", "Save", { can: ["press"] }), status]);
+  helper.onAct = () => {
+    helper.trees.a1 = helper.trees.a1.map((old) => (old === status ? node("text", "Ready") : old));
+    return {};
+  };
+  assert.equal((await act("Save", { do: "press" })).outcome, "not_confirmed");
+  helper.onAct = () => {
+    helper.windows[0].title = "saved";
+    return {};
+  };
+  assert.deepEqual((await act("Save", { do: "press" })).effects.changes, ['~ window title "saved"']);
+});
+
+test("a dialog that blocks its window is one change, and greyed entries of closed menus are none", async () => {
+  const entry = (name, over) => node("menuitem", name, { inMenu: true, can: ["press"], ...over });
+  const [undo, wrap] = [entry("Undo"), entry("Wrap")];
+  const { act, helper } = desk([node("button", "Options...", { can: ["press"] }), node("text", "Ready"), undo, wrap]);
+  helper.onAct = () => {
+    for (const each of [helper.trees.a1[0], helper.trees.a1[1], helper.trees.a1[2], undo]) each.disabled = true;
+    helper.windows.push(win({ id: "b2", title: "Options" }));
+    return {};
+  };
+  const { effects } = await act("Options...", { do: "press" });
+  assert.deepEqual([effects.changes, effects.opened.map(({ title }) => title)], [[], ["Options"]]);
+  helper.windows.pop();
+  helper.onAct = () => {
+    wrap.checked = "on";
+    return {};
+  };
+  assert.match((await act("Wrap", { do: "press" })).effects.changes.join(), /^~ e\d+ menuitem "Wrap" \(on\)$/);
+});

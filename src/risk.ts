@@ -6,7 +6,7 @@ import type { Verb } from "./record.js";
 const ENGLISH = new RegExp(
   `\\b(${[
     "delet(e|es|ed|ing)|remov(e|es|ing)|eras(e|ing)|wip(e|ing)|discard|purge|destroy|trash|uninstall|(empty|clear)",
-    "send|sending|submit|post|publish|share|reply|forward|invite|tweet",
+    "send|sending|submit|print|post|publish|share|reply|forward|invite|tweet",
     "pay|buy|purchase|order|checkout|check out|subscribe|unsubscribe|donate|transfer|withdraw|deposit|bid",
     "reset|overwrite|replace|format (disk|drive)|don'?t save|do not save|close without saving|factory",
     "approve|merge|deploy|release|sign|authori[sz]e|revoke",
@@ -15,7 +15,7 @@ const ENGLISH = new RegExp(
   "i",
 );
 const CHINESE =
-  /删除|刪除|移除|清空|清除|抹掉|抹除|格式化|丢弃|放弃|捨棄|不保存|不儲存|卸载|解除安裝|发送|發送|傳送|发出|提交|发布|發佈|发表|發表|发帖|分享|回复|转发|邀请|支付|付款|购买|購買|下单|结算|結帳|转账|轉帳|提现|充值|订阅|退订|捐款|重置|重設|覆盖|覆蓋|替换|取代|批准|同意|授权|撤销授权|合并|部署|签署|关机|重启|注销|退出登录|登出/;
+  /删除|刪除|移除|清空|清除|抹掉|抹除|格式化|丢弃|放弃|捨棄|不保存|不儲存|卸载|解除安裝|打印|列印|发送|發送|傳送|发出|提交|发布|發佈|发表|發表|发帖|分享|回复|转发|邀请|支付|付款|购买|購買|下单|结算|結帳|转账|轉帳|提现|充值|订阅|退订|捐款|重置|重設|覆盖|覆蓋|替换|取代|批准|同意|授权|撤销授权|合并|部署|签署|关机|重启|注销|退出登录|登出/;
 const YES = /^(ok|okay|yes|confirm|continue|proceed|agree|accept|i agree|是|是的|好|好的|确定|確定|确认|確認|继续|繼續|同意)[!.。]?$/i;
 
 /** `btnDeleteAll`, `delete_all` and full-width or split letters become plain words. */

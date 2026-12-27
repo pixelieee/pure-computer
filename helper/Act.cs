@@ -48,20 +48,25 @@ static class Act {
   class Done { public string Method, Before, After; public bool Reached, Already, Unheard; }
 
   public static object Run(IntPtr window, Dictionary<string, object> request) {
-    var e = Tree.Element(window, Program.Number(request, "node", -1));
+    var known = Tree.Find(window, Program.Number(request, "node", -1));
+    var e = known.Element;
     var expect = Program.Get(request, "expect") as Dictionary<string, object>;
-    string role, name;
-    try { role = Tree.Role(e.CurrentControlType); name = e.CurrentName ?? ""; } catch (COMException) { throw new Fail("gone", "The element is no longer in the window."); }
+    string role = "menuitem", name;
+    try { if (e != null) role = Tree.Role(e.CurrentControlType); name = e != null ? e.CurrentName ?? "" : known.Entry.Name; } catch (COMException) { throw new Fail("gone", "The element is no longer in the window."); }
     if (expect == null || role != Program.Text(expect, "role") || Cut(name) != Program.Text(expect, "name")) throw new Fail("changed", "The element is not what it was.");
-    if (e.CurrentIsPassword != 0) throw new Fail("password", "This is a password field.");
+    if (e != null && e.CurrentIsPassword != 0) throw new Fail("password", "This is a password field.");
     if (!IsWindowEnabled(window)) throw new Fail("disabled", "Another window of the program waits for an answer first.");
-    if (e.CurrentIsEnabled == 0) throw new Fail("disabled", "The element is disabled.");
+    if (e != null && e.CurrentIsEnabled == 0) throw new Fail("disabled", "The element is disabled.");
 
     int settle = Program.Number(request, "settle", 500), target, front;
     Win.GetWindowThreadProcessId(window, out target);
     Win.GetWindowThreadProcessId(Win.GetForegroundWindow(), out front);
     var watch = Stopwatch.StartNew();
-    var done = Perform(window, e, role, Program.Text(request, "do"), Program.Text(request, "value"), settle);
+    string what = Program.Text(request, "do");
+    if (e == null && what != "press") throw new Fail("unavailable", "A menu entry can only be pressed.");
+    Done done;
+    if (e == null) { Menu.Choose(window, known.Entry); done = new Done { Method = "control message" }; }
+    else done = Perform(window, e, role, what, Program.Text(request, "value"), settle);
     int now;
     Win.GetWindowThreadProcessId(Win.GetForegroundWindow(), out now);
     var result = new Dictionary<string, object> { { "method", done.Method }, { "reached", done.Reached }, { "already", done.Already }, { "unheard", done.Unheard }, { "cameToFront", now == target && front != target }, { "ms", watch.ElapsedMilliseconds } };
@@ -94,7 +99,9 @@ static class Act {
         if (field.CurrentIsReadOnly != 0) throw new Fail("unavailable", "The field is read-only.");
         bool web = role == "field" && Win.PausesWhenHidden(window);
         if (web && Tree.IsRich(e)) throw new Fail("unavailable", "In this rich text box the text would show, but the program would not learn of it.");
-        var written = Change(() => field.SetValue(value), () => field.CurrentValue ?? "", now => Same(now, value), settle);
+        var control = e.CurrentNativeWindowHandle;
+        bool classic = control != IntPtr.Zero && (IsClassic(control, "Edit") || IsClassic(control, "RichEdit"));
+        var written = Change(() => { if (classic) Write(control, value); else field.SetValue(value); }, () => Tree.Value(field.CurrentValue), now => Same(now, value), settle, classic ? "control message" : "accessibility");
         if (web && value != "" && Tree.IsRich(e)) { written.Unheard = true; written.Reached = false; }
         return written;
       }
@@ -118,8 +125,8 @@ static class Act {
         return Change(() => { if (wanted == "open") item.Expand(); else item.Collapse(); }, read, now => now == wanted, settle);
       }
       case "scroll": {
-        var area = Pattern<IUIAutomationScrollPattern>(e, 10004);
         bool across = value == "left" || value == "right";
+        var area = Pattern<IUIAutomationScrollPattern>(e, 10004);
         if ((across ? area.CurrentHorizontallyScrollable : area.CurrentVerticallyScrollable) == 0) throw new Fail("unavailable", "The area does not scroll that way.");
         var step = value == "up" || value == "left" ? ScrollAmount.ScrollAmount_LargeDecrement : ScrollAmount.ScrollAmount_LargeIncrement;
         Func<string> read = () => (across ? area.CurrentHorizontalScrollPercent : area.CurrentVerticalScrollPercent).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
@@ -143,6 +150,14 @@ static class Act {
       }
       default: throw new Fail("bad_request", "unknown action");
     }
+  }
+
+  /// Replaces the text the way that typing does. Accessibility would put a new text in, which the control takes for one
+  /// that nobody changed: the program closes without a question, and the text is lost.
+  static void Write(IntPtr control, string text) {
+    IntPtr ignored;
+    SendNumber(control, 0xB1, IntPtr.Zero, new IntPtr(-1), 2, CallMs, out ignored);
+    SendText(control, 0xC2, new IntPtr(1), text.Replace("\r\n", "\n").Replace("\n", "\r\n"), 2, CallMs, out ignored);
   }
 
   static bool Same(string a, string b) { return Plain(a) == Plain(b); }
@@ -170,7 +185,22 @@ static class Act {
     var item = Pattern<IUIAutomationSelectionItemPattern>(e, 10010);
     Func<string> read = () => item.CurrentIsSelected != 0 ? "selected" : "not selected";
     if (read() == "selected") return new Done { Method = "none", Before = "selected", After = "selected", Reached = true, Already = true };
-    return Change(() => item.Select(), read, now => now == "selected", settle);
+    var list = Tree.Ui.ControlViewWalker.GetParentElement(e);
+    var control = list == null ? IntPtr.Zero : list.CurrentNativeWindowHandle;
+    bool silent = control != IntPtr.Zero && (IsClassic(control, "ListBox") || IsClassic(control, "ComboLBox"));
+    if (control != IntPtr.Zero && e.CurrentControlType == 50019 && IsClassic(control, "SysTabControl32")) {
+      // Accessibility only marks the tab; the program would go on showing the page it has.
+      int index = 0;
+      for (var other = Tree.Ui.ControlViewWalker.GetPreviousSiblingElement(e); other != null; other = Tree.Ui.ControlViewWalker.GetPreviousSiblingElement(other)) if (other.CurrentControlType == 50019) index++;
+      return Change(() => Ask(control, 0x1330, index), read, now => now == "selected", settle, "control message");
+    }
+    return Change(() => { item.Select(); if (silent) Notify(control, 1); }, read, now => now == "selected", settle);
+  }
+
+  /// Classic lists change silently; the program learns of it from the notice that a user's choice would send.
+  static void Notify(IntPtr control, int what) {
+    IntPtr ignored;
+    SendNumber(GetParent(control), 0x111, (IntPtr)((what << 16) | (GetDlgCtrlID(control) & 0xffff)), control, 2, CallMs, out ignored);
   }
 
   /// Chooses from a list that stays closed.
@@ -200,8 +230,7 @@ static class Act {
     if (Ask(control, 0x147, 0) == index) return new Done { Method = "none", Before = option, After = option, Reached = true, Already = true };
     return Change(() => {
       Ask(control, 0x14E, index);
-      IntPtr ignored; // The control changes silently; the program learns of it from the notice that a user's choice would send.
-      SendNumber(GetParent(control), 0x111, (IntPtr)((1 << 16) | (GetDlgCtrlID(control) & 0xffff)), control, 2, CallMs, out ignored);
+      Notify(control, 1);
     }, () => "entry " + (Ask(control, 0x147, 0) + 1), now => now == "entry " + (index + 1), settle, "control message");
   }
 }

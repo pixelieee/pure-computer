@@ -94,15 +94,20 @@ static class Win {
       { "elevated", owned.Elevated }, { "minimised", IsIconic(window) }, { "hidden", Hidden(window) }, { "pausesWhenHidden", PausesWhenHidden(window) } };
   }
 
+  /// Whether a top-level window is one for the user, and not an unnamed part of another such as an open list.
+  static bool OfItsOwn(IntPtr window) { return IsWindowVisible(window) && (Title(window).Length > 0 || Class(window) == "#32770"); }
+
+  /// Whether `inner`, found inside `window`, is really another window that is listed by itself, such as a dialog.
+  public static bool IsOther(IntPtr window, IntPtr inner) { return inner != window && GetAncestor(inner, 2) == inner && OfItsOwn(inner); }
+
   public static object List() {
     var list = new List<object>();
     var known = new Dictionary<int, Owned>();
     EnumWindows((window, data) => {
       int cloaked;
       var name = Class(window);
-      if (!IsWindowVisible(window) || Shell.Contains(name)) return true;
+      if (!OfItsOwn(window) || Shell.Contains(name)) return true;
       if (DwmGetWindowAttribute(window, 14, out cloaked, 4) == 0 && (cloaked & ~1) != 0) return true; // Another virtual desktop, or a suspended app.
-      if (Title(window).Length == 0 && name != "#32770") return true;
       list.Add(Info(window, known));
       return true;
     }, IntPtr.Zero);

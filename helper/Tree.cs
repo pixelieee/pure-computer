@@ -11,9 +11,11 @@ static class Tree {
   static readonly IUIAutomationCacheRequest Cached = Request();
   static readonly Dictionary<IntPtr, Dictionary<string, Known>> Windows = new Dictionary<IntPtr, Dictionary<string, Known>>();
   static int last;
+  static IntPtr reading;
   static bool web; // The window that is being read belongs to a browser engine.
 
-  class Known { public int Number; public IUIAutomationElement Element; }
+  /// An element of the window: as UI Automation knows it, or an entry of a closed menu.
+  public class Known { public int Number; public IUIAutomationElement Element; public Menu.Entry Entry; }
 
   static readonly Dictionary<int, string> Roles = new Dictionary<int, string> {
     { 50000, "button" }, { 50001, "calendar" }, { 50002, "checkbox" }, { 50003, "combo" }, { 50004, "field" }, { 50005, "link" }, { 50006, "image" },
@@ -61,6 +63,7 @@ static class Tree {
     int values = 0;
     web = Win.PausesWhenHidden(window);
     bool undescribed = web && Empty(root);
+    reading = window;
     Walk(root, 0, false, before, now, nodes, ref values, ref cut);
     foreach (var gone in new List<IntPtr>(Windows.Keys)) if (!Win.IsWindow(gone)) Windows.Remove(gone);
     Windows[window] = now; // What is gone from the window loses its number for good.
@@ -82,13 +85,12 @@ static class Tree {
 
   static void Walk(IUIAutomationElement e, int depth, bool inCombo, Dictionary<string, Known> before, Dictionary<string, Known> now, List<object> nodes, ref int values, ref bool cut) {
     if (nodes.Count >= MaxNodes || depth > 200) { cut = true; return; }
+    if (e.CachedNativeWindowHandle != IntPtr.Zero && Win.IsOther(reading, e.CachedNativeWindowHandle)) return;
     var parts = e.GetCachedPropertyValue(30000) as int[];
     string key = parts != null && parts.Length > 0 ? string.Join(".", parts) : "none-" + nodes.Count;
     if (now.ContainsKey(key)) key += "/" + nodes.Count;
-    Known known;
-    if (!before.TryGetValue(key, out known)) known = new Known { Number = ++last };
+    var known = Know(key, before, now);
     known.Element = e;
-    now[key] = known;
 
     string role = Role(e.CachedControlType);
     bool password = Has(e, 30019), expands = Has(e, 30028);
@@ -103,8 +105,9 @@ static class Tree {
     int expansion = State(e, 30070);
     if (expands && expansion != 3) node["expanded"] = expansion != 0;
     bool hasValue = Has(e, 30043), readOnly = Has(e, 30046);
-    if (hasValue && !password && (role == "field" || role == "combo" || role == "spinner" || role == "slider") && values++ < MaxValues) {
-      try { node["value"] = Cut(e.GetCurrentPropertyValue(30045) as string); } catch (Exception) { }
+    bool classic = e.CachedNativeWindowHandle != IntPtr.Zero && Act.TakesKeys(e.CachedNativeWindowHandle);
+    if (hasValue && !password && (role == "field" || role == "combo" || role == "spinner" || role == "slider" || classic && role == "document") && values++ < MaxValues) {
+      try { node["value"] = Cut(Value(e.GetCurrentPropertyValue(30045) as string)); } catch (Exception) { }
     }
 
     var children = e.GetCachedChildren();
@@ -118,7 +121,6 @@ static class Tree {
         if (expands && expansion != 3) can.Add("expand");
       }
       if (role == "combo") can.Add("select");
-      bool classic = e.CachedNativeWindowHandle != IntPtr.Zero && Act.TakesKeys(e.CachedNativeWindowHandle);
       if (hasValue && !readOnly && !rich && (role == "field" || role == "spinner" || classic && role == "document")) can.Add("set");
       if (Has(e, 30041)) can.Add("check");
       if (Has(e, 30036)) can.Add("select");
@@ -129,16 +131,48 @@ static class Tree {
     node["can"] = can;
     nodes.Add(node);
     if (password) return; // Some programs repeat the content of a field as text below it.
-    for (int i = 0; children != null && i < children.Length; i++) Walk(children.GetElement(i), depth + 1, role == "combo", before, now, nodes, ref values, ref cut);
+    // The menu bar of a classic window, unlike that of its title bar, has the window's menu behind it.
+    bool menus = role == "menubar" && children != null && Menu.GetMenuItemCount(Menu.GetMenu(reading)) == children.Length && e.CachedAutomationId == "MenuBar";
+    for (int i = 0; children != null && i < children.Length; i++) {
+      int at = nodes.Count;
+      Walk(children.GetElement(i), depth + 1, role == "combo", before, now, nodes, ref values, ref cut);
+      if (!menus || at == nodes.Count) continue;
+      var below = Menu.Below(reading, i);
+      if (below.Count > 0) ((Dictionary<string, object>)nodes[at])["menu"] = true;
+      foreach (var entry in below) {
+        if (nodes.Count >= MaxNodes) { cut = true; return; }
+        nodes.Add(Describe(entry, depth + 1, before, now));
+      }
+    }
   }
+
+  static Known Know(string key, Dictionary<string, Known> before, Dictionary<string, Known> now) {
+    Known known;
+    if (!before.TryGetValue(key, out known)) known = new Known { Number = ++last };
+    now[key] = known;
+    return known;
+  }
+
+  static object Describe(Menu.Entry entry, int depth, Dictionary<string, Known> before, Dictionary<string, Known> now) {
+    var known = Know("menu-" + entry.Path + "-" + entry.Id + "-" + entry.Name, before, now);
+    known.Entry = entry;
+    var node = new Dictionary<string, object> { { "n", known.Number }, { "depth", depth + entry.Depth }, { "role", "menuitem" }, { "name", Cut(entry.Name) }, { "inMenu", true } };
+    if (entry.Disabled) node["disabled"] = true;
+    if (entry.Checked) node["checked"] = "on";
+    node["can"] = entry.Opens ? new string[0] : new[] { "press" };
+    return node;
+  }
+
+  /// A rich edit control ends every text with a paragraph mark that nobody wrote.
+  public static string Value(string text) { return text == null ? "" : text.EndsWith("\r") ? text.Substring(0, text.Length - 1) : text; }
 
   /// A box in a web page that holds formatted text. The engine writes into it without telling the page, so the text
   /// shows while the program does not know of it. An empty one cannot be told from a plain text area.
   public static bool IsRich(IUIAutomationElement field) { return field.FindFirst(TreeScope.TreeScope_Children, Ui.ControlViewCondition) != null; }
 
-  public static IUIAutomationElement Element(IntPtr window, int number) {
+  public static Known Find(IntPtr window, int number) {
     Dictionary<string, Known> known;
-    if (Windows.TryGetValue(window, out known)) foreach (var entry in known.Values) if (entry.Number == number) return entry.Element;
+    if (Windows.TryGetValue(window, out known)) foreach (var entry in known.Values) if (entry.Number == number) return entry;
     throw new Fail("gone", "The element is no longer in the window.");
   }
 }

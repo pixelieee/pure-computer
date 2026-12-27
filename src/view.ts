@@ -39,7 +39,7 @@ export function describe(node: TreeNode): string {
     node.checked,
     node.selected && "selected",
     node.expanded !== undefined && !node.dropdown && (node.expanded ? "open" : "closed"),
-    node.dropdown && !node.can.includes("select") && "opens a list: only the user can",
+    node.dropdown && !node.can.includes("select") && !node.menu && "opens a list: only the user can",
   ].filter(Boolean);
   if (state.length) parts.push(`(${state.join(", ")})`);
   return parts.join(" ");
@@ -60,7 +60,9 @@ function* shown(nodes: readonly TreeNode[]): Generator<{ node: TreeNode; depth: 
     const parent = above.at(-1)?.name;
     const repeats = (node.role === "text" || node.role === "image") && (!node.name || node.name === parent);
     const empty = CONTAINERS.has(node.role) && !node.name && !actionable(node);
-    const kept = !repeats && !empty && node.depth > 0;
+    // The arrow of a combo; the combo's own line says what can be done with it.
+    const arrow = node.dropdown === true && node.role === "button" && !node.can.length;
+    const kept = !repeats && !empty && !arrow && node.depth > 0;
     if (kept) yield { node, depth: above.filter((entry) => entry.kept).length };
     above.push({ depth: node.depth, name: node.name || (parent ?? ""), kept });
   }
@@ -78,37 +80,54 @@ export interface View {
   lines: string[];
   /** Elements left out because they are out of view, and because there were too many lines. */
   outOfView: number;
+  /** Entries of closed menus that were left out. */
+  inMenus: number;
   tooMany: number;
 }
 
 /** The lines of a window. `ref` gives an element its name; only elements that an action can use get one. */
 export function view(tree: Tree, ref: (node: TreeNode) => string, options: ViewOptions = {}): View {
   const find = options.find?.toLowerCase();
-  const result: View = { lines: [], outOfView: 0, tooMany: 0 };
+  const result: View = { lines: [], outOfView: 0, inMenus: 0, tooMany: 0 };
   for (const { node, depth } of shown(tree.nodes)) {
     const text = describe(node);
     if (find !== undefined && !text.toLowerCase().includes(find)) continue;
+    if (node.inMenu && !options.all && find === undefined) result.inMenus++;
     // In a minimised window everything counts as out of view, so it says nothing there.
-    if (node.offscreen && !tree.minimised && !options.all && find === undefined) result.outOfView++;
+    else if (node.offscreen && !tree.minimised && !options.all && find === undefined) result.outOfView++;
     else if (result.lines.length >= (options.limit ?? 250)) result.tooMany++;
     else result.lines.push(`${find === undefined ? "  ".repeat(Math.min(depth, 12)) : ""}${actionable(node) ? `${ref(node)} ` : ""}${text}`);
   }
   return result;
 }
 
-/** What differs between two readings: `+` new, `-` gone, `~` changed. Scrolling in and out of view is no change. */
+/**
+ * What differs between two readings: `+` new, `-` gone, `~` changed. Scrolling in and out of view is no change, and of
+ * the entries in closed menus only a tick counts: programs turn them grey and back all the time.
+ */
 export function changes(before: Tree, after: Tree, ref: (node: TreeNode) => string): string[] {
   const index = (tree: Tree) => new Map([...shown(tree.nodes)].map(({ node }) => [node.n, node]));
+  // A dialog blocks its window, and with it every element in the window: that is one change, not hundreds.
+  const blocked = before.nodes[0]?.disabled !== after.nodes[0]?.disabled;
+  const same = (was: TreeNode, node: TreeNode) => describe(blocked ? { ...was, disabled: node.disabled } : was) === describe(node);
+  const quiet = (node: TreeNode, was?: TreeNode) => node.inMenu === true && (!was || was.checked === node.checked);
   const old = index(before);
   const now = index(after);
+  // Programs make parts of a window anew all the time. One that only says something is the same if it says the same.
+  const sayings = (nodes: Map<number, TreeNode>) => {
+    const left = [...nodes.values()].filter((node) => !actionable(node)).map(describe);
+    return (node: TreeNode) => !actionable(node) && left.includes(describe(node)) && left.splice(left.indexOf(describe(node)), 1).length > 0;
+  };
+  const saidBefore = sayings(old);
+  const saidAfter = sayings(now);
   const lines: string[] = [];
   for (const [n, node] of now) {
     const was = old.get(n);
     const text = describe(node);
-    if (was && describe(was) === text) continue;
+    if (saidBefore(node) || (was && same(was, node)) || quiet(node, was)) continue;
     lines.push(`${was ? "~" : "+"} ${actionable(node) ? `${ref(node)} ` : ""}${text}`);
   }
-  for (const [n, node] of old) if (!now.has(n)) lines.push(`- ${describe(node)}`);
+  for (const [n, node] of old) if (!saidAfter(node) && !now.has(n) && !quiet(node)) lines.push(`- ${describe(node)}`);
   return lines.length > MAX_CHANGES ? [...lines.slice(0, MAX_CHANGES), `… ${lines.length - MAX_CHANGES} more changes`] : lines;
 }
 

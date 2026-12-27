@@ -42,6 +42,8 @@ export interface TreeNode {
   password?: boolean;
   disabled?: boolean;
   offscreen?: boolean;
+  /** An entry of a menu that is closed; it can be pressed without opening the menu. */
+  inMenu?: boolean;
   checked?: "on" | "off" | "mixed";
   selected?: boolean;
   expanded?: boolean;
@@ -49,6 +51,8 @@ export interface TreeNode {
   richText?: boolean;
   /** Opening it would draw a list over the user's windows. */
   dropdown?: boolean;
+  /** Its entries follow it here, so that nobody has to open it. */
+  menu?: boolean;
   can: Ability[];
 }
 

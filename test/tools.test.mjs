@@ -40,6 +40,20 @@ test("look: a program's words stand between marks and cannot end them", async ()
   assert.match((await callTool(hand, "computer_look", { window: "w1", find: "far" })).text, /e2 item "Far away"/);
 });
 
+test("look: entries of closed menus are counted, and listed when asked for", async () => {
+  const { hand } = desk([
+    node("menuitem", "File", { dropdown: true, menu: true }),
+    node("menuitem", "Close", { depth: 2, inMenu: true, can: ["press"] }),
+    node("combo", "Size", { value: "12", dropdown: true, can: ["select"] }),
+    node("button", "Open", { depth: 2, dropdown: true }),
+  ]);
+  await hand.windows();
+  const { text } = await callTool(hand, "computer_look", { window: "w1" });
+  assert.match(text, /^menuitem "File"\ne\d+ combo "Size" = "12"\n\[end/m);
+  assert.match(text, /^1 entries in closed menus can be pressed without opening them/m);
+  assert.match((await callTool(hand, "computer_look", { window: "w1", find: "close" })).text, /^e\d+ menuitem "Close"$/m);
+});
+
 test("look: a picture is given, or the reason why not", async () => {
   const { hand, helper } = desk([]);
   await hand.windows();

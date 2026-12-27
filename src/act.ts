@@ -178,7 +178,9 @@ function toRequest(step: Step, target: ElementRef, node: TreeNode, settle: numbe
 /** Looks at the window after an action that was sent: at once, and for a while when nothing has shown yet. */
 async function observe(context: ActContext, window: WindowInfo, before: Tree, windows: readonly WindowInfo[], draft: Draft): Promise<void> {
   const { helper, refs } = context;
-  const deadline = Date.now() + (draft.outcome === "confirmed" ? 0 : context.settle * 2);
+  // Three dots promise a dialog, and a large one takes its time.
+  const patience = /(\.\.\.|…)$/.test(draft.element?.name ?? "") ? 8 : 2;
+  const deadline = Date.now() + (draft.outcome === "confirmed" ? 0 : context.settle * patience);
   const seen = async (): Promise<Pick<Effects, "changes" | "opened" | "closed">> => {
     const now = await helper.request("windows", {});
     const mention = (info: WindowInfo) => ({ window: refs.window(info), title: info.title });
@@ -187,22 +189,27 @@ async function observe(context: ActContext, window: WindowInfo, before: Tree, wi
     const closed = missing(windows, now);
     if (!now.some((info) => sameWindow(info, window))) return { changes: [], opened: missing(now, windows), closed };
     const opened = missing(now, windows);
+    const title = now.find((info) => sameWindow(info, window))?.title ?? window.title;
+    const renamed = title === window.title ? [] : [`~ window title ${quote(title)}`];
     try {
       const after = await helper.request("tree", { window: { id: window.id, pid: window.pid, started: window.started } });
-      return { changes: changes(before, after, (node) => refs.element(window, helper.generation, node)), opened, closed };
+      return { changes: [...renamed, ...changes(before, after, (node) => refs.element(window, helper.generation, node))], opened, closed };
     } catch (error) {
       // A program can be unable to answer for one window while another one of its windows waits for the user.
       if (!(error instanceof HelperError) || !opened.length) throw error;
-      return { changes: [], opened, closed };
+      return { changes: renamed, opened, closed };
     }
   };
   const any = (effects: Pick<Effects, "changes" | "opened" | "closed">) => effects.changes.length + effects.opened.length + effects.closed.length > 0;
   try {
-    let effects = await seen();
-    while (!any(effects) && Date.now() < deadline) {
+    // A window that is about to close can fail to answer once.
+    const tried = () => seen().catch((error) => (error instanceof HelperError && Date.now() < deadline ? undefined : Promise.reject(error)));
+    let effects = await tried();
+    while ((!effects || !any(effects)) && Date.now() < deadline) {
       await sleep(60);
-      effects = await seen();
+      effects = await tried();
     }
+    effects ??= await seen();
     if (draft.outcome !== "confirmed" && any(effects)) {
       await sleep(80); // The first change is seldom the last one.
       effects = await seen();
