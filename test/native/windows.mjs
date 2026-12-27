@@ -1,4 +1,4 @@
-// Starts the test windows, gives them orders and reads what they logged. Used by native.test.mjs only.
+// Starts the test windows, gives them orders and reads what they logged. Used by native.test.mjs and teach.test.mjs.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,7 +9,7 @@ const targets = join(root, "dist", "test-native", "targets.exe");
 export const electron = process.env.DESKHAND_ELECTRON;
 export const programs = [targets, ...(electron ? [electron] : [])];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-const ask = (...args) => execFileSync(targets, args, { encoding: "utf8", windowsHide: true }).trim();
+export const ask = (...args) => execFileSync(targets, args, { encoding: "utf8", windowsHide: true }).trim();
 
 /** Everything here ends at once when it would run where the user could see it. */
 export function assertTestDesktop() {

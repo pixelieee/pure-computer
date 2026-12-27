@@ -8,6 +8,17 @@ const dir = arg("out"),
 const log = path.join(dir, "electron.log"),
   cmd = path.join(dir, "electron.cmd");
 app.setPath("userData", path.join(dir, "electron-profile"));
+/** Real input for the page, as if it came from a mouse and a keyboard. */
+async function user(win, id, text) {
+  win.focus();
+  const at = await win.webContents.executeJavaScript(
+    `(() => { const r = document.getElementById("${id}").getBoundingClientRect(); return { x: Math.round(r.x + 8), y: Math.round(r.y + 8) }; })()`,
+  );
+  for (const type of ["mouseDown", "mouseUp"]) win.webContents.sendInputEvent({ type, ...at, button: "left", clickCount: 1 });
+  if (text) win.webContents.sendInputEvent({ type: "keyDown", keyCode: "a", modifiers: ["control"] });
+  if (text) win.webContents.selectAll();
+  for (const keyCode of text) win.webContents.sendInputEvent({ type: "char", keyCode });
+}
 const write = (n, d) => fs.appendFileSync(log, Date.now() + "|" + n + "|" + String(d).replace(/[\r\n|]+/g, "~") + "\n");
 ipcMain.on("log", (_e, n, d) => write(n, d));
 app.whenReady().then(() => {
@@ -39,6 +50,8 @@ app.whenReady().then(() => {
     }
     if (c === last || !c.endsWith(";")) return;
     last = c;
+    const [n, who, id, text = ""] = c.slice(0, -1).split(" ");
+    if (who === "user") return void user(win, id, text).then(() => write("ack", n));
     win.webContents.send("cmd", c.slice(0, -1));
   }, 15);
 });

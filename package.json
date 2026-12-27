@@ -13,7 +13,8 @@
     "test": "npm run build && node --test --test-timeout=30000 \"test/*.test.mjs\"",
     "test:native": "npm run build && node scripts/test-native.mjs",
     "test:everyday": "npm run build && node scripts/test-native.mjs everyday",
-    "test:everyday-routines": "npm run build && node scripts/test-native.mjs everyday-routines"
+    "test:everyday-routines": "npm run build && node scripts/test-native.mjs everyday-routines",
+    "test:everyday-teach": "npm run build && node scripts/test-native.mjs everyday-teach"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

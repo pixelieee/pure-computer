@@ -71,9 +71,32 @@ What an agent has done once it can save under a name, with parameters for what c
   need your word in every run, asked for before the first step. Passwords are never saved: the run stops there for you.
 - It gets shorter with use: what two runs in a row did not need, such as a look or a scroll, the next one tries without.
   If that run does not get to the end, the version before is back. `restore` goes back too.
+- A dialog that nobody expected is not answered: the run stops and names it.
 - After a program has changed, `mend` lets one step go to the element that was used by hand instead.
 
-They are files in `~/.deskhand/routines`. A text that you do not name as a parameter is stored in them as it is.
+### Show it once
+
+You can also show a routine yourself, in a program that you have allowed:
+
+```
+> node dist/main.js teach change-file "C:\Tools\notepad.exe"
+RECORDING what you do in C:\Tools\notepad.exe
+...
+1. press on menuitem "Open..."
+   the window "Open" is open: go on
+2. set {file-name} on field "File name:"
+3. press on button "Open"
+4. set {text-editor} on document "Text Editor"
+5. press on menuitem "Save"
+```
+
+Enter in the terminal saves it, Esc throws it away. deskhand hears the accessibility events of that one program: which
+button, entry or field you used. It does not listen to keys or to the pointer. What you type is not kept; each text
+becomes a parameter with the name of its field. An agent cannot start a lesson. Go slowly, and wait for each line: what
+you do in a new window before its line has appeared is missed. A run puts the whole text into a field, not only the
+letters that you added.
+
+Routines are files in `~/.deskhand/routines`. A text that you do not name as a parameter is stored in them as it is.
 
 ## What works
 
@@ -119,6 +142,19 @@ the disk or by the page that the program showed in the end. By hand an agent nee
 | IExpress: four pages of its wizard | 5 | 10 calls | 1 call, 13 looks inside, 0.9 s | 11 looks, 0.8 s |
 | Character Map: font, box, combo, text | 4 | 8 calls | 1 call, 7 looks inside, 0.5 s | 4 looks, 0.4 s |
 
+Lessons, shown once on a desktop that nobody sees, by a stand-in for the user that posts the messages of a mouse and a
+keyboard. Then repeated with other values in programs that were started anew:
+
+| Lesson | Repeats | Judged by |
+|---|---|---|
+| Notepad: menu, file name in the Open dialog, text, menu | 5/5 | the file on the disk |
+| The same, window moved and made smaller | 1/1 | the file on the disk |
+| The same, another dialog of Notepad in the way | stopped at step 1 | no file changed |
+| IExpress: four pages of its wizard | 5/5 | the page it ends on |
+| Test windows in WinForms, WPF and Electron | 2/2 each | the window's own log |
+| WinForms, WPF: the button has another name | stopped at that step | nothing was pressed |
+| WinForms: a dialog opens in the middle | stopped at the next step | nothing behind it was touched |
+
 An Electron window that was out of sight since it started describes nothing until it has been in sight once.
 
 ## Limits
@@ -132,6 +168,12 @@ An Electron window that was out of sight since it started describes nothing unti
   Management.
 - A routine works in one program, and in the language that the program had when it was saved.
 - A routine in which only the user can do a step does not get shorter: no single run goes from the beginning to the end.
+- A window that opens during a run needs the title from before; only the document in front of ` - Program` may differ. Two
+  dialogs with the same title and the same button cannot be told apart.
+- A lesson does not see: keys such as Enter or Ctrl+S, double clicks, dragging, right clicks, and the menus of WPF
+  programs. deskhand says so when a window opens or closes without a cause it knows. The rest is simply missing, so read
+  the steps before you use them. An entry that you pick from a list is kept by its name, not as a parameter.
+- Lessons were tested with that stand-in only, not yet with a person at a real mouse, keyboard and terminal.
 - "Irreversible" is a guess from names. A harmless name can hide anything.
 - An update can move a program to a new path; then you allow it again.
 - Not tried yet: Office, Store apps and WinUI, the Explorer's own window, the old Media Player (it was never set up on

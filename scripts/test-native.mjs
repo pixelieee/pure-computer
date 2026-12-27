@@ -1,6 +1,6 @@
 // Tests the native helper against test windows of our own, on a desktop that nobody sees. Nothing appears on the
 // user's screen. The Electron part runs when DESKHAND_ELECTRON names an electron.exe. With the word `everyday` and the
-// name of a program, or with `everyday-routines`, it uses programs that come with Windows instead.
+// name of a program, or with `everyday-routines` or `everyday-teach`, it uses programs that come with Windows instead.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -22,11 +22,15 @@ const compile = (name, ...args) =>
     windowsHide: true,
   });
 compile("desk");
+compile("user");
 compile("targets", ...wpf, "/r:System.Xaml.dll", "/r:System.Windows.Forms.dll", "/r:System.Drawing.dll");
 const [kind, ...rest] = process.argv.slice(2);
-const script = kind ? [`${kind}.mjs`, ...rest] : ["native.test.mjs"];
-const run = spawnSync(join(out, "desk.exe"), ["120", process.execPath, join(source, script[0]), ...script.slice(1)], {
-  stdio: ["ignore", "inherit", "inherit"],
-  windowsHide: true,
-});
-process.exit(run.status ?? 1);
+let failed = false;
+for (const file of kind ? [`${kind}.mjs`] : ["native.test.mjs", "teach.test.mjs"]) {
+  const run = spawnSync(join(out, "desk.exe"), ["120", process.execPath, join(source, file), ...rest], {
+    stdio: ["ignore", "inherit", "inherit"],
+    windowsHide: true,
+  });
+  if (run.status !== 0) failed = true;
+}
+process.exit(failed ? 1 : 0);

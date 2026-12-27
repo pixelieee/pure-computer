@@ -2,7 +2,7 @@
 // that a test does not have to believe deskhand's own report. They open on the test desktop only.
 //   targets.exe winforms|wpf|cover <outDir> <x,y,w,h>
 //   targets.exe desktop                        prints the name of the desktop it runs on
-//   targets.exe place <pid> top|bottom|min|active  moves, minimises or activates a window of one of these programs
+//   targets.exe place <pid> top|bottom|min|active|away  moves, minimises or activates a window of one of these programs
 //   targets.exe active <pid>                   prints whether that program's window has been activated
 using System; using System.IO; using System.Linq; using System.Runtime.InteropServices; using System.Windows.Forms;
 using W = System.Windows; using WC = System.Windows.Controls; using WM = System.Windows.Media;
@@ -26,7 +26,7 @@ static class T {
   [STAThread] static int Main(string[] a) {
     if (a[0] == "desktop") { Console.WriteLine(Desktop()); return 0; }
     if (Desktop() != "deskhand-test") { Console.WriteLine("not on the test desktop"); return 1; }
-    if (a[0] == "place") { var h = Top(int.Parse(a[1])); if (a[2] == "active") { int p, me = GetCurrentThreadId(), its = GetWindowThreadProcessId(h, out p); AttachThreadInput(me, its, true); SetActiveWindow(h); AttachThreadInput(me, its, false); } else if (a[2] == "min") ShowWindow(h, 7); else { ShowWindow(h, 4); SetWindowPos(h, (IntPtr)(a[2] == "bottom" ? 1 : 0), 0, 0, 0, 0, 0x13); } return 0; }
+    if (a[0] == "place") { var h = Top(int.Parse(a[1])); if (a[2] == "active") { int p, me = GetCurrentThreadId(), its = GetWindowThreadProcessId(h, out p); AttachThreadInput(me, its, true); SetActiveWindow(h); AttachThreadInput(me, its, false); } else if (a[2] == "min") ShowWindow(h, 7); else if (a[2] == "away") SetWindowPos(h, IntPtr.Zero, 500, 250, 640, 500, 0x14); else { ShowWindow(h, 4); SetWindowPos(h, (IntPtr)(a[2] == "bottom" ? 1 : 0), 0, 0, 0, 0, 0x13); } return 0; }
     if (a[0] == "active") { int p; var g = new Gui(); g.size = Marshal.SizeOf(g); GetGUIThreadInfo(GetWindowThreadProcessId(Top(int.Parse(a[1])), out p), ref g); Console.WriteLine(g.active != IntPtr.Zero ? "yes" : "no"); return 0; }
     log = Path.Combine(a[1], a[0] + ".log"); cmd = Path.Combine(a[1], a[0] + ".cmd");
     var b = a[2].Split(',').Select(int.Parse).ToArray();
@@ -43,7 +43,7 @@ class Quiet : Form {
 class WinF : Quiet {
   public WinF(int[] b) {
     Text = "deskhand-test winforms"; StartPosition = FormStartPosition.Manual; Bounds = new System.Drawing.Rectangle(b[0],b[1],b[2],b[3]);
-    bool quiet = false; var strip = new Panel { Bounds = R(0,0,600,60), BackColor = System.Drawing.Color.Gray }; int presses = 0; var said = new Label { Text = "Pressed 0 times", Bounds = R(215,75,200,20) }; Controls.Add(said);
+    bool quiet = false, between = false; var strip = new Panel { Bounds = R(0,0,600,60), BackColor = System.Drawing.Color.Gray }; int presses = 0; var said = new Label { Text = "Pressed 0 times", Bounds = R(215,75,200,20) }; Controls.Add(said);
     var btn = new Button { Text = "Press me", Bounds = R(8,70,200,28) };
     var field = new TextBox { AccessibleName = "Text field", Bounds = R(8,105,300,24), Text = "seed" };
     var rich = new RichTextBox { AccessibleName = "Rich box", Bounds = R(8,135,400,60), Text = "seed rich" };
@@ -66,6 +66,7 @@ class WinF : Quiet {
     rich.TextChanged += delegate { if (!quiet) T.Log("rich", rich.Text); };
     check.CheckedChanged += delegate { if (!quiet) T.Log("check", check.Checked); };
     pick.DropDown += delegate { T.Log("dropdown", 1); };
+    check.CheckedChanged += delegate { if (between) new Quiet { Text = "Something else", Bounds = new System.Drawing.Rectangle(Left + 40, Top + 80, 260, 140), StartPosition = FormStartPosition.Manual }.ShowDialog(this); };
     pick.SelectedIndexChanged += delegate { if (!quiet) T.Log("pick", pick.Text); };
     KeyEventHandler k = (s,e) => T.Log("key", e.KeyCode + (e.Control ? " ctrl" : "")); field.KeyDown += k; rich.KeyDown += k;
     Activated += delegate { T.Log("winfocus",1); }; Deactivate += delegate { T.Log("winblur",1); };
@@ -76,6 +77,8 @@ class WinF : Quiet {
       if (s != sel) { sel = s; if (s != "") T.Log("selall", s); }
       var c = T.Cmd(); if (c == null) return; quiet = true;
       if (c[1] == "reset") { field.Text = "seed"; rich.Text = "seed rich"; field.Select(0,0); rich.Select(0,0); check.Checked = false; pick.DroppedDown = false; pick.SelectedIndex = 0; list.ClearSelected(); list.TopIndex = 0; top = 0; tabs.SelectedIndex = 0; sel = ""; }
+      else if (c[1] == "relabel") btn.Text = "Bitte klicken";
+      else if (c[1] == "between") between = true;
       else if (c[1] == "color") strip.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + c[2]);
       quiet = false; T.Log("ack", c[0]); }; t.Start();
   }
@@ -113,8 +116,20 @@ class WpfWin {
       var c = T.Cmd(); if (c == null) return; quiet = true;
       if (c[1] == "reset") { field.Text = "seed"; field.Select(0,0); rich.Document.Blocks.Clear(); rich.Document.Blocks.Add(new W.Documents.Paragraph(new W.Documents.Run("seed rich"))); rich.Selection.Select(rich.Document.ContentStart, rich.Document.ContentStart);
         check.IsChecked = false; pick.IsDropDownOpen = false; pick.SelectedIndex = 0; list.ScrollIntoView(list.Items[0]); W.Input.Keyboard.ClearFocus(); }
+      else if (c[1] == "relabel") btn.Content = "Bitte klicken";
+      else if (c[1] == "user") { quiet = false; User(c[2] == "press" ? btn : c[2] == "check" ? check : c[2] == "field" ? field : c[2] == "pick" ? pick : c[2] == "row" ? list : (WC.Control)secret, c.Length > 3 ? c[3] : ""); }
       else if (c[1] == "color") strip.Background = new WM.SolidColorBrush((WM.Color)WM.ColorConverter.ConvertFromString("#" + c[2]));
       win.UpdateLayout(); quiet = false; T.Log("ack", c[0]); }; t.Start();
+  }
+  /// What a mouse or a keyboard would have made of this control.
+  static void User(WC.Control on, string text) {
+    on.Focus();
+    var button = on as WC.Primitives.ButtonBase; var field = on as WC.TextBox; var choice = on as WC.ComboBox; var list = on as WC.ListBox; var secret = on as WC.PasswordBox;
+    if (button != null) typeof(WC.Primitives.ButtonBase).GetMethod("OnClick", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(button, null);
+    if (field != null) field.Text = text;
+    if (secret != null) secret.Password = text;
+    if (choice != null) choice.SelectedIndex = 1;
+    if (list != null) { list.SelectedIndex = 3; ((W.UIElement)list.ItemContainerGenerator.ContainerFromIndex(3)).Focus(); }
   }
   static TT N<TT>(TT e, string n) where TT : W.DependencyObject { W.Automation.AutomationProperties.SetName(e, n); return e; }
   public void Run() { new W.Application().Run(win); }

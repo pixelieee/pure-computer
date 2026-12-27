@@ -8,7 +8,8 @@ agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper �
                                 ├ replay ◀ routines    find it, do it again
                                 └ record ─▶ report ─▶ agent                   Menu     closed menus
 user ──terminal──▶ main ─▶ cli ─▶ settings                                    Act      one action
-                                                                              Picture  one picture
+                            └ lesson ─▶ teach ─▶ record, routines             Picture  one picture
+                                                                              Watch    what the user does
 ```
 
 | Module | Its one job |
@@ -24,7 +25,7 @@ The files for routines and teaching have a table of their own below.
 
 TypeScript decides, the helper does. The helper refuses password fields, elevated windows, disabled controls, drop-downs
 and changed elements once more by itself, right before it acts. It is C# for the compiler that ships with Windows, so
-nothing is installed. The protocol names no Windows idea: a helper for another system answers the same five requests.
+nothing is installed. The protocol names no Windows idea: a helper for another system answers the same seven requests.
 
 ## The outcome contract
 
@@ -47,7 +48,8 @@ nothing: only a value that changed to the wanted one confirms, and a box whose l
 2. **A notice to a classic control**: the one a press or a choice sends to its program. Buttons take this way first,
    because a UI Automation call lasts as long as the dialog it opens and blocks reading the program until then. So do
    text fields, tabs and lists: UI Automation changes what they show, but the program does not learn of it. Notepad
-   would close without asking to save, and a dialog would keep showing the page of the tab before.
+   would close without asking to save, and a dialog would keep showing the page of the tab before. Boxes get the
+   message that they have for a click (`BM_CLICK`), for the reason that holds for buttons.
    An entry of a classic menu is chosen by its notice too, so the menu never opens. Its state is asked for first, as
    when it opens.
 3. **A plain key to a classic control**, without a click before it.
@@ -69,7 +71,9 @@ with an agent both end in the same records, and both become a routine the same w
 | `improve` | What the records of runs change in a routine, and the way back. |
 | `routine-file`, `routines` | One file for each routine in `~/.deskhand/routines`; what can be done with them. |
 | `tool`, `routine-tool`, `routine-report` | What a tool is; the fourth tool; its words. |
-| `teach`, `helper/Watch` | What the user does, from UI Automation events, as records. |
+| `helper/Watch` | Where the user did something in one program, from its accessibility events. |
+| `teach` | What it was, from two readings of the window, as records. |
+| `lesson`, `terminal` | What the user reads while it records, and the key that ends it. |
 
 **Data.** A step has the verb, the element's role, name, id, the names around it, and which one it was among those that
 are alike. A text that changes is a parameter: where a value, or the name of an element, was exactly that text, the file
@@ -77,8 +81,18 @@ holds the parameter's name and not the text. Positions on the screen, pictures a
 
 **Finding.** Role and name must fit. Several that fit are narrowed by the id, then by the names around them, then by the
 place if there are as many as before. If that does not leave exactly one, the run stops. An element without a name must
-have its id. A window is the one with the saved title, or else the only one that it can be: the program's only window, or
-the only one that opened during the run.
+have its id. A window is the one with the saved title. With another document in it (`a.txt - Notepad`, `b.txt -
+Notepad`) it must be the only one of its kind. Any other title stops the run: its OK may answer another question. Only for
+the first window can the agent say that it is the right one all the same.
+
+**Teaching.** The helper listens to UI Automation's events for one process. Classic controls tell too little there, so it
+also hears their own notices (`SetWinEventHook`, for that process only): a control that lets go of the pointer was
+clicked, a menu says which entry was chosen. There is no hook for keys or the pointer, and a test keeps them out. The
+helper answers only when it is asked, with a list of element numbers and `press`, `text` or `state`. What happened is
+read from the window itself, by comparing it with the reading before. Changes count only where the keyboard focus is,
+since programs change their own controls all the time. A typed text becomes a parameter at once and gets into no record.
+A password field that is used, and anything that deskhand cannot do in the background, becomes a step for the user.
+Records and plans are the same as for an agent's actions, so nothing after that knows of teaching.
 
 **Refused, whatever the file says.** A routine is no permission: each step goes through `act` with all its checks, so
 programs that the user has not allowed stay closed. A step that may be impossible to undo needs the user's word in every
