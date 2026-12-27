@@ -5,6 +5,7 @@ agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper �
                                 │       ├ programs, settings   may it?        Main     the pipe
                                 │       ├ risk                 can it be undone?  Win  windows
                                 ├ refs  └ view                 what changed?  Tree     controls
+                                ├ replay ◀ routines    find it, do it again
                                 └ record ─▶ report ─▶ agent                   Menu     closed menus
 user ──terminal──▶ main ─▶ cli ─▶ settings                                    Act      one action
                                                                               Picture  one picture
@@ -18,6 +19,8 @@ user ──terminal──▶ main ─▶ cli ─▶ settings                    
 | `refs`, `view` | Names that are never used twice; controls as lines, and the difference of two readings. |
 | `act`, `hand` | One action from request to record; a session, one call after the other. |
 | `report`, `tools`, `mcp`, `cli`, `main` | Text for the agent; the four tools; the two ways in. |
+
+The files for routines and teaching have a table of their own below.
 
 TypeScript decides, the helper does. The helper refuses password fields, elevated windows, disabled controls, drop-downs
 and changed elements once more by itself, right before it acts. It is C# for the compiler that ships with Windows, so
@@ -53,6 +56,53 @@ nothing: only a value that changed to the wanted one confirms, and a box whose l
 
 Text goes into an Electron rich text box, but the page is not told, so that is refused too.
 
+## Routines, teaching and improvement
+
+A routine is a list of steps that worked once, with what is needed to find their elements again. Teaching and a session
+with an agent both end in the same records, and both become a routine the same way.
+
+| File | Its one job |
+|---|---|
+| `routine` | What a routine is, and how records become one. |
+| `find` | Finds an element again, exactly one or none. |
+| `replay` | Repeats a plan step by step, each through `act`. |
+| `improve` | What the records of runs change in a routine, and the way back. |
+| `routine-file`, `routines` | One file for each routine in `~/.deskhand/routines`; what can be done with them. |
+| `tool`, `routine-tool`, `routine-report` | What a tool is; the fourth tool; its words. |
+| `teach`, `helper/Watch` | What the user does, from UI Automation events, as records. |
+
+**Data.** A step has the verb, the element's role, name, id, the names around it, and which one it was among those that
+are alike. A text that changes is a parameter: where a value, or the name of an element, was exactly that text, the file
+holds the parameter's name and not the text. Positions on the screen, pictures and raw keys are not kept.
+
+**Finding.** Role and name must fit. Several that fit are narrowed by the id, then by the names around them, then by the
+place if there are as many as before. If that does not leave exactly one, the run stops. An element without a name must
+have its id. A window is the one with the saved title, or else the only one that it can be: the program's only window, or
+the only one that opened during the run.
+
+**Refused, whatever the file says.** A routine is no permission: each step goes through `act` with all its checks, so
+programs that the user has not allowed stay closed. A step that may be impossible to undo needs the user's word in every
+run, and a run asks before its first step, not in the middle. Its mark in the file can only ask more: the names are
+judged again. A password field becomes a step for the user, where the run stops. What was not confirmed is not saved.
+
+**Improvement.** Each run notes for each step whether the id was still right, whether anything but the element changed,
+and whether a scroll was needed. When two runs in a row agree, a new version leaves out the look after a step, the
+scroll, or the id. The next run tries it. Only a run that gets to the end keeps it; otherwise the version before is back
+at once and that change is not tried again. A step that no longer finds its element is mended with an action that was done
+by hand. Five older versions stay, and `restore` goes back one. No model takes part, and no step that changes a program is
+ever left out.
+
+| | deskhand | Freefall (its public protocol, December 2026) | webhand |
+|---|---|---|---|
+| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it | nothing yet |
+| Finds again by | role, name, id, surroundings, place | role and label, exactly one | |
+| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request | |
+| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks | |
+| Does not find a step | stops and says so | hands the rest to its planner | |
+| Gets better | yes, from its runs | not described | |
+
+webhand has no routines, so there is nothing to be alike with; this file and the record are the proposal for both.
+
 ## What a program writes is data
 
 Names, titles and values are quoted, or stand between marks with a random id. They never decide a permission, except to
@@ -61,8 +111,5 @@ take one away.
 ## Later, on purpose not here
 
 - **Foreground mode**, with the user's consent for each use.
-- **Teaching**: a recorder that fills the same `ActionRecord` from what the user shows. The record already has the
-  element's role, name, id and path, and never the text for a password field.
-- **Improvement**: routines made from records, so that a second run needs fewer looks.
 - **DevTools for Electron programs**: it would allow rich text and drop-downs, quietly. Open security question: the port
   gives every local program full control over the app, and nothing on it asks who is calling.
