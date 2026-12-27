@@ -3,7 +3,7 @@
 import type { Tell } from "./events.js";
 import { alike } from "./find.js";
 import { NoSuchPlace, type Pictures, type Taken, unmoved } from "./pictures.js";
-import { judge, type Permissions, SETTINGS_FILE } from "./programs.js";
+import { judge, mayAct, type Permissions, SETTINGS_FILE } from "./programs.js";
 import type { Ability, Helper, Tree, TreeNode, WindowInfo, WindowKey } from "./protocol.js";
 import { type Ask, toQuestion } from "./question.js";
 import type { ActionRecord, ElementRecord, Refusal, Step, Verb } from "./record.js";
@@ -122,7 +122,8 @@ async function prepare(context: ActContext, step: Step, draft: Draft, reading?: 
   if (!window) throw new Refused("stale", "Its window is closed.");
   if (target.generation !== helper.generation) throw new Refused("stale", "The helper was started anew since that look.");
   const verdict = judge(window, context.permissions());
-  if (verdict.level !== "act") throw new Refused("not_allowed", `Not allowed in this program: ${verdict.why}.`);
+  const typing = step.do === "set" || step.do === "key";
+  if (!mayAct(verdict) || (typing && verdict.level === "click")) throw new Refused("not_allowed", `Not allowed in this program: ${verdict.why}.`);
 
   const tree = before?.tree ?? (await helper.request("tree", { window: target.window }));
   if (showsSettings(tree)) throw new Refused("not_allowed", "The window shows pure-computer's own settings.");

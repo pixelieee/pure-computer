@@ -3,7 +3,7 @@ import { existsSync, realpathSync } from "node:fs";
 import { isAbsolute } from "node:path/win32";
 import type { Hand } from "./hand.js";
 import { lesson } from "./lesson.js";
-import { isBrowser, type Level, programKey, refusedProgram } from "./programs.js";
+import { judgeProgram, mayAct, programKey } from "./programs.js";
 import { windowsReport } from "./report.js";
 import type { Routines } from "./routines.js";
 import { readPermissions, writePermissions } from "./settings.js";
@@ -90,15 +90,16 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
       if (existsSync(path)) path = realpathSync.native(path);
       const list = readPermissions(file);
       if (command === "allow") {
-        const refused = refusedProgram(path);
-        if (refused) return fail(`This cannot be allowed: ${refused}.`);
-        const level: Level = look || isBrowser(path) ? "look" : "act";
+        const { level, why, warning } = judgeProgram({ program: path }, new Map([[programKey(path), look ? "look" : "act"]]));
+        if (level === "never") return fail(`This cannot be allowed: ${why}.`);
         if (!context.ask) return fail("Only a person at a terminal can allow a program.");
         const what = level === "look" ? "read the windows of" : "read the windows of, and act in,";
-        const answer = await context.ask(`Agents will be able to ${what}\n  ${path}\nType yes to allow it: `);
+        const limit = !look && why ? `${why}\n` : "";
+        const answer = await context.ask(
+          `Agents will be able to ${what}\n  ${path}\n${limit}${warning ? `Careful: ${warning}\n` : ""}Type yes to allow it: `,
+        );
         if (answer.trim().toLowerCase() !== "yes") return fail("Not allowed. Nothing was changed.");
-        list.set(programKey(path), level);
-        if (!look && level === "look") print("This is a browser: agents can only look at it. Use pure-browser to act on web pages.");
+        list.set(programKey(path), mayAct({ level }) ? "act" : "look");
       } else if (command === "deny") list.set(programKey(path), "never");
       else if (!list.delete(programKey(path))) return fail("This program is not on the list.");
       writePermissions(file, list);

@@ -43,9 +43,40 @@ test("no list lifts the fixed limits", () => {
   for (const over of never) assert.equal(all(win({ originalName: "", ...over })).level, "never", JSON.stringify(over));
 });
 
-test("browsers can only be looked at", () => {
-  assert.equal(all(win({ program: "C:\\x\\chrome.exe" })).level, "look");
-  assert.equal(all(win({ program: "C:\\x\\renamed.exe", originalName: "msedge.exe" })).level, "look");
+test("some programs are open only in part, whatever the user's list says", () => {
+  const of = (name, level, originalName = "") => all(win({ program: `C:\\x\\${name}.exe`, originalName }), level);
+  for (const name of ["chrome", "terminal64", "TradingView", "Ledger Live", "xiadan"]) assert.equal(of(name).level, "look", name);
+  assert.equal(of("renamed", "act", "msedge.exe").level, "look");
+  for (const name of ["Code", "Code - Insiders", "VSCodium", "idea64", "devenv"]) assert.equal(of(name).level, "click", name);
+  assert.equal(of("Code", "look").level, "look");
+  assert.equal(of("Code", "never").level, "never");
+});
+
+test("File Explorer and the settings of Windows carry a warning, also before the user has decided", () => {
+  const files = { program: "C:\\Windows\\explorer.exe" };
+  assert.match(judge(win(files), new Map()).warning, /delete all your files/);
+  assert.equal(all(win(files)).level, "act");
+  assert.match(all(win({ program: "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe" })).warning, /Windows itself/);
+  assert.equal(all(win()).warning, undefined);
+});
+
+test("in a code editor a click works, but typing and keys do not", async () => {
+  const program = "C:\\x\\Code.exe";
+  const { act, helper, permissions } = desk(
+    [node("button", "Next", { can: ["press"] }), node("field", "Terminal", { value: "", can: ["set", "key"] })],
+    { info: { program, originalName: "" } },
+  );
+  permissions.set(programKey(program), "act");
+  for (const step of [
+    { do: "set", value: "dir" },
+    { do: "key", value: "Up" },
+  ]) {
+    const record = await act("Terminal", step);
+    assert.deepEqual([record.refusal, /its terminal runs/.test(record.note)], ["not_allowed", true]);
+  }
+  assert.equal(helper.sent.length, 0);
+  await act("Next", { do: "press" });
+  assert.equal(helper.sent.length, 1);
 });
 
 test("a window that shows pure-computer's settings is closed to agents, and they cannot be named in a field", async () => {

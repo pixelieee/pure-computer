@@ -50,7 +50,7 @@ const IRREVERSIBLE = {
 export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
   {
     name: "computer_windows",
-    description: "List the open windows on the user's desktop, with what the user allows in each program: look, act or never.",
+    description: "List the open windows on the user's desktop, with what is allowed in each program: look, act, act without typing, or never.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

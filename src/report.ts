@@ -3,6 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { basename } from "node:path/win32";
 import type { Listed, Look } from "./hand.js";
+import { mayLook } from "./programs.js";
 import type { ActionRecord, Evidence, Refusal, WindowMention } from "./record.js";
 import { quote } from "./view.js";
 
@@ -70,20 +71,20 @@ export function stepsReport(records: readonly ActionRecord[], asked: number): st
 const flags = (listed: Listed) =>
   [listed.info.minimised ? "minimised" : listed.info.hidden ? "covered" : ""].filter(Boolean).map((flag) => ` (${flag})`);
 
+const LEVEL: Partial<Record<Listed["verdict"]["level"], string>> = { click: "act, but no typing and no keys" };
+const level = ({ verdict }: Listed) => LEVEL[verdict.level] ?? verdict.level;
+
 /** The list of windows. Titles only where looking is allowed. `allow` says how the user can allow a program. */
 export function windowsReport(windows: readonly Listed[], allow: string, query?: string): string {
   const wanted = query?.toLowerCase();
-  const allowed = windows.filter(({ verdict }) => verdict.level === "look" || verdict.level === "act");
+  const allowed = windows.filter(({ verdict }) => mayLook(verdict));
   const lines = allowed
     .filter(({ info }) => !wanted || `${info.title}\n${info.program}`.toLowerCase().includes(wanted))
-    .map(
-      (listed) =>
-        `${listed.ref} ${quote(basename(listed.info.program))} ${quote(listed.info.title)}: ${listed.verdict.level}${flags(listed).join("")}`,
-    );
+    .map((listed) => `${listed.ref} ${quote(basename(listed.info.program))} ${quote(listed.info.title)}: ${level(listed)}${flags(listed).join("")}`);
   if (!lines.length) lines.push(allowed.length ? "No window that you may look at matches." : "There is no open window that you may look at.");
   const others = new Map<string, string>();
   for (const { info, verdict } of windows) {
-    if (verdict.level === "look" || verdict.level === "act") continue;
+    if (mayLook(verdict)) continue;
     others.set(
       verdict.level === "none"
         ? `${quote(info.program, 400)}: not allowed yet`
@@ -100,7 +101,7 @@ export function windowsReport(windows: readonly Listed[], allow: string, query?:
 /** The report of a look. */
 export function lookReport(look: Look): string {
   const { lines, outOfView, inMenus, tooMany } = look.view;
-  const report = [`${look.ref} ${quote(look.info.title)} of ${quote(basename(look.info.program))}: ${look.verdict.level}${flags(look).join("")}`];
+  const report = [`${look.ref} ${quote(look.info.title)} of ${quote(basename(look.info.program))}: ${level(look)}${flags(look).join("")}`];
   if (look.undescribed) {
     report.push(
       "The program has not described its content yet: it does so once its window is in sight. Ask the user to bring it into view for a moment, then look again.",

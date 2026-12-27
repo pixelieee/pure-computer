@@ -39,7 +39,9 @@ looking only, `deny` never, `forget` takes it off the list, `list` shows it. A c
 
 No list opens these: terminals and shells, password managers, security and sign-in dialogs, programs with
 administrator rights, Pure Studio, Claude, Codex and other agent apps, and windows that show pure-computer's own list.
-Browsers can only be looked at. Password fields are never read or filled. Names like Delete, Send or Pay, in English
+Browsers can only be looked at, and so can programs for trading, banking and wallets. In code editors, such as VS Code and
+JetBrains', agents can click but not type. File Explorer and the settings of Windows can be allowed; `allow` and a host then
+say how far they reach. These lists go by names, so a program that is not on them is treated like any other. Password fields are never read or filled. Names like Delete, Send or Pay, in English
 and Chinese, need `irreversible: true` in the call.
 
 This is a guard, not a wall: an agent that also has a shell can change files, this list too.
@@ -80,6 +82,8 @@ const tools = createTools(hand, "Name it in computer_open; the user is asked the
 - `ask` gets the program, the window, what the step does, why it is taken for risky, the receiver, and what the fields hold.
   Only its `true` lets the step go. If the window has changed by then, the step is refused. In a host the agent's tool has
   no `irreversible`.
+- `judgeProgram({ program }, permissions)` says what the fixed limits leave of a permission, in `level` and `why`: `click` is
+  acting without typing and keys. `warning` is a sentence for the user before they allow the program.
 - Every step has its record: what was asked, what was seen to change, and whether that is confirmed.
 - `hand.look(ref, { picture: true })` gives a PNG with a name, and lines that say where a control is in it:
   `e2 button "Save" @120,45`. A step can name a point instead of an element, `element: "p1@120,45"`; it goes to the

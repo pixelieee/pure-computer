@@ -182,6 +182,11 @@ take one away.
 
 ## Later, on purpose not here
 
-- **Foreground mode**, with the user's consent for each use.
+- **Foreground for short steps** (shortcuts, dragging, rich text), with the user's consent for each use. It is not built
+  because it cannot be tested where the tests run: `SendInput` goes to the desktop that has the user's input, and that is
+  the one that no test may touch. It takes the user's keyboard for a moment, so giving everything back, also after the
+  helper has died, has to be seen to work first: in a virtual machine, or with the user watching. What it needs: refuse
+  on any desktop without input; begin only when the user has been still for a moment; end at the first input that is not
+  its own; a second process that releases keys and restores the former window and the pointer if the helper dies.
 - **DevTools for Electron programs**: it would allow rich text and drop-downs, quietly. Open security question: the port
   gives every local program full control over the app, and nothing on it asks who is calling.

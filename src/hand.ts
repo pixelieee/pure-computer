@@ -5,7 +5,7 @@ import { type ActContext, type Draft, mayBeOld, type Reading, showsSettings } fr
 import type { Tell, UsedWindow } from "./events.js";
 import { FULL, inPicture, NoSuchPlace, Pictures, SMALL, toWindow, unmoved } from "./pictures.js";
 import { type Box, type Drawn, type Helper, HelperError, type WindowInfo } from "./protocol.js";
-import { judge, judgeProgram, type Permissions, programKey, type Verdict } from "./programs.js";
+import { judge, judgeProgram, mayLook, type Permissions, programKey, type Verdict } from "./programs.js";
 import type { Ask } from "./question.js";
 import { type ActionRecord, Records, type Step } from "./record.js";
 import { Refs } from "./refs.js";
@@ -87,8 +87,6 @@ export interface HandOptions {
 /** How long a program may take to show its first window, in ms. */
 const START = 15_000;
 const STOPPED = "The user has stopped this.";
-
-const mayLook = ({ level }: Verdict): boolean => level === "look" || level === "act";
 
 const used = ({ ref, info }: Listed): UsedWindow => ({ ref, title: info.title, program: info.program, name: info.name });
 

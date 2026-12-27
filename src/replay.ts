@@ -3,7 +3,7 @@
 import { type ActOptions, act } from "./act.js";
 import type { ActContext, Reading } from "./check.js";
 import { type Found, find } from "./find.js";
-import { judge, programKey } from "./programs.js";
+import { judge, mayAct, programKey } from "./programs.js";
 import type { Helper, TreeNode, WindowInfo } from "./protocol.js";
 import type { ActionRecord, Step } from "./record.js";
 import { sameWindow } from "./refs.js";
@@ -179,7 +179,7 @@ class Player {
   async #open(): Promise<WindowInfo[]> {
     const permissions = this.#context.permissions();
     const windows = await this.#context.helper.request("windows", {});
-    return windows.filter((info) => programKey(info.program) === this.plan.program && judge(info, permissions).level === "act");
+    return windows.filter((info) => programKey(info.program) === this.plan.program && mayAct(judge(info, permissions)));
   }
 
   async #whyNone(): Promise<string> {
