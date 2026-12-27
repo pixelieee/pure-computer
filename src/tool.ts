@@ -2,9 +2,15 @@
 import type { Hand } from "./hand.js";
 import type { Routines } from "./routines.js";
 
-/** What the tools work with. */
-export interface Session {
+/** What the tools for windows work with. */
+export interface Desk {
   hand: Hand;
+  /** How the user can allow a program, in a sentence for the agent. */
+  allow: string;
+}
+
+/** What all tools work with. */
+export interface Session extends Desk {
   routines: Routines;
 }
 
@@ -17,11 +23,11 @@ export interface ToolAnswer {
   isError?: boolean;
 }
 
-export interface Tool {
+export interface Tool<S = Session> {
   name: string;
   description: string;
   inputSchema: object;
-  run(session: Session, input: Input, signal?: AbortSignal): Promise<ToolAnswer>;
+  run(session: S, input: Input, signal?: AbortSignal): Promise<ToolAnswer>;
 }
 
 /** An argument that is missing or wrong. */

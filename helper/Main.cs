@@ -2,6 +2,7 @@
 //   request   {"id":1,"op":"tree",...}
 //   answer    {"id":1,"ok":true,"result":{...}}  or  {"id":1,"ok":false,"error":{"code":"gone","message":"...","sent":false}}
 //   event     {"id":1,"event":"sending"}   written right before the first thing that can change the program
+//   stop      {"op":"stop","id":7}         nothing is sent for the requests up to 7 any more; it gets no answer
 // It decides nothing about permission; src/ does that. It never activates a window and never sends mouse input.
 using System;
 using System.Collections.Generic;
@@ -17,17 +18,20 @@ class Fail : Exception {
 }
 
 static class Program {
-  const int Protocol = 1;
+  const int Protocol = 2;
   static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = 64 * 1024 * 1024 };
   static readonly StreamWriter Out = new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
   static readonly Queue<string> Lines = new Queue<string>();
   static object current;
   static bool sent;
+  static volatile int stopped;
 
   static void Write(Dictionary<string, object> message) { lock (Out) Out.WriteLine(Json.Serialize(message)); }
 
-  /// Says that the next call can change the program. The caller of the helper counts on this order.
+  /// Says that the next call can change the program. The caller of the helper counts on this order, and on this being
+  /// asked before every such call: here a request ends that was stopped.
   public static void Sending() {
+    if (current is int && (int)current <= stopped) throw new Fail("stopped", "It was stopped.");
     if (sent) return;
     sent = true;
     Write(new Dictionary<string, object> { { "id", current }, { "event", "sending" } });
@@ -39,12 +43,22 @@ static class Program {
     var worker = new Thread(Work) { IsBackground = true };
     worker.SetApartmentState(ApartmentState.MTA);
     worker.Start();
-    // Reading on its own thread: when the parent goes away the helper ends, even in the middle of a stuck call.
+    // Reading on its own thread: a stop counts at once, and when the parent goes away the helper ends, even in the
+    // middle of a stuck call.
     using (var input = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false))) {
       string line;
-      while ((line = input.ReadLine()) != null) lock (Lines) { Lines.Enqueue(line); Monitor.Pulse(Lines); }
+      while ((line = input.ReadLine()) != null) {
+        if (Stops(line)) continue;
+        lock (Lines) { Lines.Enqueue(line); Monitor.Pulse(Lines); }
+      }
     }
     Environment.Exit(0);
+  }
+
+  static bool Stops(string line) {
+    if (!line.StartsWith("{\"op\":\"stop\"", StringComparison.Ordinal)) return false;
+    stopped = Number(new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(line), "id", 0);
+    return true;
   }
 
   static void Work() {
@@ -71,6 +85,7 @@ static class Program {
       case "hello": return new Dictionary<string, object> { { "protocol", Protocol }, { "platform", "windows" } };
       case "windows": return Win.List();
       case "tree": return Tree.Read(Win.Find(request));
+      case "start": return Launch.Start(Text(request, "program"));
       case "act": return Act.Run(Win.Find(request), request);
       case "watch": return Watch.Start(Win.Find(request));
       case "taught": return new Dictionary<string, object> { { "signals", Watch.Take() } };

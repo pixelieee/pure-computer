@@ -2,11 +2,12 @@
 
 ```
 agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper ──one JSON per line──▶ pure-computer-helper.exe ─▶ the program
-                                │       ├ programs, settings   may it?        Main     the pipe
-                                │       ├ risk                 can it be undone?  Win  windows
-                                ├ refs  └ view                 what changed?  Tree     controls
+                                │       ├ check ─▶ programs    may it?        Main     the pipe
+                                │       │  └ risk, question    can it be undone?  Win  windows
+                                ├ refs  └ observe ─▶ view      what changed?  Tree     controls
                                 ├ replay ◀ routines    find it, do it again
                                 └ record ─▶ report ─▶ agent                   Menu     closed menus
+host ──import──▶ index ─▶ hand, tools                                         Launch   start a program
 user ──terminal──▶ main ─▶ cli ─▶ settings                                    Act      one action
                             └ lesson ─▶ teach ─▶ record, routines             Picture  one picture
                                                                               Watch    what the user does
@@ -18,14 +19,17 @@ user ──terminal──▶ main ─▶ cli ─▶ settings                    
 | `protocol`, `helper` | The words on the pipe; the process behind it, with time limits. |
 | `programs`, `settings`, `risk` | What is never allowed; the user's list on disk; names that warn. |
 | `refs`, `view` | Names that are never used twice; controls as lines, and the difference of two readings. |
-| `act`, `hand` | One action from request to record; a session, one call after the other. |
-| `report`, `tools`, `mcp`, `cli`, `main` | Text for the agent; the four tools; the two ways in. |
+| `check`, `act`, `observe` | All that is known before sending; one action from request to record; what came of it. |
+| `question`, `events` | What a host's user is asked before a risky step; what a host can show while the hand works. |
+| `hand` | A session: one call after the other, and the stop. |
+| `report`, `tools` | Text for the agent; the tools. |
+| `index`, `mcp`, `cli`, `main` | The ways in: a host, an MCP client, the user at a terminal. |
 
 The files for routines and teaching have a table of their own below.
 
 TypeScript decides, the helper does. The helper refuses password fields, elevated windows, disabled controls, drop-downs
 and changed elements once more by itself, right before it acts. It is C# for the compiler that ships with Windows, so
-nothing is installed. The protocol names no Windows idea: a helper for another system answers the same seven requests.
+nothing is installed. The protocol names no Windows idea: a helper for another system answers the same requests.
 
 ## The outcome contract
 
@@ -41,6 +45,16 @@ what fails after it is `not_confirmed`. Every request is written once and never 
 
 Chrome's engine, and so Electron, may stop updating a window that is minimised or covered. There an old reading proves
 nothing: only a value that changed to the wanted one confirms, and a box whose last change was not seen is not touched.
+
+## Who says yes, and who stops
+
+**Yes.** Over MCP the agent says with `irreversible: true` that the user wants a risky step. In a host that word does not
+count: `check` asks the host, reads the window again after the answer, and goes on only if the question would still be the
+same. A host that fails to answer has not said yes.
+
+**Stop.** `hand.stop()`, or the signal of a call, ends it on both sides of the pipe. TypeScript starts no further step. The
+helper reads its pipe on a thread of its own, so it learns of a stop while it is busy with a program; `Program.Sending()`,
+which comes before everything that is sent, ends the step there. The stop names the last request, so later ones work.
 
 ## How an action is sent
 

@@ -20,6 +20,9 @@ export interface CliContext {
   serve(hand: Hand): Promise<void>;
 }
 
+/** How the user allows a program when there is no host but a terminal. */
+export const HOW_TO_ALLOW = 'The user can allow one in their own terminal: pure-computer allow "<path>"';
+
 const HELP = `pure-computer: background work in the user's desktop programs, for local agents
 
   pure-computer windows              open windows and what is allowed in them
@@ -29,7 +32,7 @@ const HELP = `pure-computer: background work in the user's desktop programs, for
   pure-computer forget <path>        take it off the list
   pure-computer list                 the list
   pure-computer teach <name> <path>  show a routine once: records what you do in this program until you press Enter here
-  pure-computer mcp                  serve the four tools to an MCP client on stdin and stdout
+  pure-computer mcp                  serve the tools to an MCP client on stdin and stdout
 
 <path> is the full path of the program, as \`pure-computer windows\` shows it.`;
 
@@ -52,7 +55,7 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
       const hand = context.hand();
       try {
         if (command === "mcp") await context.serve(hand);
-        else print(windowsReport(await hand.windows()));
+        else print(windowsReport(await hand.windows(), HOW_TO_ALLOW));
       } finally {
         hand.close();
       }

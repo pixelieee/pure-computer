@@ -83,14 +83,19 @@ export function judge(window: WindowInfo, permissions: Permissions): Verdict {
   if (!window.program) return { level: "never", why: "the system does not say which program this is" };
   if (window.kind === "terminal") return { level: "never", why: "a terminal or shell" };
   if (window.kind === "credentials") return { level: "never", why: "a security or sign-in dialog" };
-  const refused = refusedProgram(window.program, window.originalName);
-  if (refused) return { level: "never", why: refused };
   if (window.elevated) return { level: "never", why: "it runs with administrator rights" };
   if (window.title.toLowerCase().includes(SETTINGS_FILE)) return { level: "never", why: "it shows pure-computer's own settings" };
-  const level = permissions.get(programKey(window.program));
+  return judgeProgram(window, permissions);
+}
+
+/** Judges a program that need not be open, by its path and by the user's list. */
+export function judgeProgram({ program, originalName }: { program: string; originalName?: string }, permissions: Permissions): Verdict {
+  const refused = refusedProgram(program, originalName);
+  if (refused) return { level: "never", why: refused };
+  const level = permissions.get(programKey(program));
   if (!level) return { level: "none", why: "the user has not allowed this program" };
   if (level === "never") return { level, why: "the user has forbidden this program" };
-  if (level === "act" && isBrowser(window.program, window.originalName))
+  if (level === "act" && isBrowser(program, originalName))
     return { level: "look", why: "browsers can only be looked at; use pure-browser to act on web pages" };
   return { level, why: level === "look" ? "the user has allowed looking only" : "" };
 }

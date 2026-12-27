@@ -1,7 +1,7 @@
 // What goes over the pipe to the native helper: one JSON per line each way. Nothing here is specific to one system,
 // so that a helper for another one can answer the same requests.
 
-export const PROTOCOL = 1;
+export const PROTOCOL = 2;
 
 /** Names one window for as long as it lives. All three must match, because systems use ids again. */
 export interface WindowKey {
@@ -26,6 +26,13 @@ export interface WindowInfo extends WindowKey {
   pausesWhenHidden: boolean;
 }
 
+export interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 /** What the helper found can be done with an element. */
 export type Ability = "press" | "set" | "check" | "select" | "expand" | "scroll" | "show" | "key";
 
@@ -39,6 +46,8 @@ export interface TreeNode {
   id?: string;
   /** Never there for a password field. */
   value?: string;
+  /** Where it is in the window, in pixels from the top left corner of what is drawn. Not known for everything. */
+  box?: Box;
   password?: boolean;
   disabled?: boolean;
   offscreen?: boolean;
@@ -65,6 +74,9 @@ export interface Tree {
   /** The program has not described its content yet. An engine that pauses out of sight does so when it is first seen. */
   undescribed: boolean;
   minimised: boolean;
+  /** The window's size in pixels, without the invisible edge that some systems add. */
+  width: number;
+  height: number;
 }
 
 export interface ActRequest {
@@ -112,6 +124,8 @@ export interface Requests {
   hello: { in: Record<never, never>; out: { protocol: number; platform: string } };
   windows: { in: Record<never, never>; out: WindowInfo[] };
   tree: { in: { window: WindowKey }; out: Tree };
+  /** Starts a program by its full path, and asks it not to come to the front. */
+  start: { in: { program: string }; out: true };
   act: { in: ActRequest; out: ActResult };
   /** Begins to listen to a window of the one program that a helper can watch. */
   watch: { in: { window: WindowKey }; out: true };
@@ -131,6 +145,7 @@ export type HelperCode =
   | "dropdown"
   | "no_option"
   | "elevated"
+  | "stopped"
   | "bad_request"
   | "internal"
   | "timeout"
@@ -152,5 +167,7 @@ export interface Helper {
   request<K extends Op>(op: K, input: Requests[K]["in"]): Promise<Requests[K]["out"]>;
   /** Grows by one with every new helper process; element numbers count within one of them. */
   readonly generation: number;
+  /** Nothing is sent to a program any more for the requests made so far. They still get their answers. */
+  stop(): void;
   close(): void;
 }

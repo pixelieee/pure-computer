@@ -12,6 +12,7 @@ static class Tree {
   static readonly Dictionary<IntPtr, Dictionary<string, Known>> Windows = new Dictionary<IntPtr, Dictionary<string, Known>>();
   static int last;
   static IntPtr reading;
+  static Win.Rect frame; // Where that window is on the screen.
   static bool web; // The window that is being read belongs to a browser engine.
 
   /// An element of the window: as UI Automation knows it, or an entry of a closed menu.
@@ -36,7 +37,7 @@ static class Tree {
   static IUIAutomationCacheRequest Request() {
     var request = Ui.CreateCacheRequest();
     // Values are not among them: they are read one by one, after the password fields are known.
-    foreach (var id in new[] { 30000, 30003, 30005, 30008, 30010, 30011, 30019, 30020, 30022, 30028, 30031, 30034, 30035, 30036, 30041, 30043, 30046, 30070, 30079, 30086 }) request.AddProperty(id);
+    foreach (var id in new[] { 30000, 30001, 30003, 30005, 30008, 30010, 30011, 30019, 30020, 30022, 30028, 30031, 30034, 30035, 30036, 30041, 30043, 30046, 30070, 30079, 30086 }) request.AddProperty(id);
     request.TreeScope = TreeScope.TreeScope_Subtree;
     request.TreeFilter = Ui.ControlViewCondition;
     return request;
@@ -64,10 +65,11 @@ static class Tree {
     web = Win.PausesWhenHidden(window);
     bool undescribed = web && Empty(root);
     reading = window;
+    frame = Win.Frame(window);
     Walk(root, 0, false, before, now, nodes, ref values, ref cut);
     foreach (var gone in new List<IntPtr>(Windows.Keys)) if (!Win.IsWindow(gone)) Windows.Remove(gone);
     Windows[window] = now; // What is gone from the window loses its number for good.
-    return new Dictionary<string, object> { { "nodes", nodes }, { "cut", cut }, { "undescribed", undescribed }, { "minimised", Win.IsIconic(window) } };
+    return new Dictionary<string, object> { { "nodes", nodes }, { "cut", cut }, { "undescribed", undescribed }, { "minimised", Win.IsIconic(window) }, { "width", frame.R - frame.L }, { "height", frame.B - frame.T } };
   }
 
   static bool Empty(IUIAutomationElement root) {
@@ -100,6 +102,8 @@ static class Tree {
     if (e.CachedIsEnabled == 0) node["disabled"] = true;
     if (e.CachedIsOffscreen != 0) node["offscreen"] = true;
     if (password) node["password"] = true;
+    var box = e.CachedBoundingRectangle;
+    if (box.right > box.left && box.bottom > box.top) node["box"] = new Dictionary<string, object> { { "x", box.left - frame.L }, { "y", box.top - frame.T }, { "width", box.right - box.left }, { "height", box.bottom - box.top } };
     if ((password || role == "combo") && Has(e, 30008)) node["focused"] = true;
     if (Has(e, 30041)) { int state = State(e, 30086); node["checked"] = state == 1 ? "on" : state == 0 ? "off" : "mixed"; }
     if (Has(e, 30036) && Has(e, 30079)) node["selected"] = true;

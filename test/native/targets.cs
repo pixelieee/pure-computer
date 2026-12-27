@@ -79,6 +79,7 @@ class WinF : Quiet {
       if (c[1] == "reset") { field.Text = "seed"; rich.Text = "seed rich"; field.Select(0,0); rich.Select(0,0); check.Checked = false; pick.DroppedDown = false; pick.SelectedIndex = 0; list.ClearSelected(); list.TopIndex = 0; top = 0; tabs.SelectedIndex = 0; sel = ""; }
       else if (c[1] == "relabel") btn.Text = "Bitte klicken";
       else if (c[1] == "between") between = true;
+      else if (c[1] == "busy") { T.Log("busy", 1); System.Threading.Thread.Sleep(int.Parse(c[2])); }
       else if (c[1] == "color") strip.BackColor = System.Drawing.ColorTranslator.FromHtml("#" + c[2]);
       quiet = false; T.Log("ack", c[0]); }; t.Start();
   }

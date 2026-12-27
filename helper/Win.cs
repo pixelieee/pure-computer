@@ -24,6 +24,7 @@ static class Win {
   [DllImport("user32", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr window, StringBuilder text, int max);
   [DllImport("user32", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int max);
   [DllImport("dwmapi")] static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
+  [DllImport("dwmapi")] static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out Rect value, int size);
   [DllImport("kernel32")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
   [DllImport("kernel32")] static extern bool CloseHandle(IntPtr handle);
   [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder text, ref int size);
@@ -40,6 +41,13 @@ static class Win {
 
   /// The engine behind Chrome and Electron stops updating a window that nobody can see.
   public static bool PausesWhenHidden(IntPtr window) { return Class(window).StartsWith("Chrome_WidgetWin", StringComparison.Ordinal); }
+
+  /// The part of a window that is drawn, on the screen. Windows adds an invisible edge around it to grab it by.
+  public static Rect Frame(IntPtr window) {
+    Rect frame;
+    if (DwmGetWindowAttribute(window, 9, out frame, 16) != 0) GetWindowRect(window, out frame);
+    return frame;
+  }
 
   /// The process that owns the content. Store apps share one frame program; the app itself is behind a child window.
   static int Owner(IntPtr window) {

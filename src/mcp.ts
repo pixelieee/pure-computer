@@ -1,4 +1,4 @@
-// A Model Context Protocol server on stdio (newline-delimited JSON-RPC) with the four tools.
+// A Model Context Protocol server on stdio (newline-delimited JSON-RPC) with the tools.
 import { createInterface } from "node:readline";
 import type { Readable, Writable } from "node:stream";
 import type { Session } from "./tool.js";
@@ -53,7 +53,7 @@ export async function serveMcp(session: Session, version: string, input: Readabl
       case "tools/call": {
         const cancel = new AbortController();
         running.set(id, cancel);
-        const answer = await callTool(session, String(params.name ?? ""), (params.arguments ?? {}) as Record<string, unknown>, cancel.signal);
+        const answer = await callTool(TOOLS, session, String(params.name ?? ""), (params.arguments ?? {}) as Record<string, unknown>, cancel.signal);
         running.delete(id);
         if (cancel.signal.aborted) return; // A cancelled request gets no answer; the history still has what was done.
         if (!answer) {

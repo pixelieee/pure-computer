@@ -1,6 +1,8 @@
 // Starts the native helper and speaks to it. Every request is written once and has a time limit. A helper that does
 // not answer in time is ended, because it hangs in a program; the next request starts a new one.
 import { type ChildProcess, spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { type Helper, type HelperCode, HelperError, type Op, PROTOCOL, type Requests } from "./protocol.js";
 
@@ -26,6 +28,13 @@ export interface HelperOptions {
   timeout?: number;
 }
 
+/** The helper of this system; its process starts when it is first needed. `command` is where it is, if not beside this file. */
+export function startHelper(command: string = join(import.meta.dirname, "helper", "pure-computer-helper.exe")): HelperProcess {
+  if (process.platform !== "win32") throw new Error("pure-computer works on Windows only for now.");
+  if (!existsSync(command)) throw new Error(`The native helper is not at ${command}. Run \`npm run build\` in pure-computer's folder.`);
+  return new HelperProcess({ command });
+}
+
 /** A helper process, started when it is first needed. */
 export class HelperProcess implements Helper {
   generation = 0;
@@ -44,6 +53,10 @@ export class HelperProcess implements Helper {
       }
     }
     return (await this.#send(op, input)) as Requests[K]["out"];
+  }
+
+  stop(): void {
+    this.#child?.stdin?.write(`${JSON.stringify({ op: "stop", id: this.#lastId })}\n`);
   }
 
   close(): void {

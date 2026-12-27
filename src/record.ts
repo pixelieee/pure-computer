@@ -28,6 +28,7 @@ export type Refusal =
   | "password"
   | "needs_foreground"
   | "irreversible"
+  | "denied"
   | "state_unknown"
   | "cancelled"
   | "helper";
@@ -39,7 +40,8 @@ export interface Step {
   element: string;
   /** The text for `set`, the entry for `select` on a combo, the direction for `scroll`, the key for `key`. */
   value?: string;
-  /** The caller says that the user wants this although it may not be possible to undo it. */
+  /** The caller says that the user wants this although it may not be possible to undo it. Where a host asks the user, it
+   * does not count, and is set only after the user's yes. */
   irreversible?: boolean;
 }
 

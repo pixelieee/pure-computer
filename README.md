@@ -44,17 +44,44 @@ and Chinese, need `irreversible: true` in the call.
 
 This is a guard, not a wall: an agent that also has a shell can change files, this list too.
 
-## The four tools
+## The tools
 
 | Tool | |
 |---|---|
 | `computer_windows` | Open windows and what is allowed in each. No titles of programs that are not allowed. |
+| `computer_open` | The windows of an allowed program; it is started when it has none. |
 | `computer_look` | The controls of a window as text with refs like `e12`; `find`, `all`, `picture`. |
 | `computer_act` | Up to 20 steps: `press`, `set`, `check`, `uncheck`, `select`, `expand`, `collapse`, `scroll`, `show`, `key`. |
 | `computer_routine` | Saves what was done as a routine and repeats it in one call; also `history`, `list`, `show`, `mend`, `restore`. |
 
 An action ends in one of three ways: **confirmed** (its effect was seen), **sent, not confirmed** (look before you repeat
 it), or **refused** (nothing was sent).
+
+## In a host
+
+An app that has agents of its own, such as Pure Studio, runs the hand in its own process. The host decides, not the agent:
+
+```js
+import { createHand, createTools } from "pure-computer"; // starts nothing
+
+const hand = createHand({
+  permissions: () => allowed,                       // Map: programKey(path) → "look" | "act" | "never"
+  ask: async (question, signal) => showCard(question), // before a step that may be impossible to undo
+  tell: (event) => showCursor(event),               // each window, each step and its point in the window
+});
+const [notes] = await hand.open("C:\\Windows\\notepad.exe");
+const look = await hand.look(notes.ref);
+await hand.act([{ do: "set", element: "e2", value: "Ada" }], abortSignal);
+hand.stop();   // from now on nothing is sent, also in the middle of a list of steps; resume() ends that
+hand.close();  // ends the helper
+const tools = createTools(hand, "Name it in computer_open; the user is asked then."); // the same for a model
+```
+
+- `ask` gets the program, the window, what the step does, why it is taken for risky, the receiver, and what the fields hold.
+  Only its `true` lets the step go. If the window has changed by then, the step is refused. In a host the agent's tool has
+  no `irreversible`.
+- Every step has its record: what was asked, what was seen to change, and whether that is confirmed.
+- An app that packs its files names the helper itself: `helper: "…\\pure-computer-helper.exe"`, with `UIA.dll` beside it.
 
 ## Routines
 

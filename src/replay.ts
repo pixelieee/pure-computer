@@ -1,6 +1,7 @@
 // Repeats a plan: finds each window and each element again, does the step like any other action, and stops at the first
 // one that is not found or not confirmed. A plan is no permission: every step goes through the same checks as before.
-import { type ActContext, type ActOptions, act, type Reading } from "./act.js";
+import { type ActOptions, act } from "./act.js";
+import type { ActContext, Reading } from "./check.js";
 import { type Found, find } from "./find.js";
 import { judge, programKey } from "./programs.js";
 import type { Helper, TreeNode, WindowInfo } from "./protocol.js";
@@ -88,6 +89,7 @@ class Player {
       get generation() {
         return helper.generation;
       },
+      stop: () => helper.stop(),
       close: () => helper.close(),
     };
     this.#context = { ...context, helper: counting };
@@ -133,7 +135,7 @@ class Player {
   /** Waits until the step's element is there, exactly once. */
   async #locate(i: number, step: ActStep): Promise<{ reading: Reading; window: WindowInfo; node: TreeNode }> {
     for (const deadline = Date.now() + this.#context.patience; ; await new Promise((resolve) => setTimeout(resolve, 100))) {
-      if (this.#context.signal?.aborted) throw new Stopped({ why: "cancelled", step: i + 1, note: "The call was cancelled." });
+      if (this.#context.signal.aborted) throw new Stopped({ why: "cancelled", step: i + 1, note: "The call was cancelled." });
       const windows = await this.#open();
       const window = this.#bind(step.window, windows);
       let missing: Stop;

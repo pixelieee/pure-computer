@@ -160,6 +160,7 @@ static class Act {
   static void Write(IntPtr control, string text) {
     IntPtr ignored;
     SendNumber(control, 0xB1, IntPtr.Zero, new IntPtr(-1), 2, CallMs, out ignored);
+    Program.Sending(); // A busy program can take its time for the line before.
     SendText(control, 0xC2, new IntPtr(1), text.Replace("\r\n", "\n").Replace("\n", "\r\n"), 2, CallMs, out ignored);
   }
 
@@ -169,7 +170,10 @@ static class Act {
   static void Send(Action call) {
     Program.Sending();
     var task = Task.Run(call);
-    try { task.Wait(CallMs); } catch (AggregateException error) { throw new Fail("internal", "The program reported a problem: " + error.InnerException.Message.Trim()); }
+    try { task.Wait(CallMs); } catch (AggregateException error) {
+      if (error.InnerException is Fail) throw error.InnerException;
+      throw new Fail("internal", "The program reported a problem: " + error.InnerException.Message.Trim());
+    }
   }
 
   static Done Change(Action call, Func<string> read, Func<string, bool> reached, int settle, string method = "accessibility") {

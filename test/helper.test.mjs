@@ -28,6 +28,14 @@ test("a helper that crashes or talks nonsense fails what waits for it", async (t
   assert.deepEqual(await failure(helper, "garbage"), { code: "lost", sent: false });
 });
 
+test("a stop reaches the helper while it is busy", async (t) => {
+  const helper = start(t);
+  const waiting = failure(helper, "wait");
+  await helper.request("windows", {});
+  helper.stop();
+  assert.deepEqual(await waiting, { code: "stopped", sent: false });
+});
+
 test("a helper of another version and one that does not start are said to be so", async (t) => {
   await assert.rejects(start(t, "7").request("windows", {}), /another version/);
   const missing = new HelperProcess({ command: join(import.meta.dirname, "no-such-helper") });

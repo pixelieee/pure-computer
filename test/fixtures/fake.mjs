@@ -33,6 +33,7 @@ export class FakeHelper {
   /** Every `act` that arrived, in order. */
   sent = [];
   closed = false;
+  stopped = 0;
   /** Windows that are listened to, and what will be heard from them. */
   watched = [];
   signals = [];
@@ -58,7 +59,12 @@ export class FakeHelper {
           cut: false,
           undescribed: this.undescribed === true,
           minimised: this.windows.find((info) => info.id === input.window.id).minimised,
+          width: 400,
+          height: 300,
         });
+      case "start":
+        await this.onStart(input.program);
+        return true;
       case "act":
         known();
         this.sent.push(input);
@@ -76,19 +82,23 @@ export class FakeHelper {
     }
   }
 
+  stop() {
+    this.stopped++;
+  }
+
   close() {
     this.closed = true;
   }
 }
 
-/** A desktop with one window of a program that may be acted on. */
-export function desk(nodes, { info = {}, level = "act" } = {}) {
+/** A desktop with one window of a program that may be acted on. `ask` and `tell` are what a host would give. */
+export function desk(nodes, { info = {}, level = "act", ask, tell } = {}) {
   const helper = new FakeHelper([win(info)], { a1: [node("window", "My notes", { depth: 0 }), ...nodes] });
   const permissions = new Map(level ? [[NOTES.toLowerCase(), level]] : []);
-  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20 });
+  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20, ask, tell });
   const folder = mkdtempSync(join(tmpdir(), "pure-computer-routines-"));
   after(() => rmSync(folder, { recursive: true, force: true }));
-  const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)) };
+  const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)), allow: "Ask the user." };
   /** Looks, and gives the ref of the element with this name. */
   const ref = async (name) => {
     const listed = await hand.windows();

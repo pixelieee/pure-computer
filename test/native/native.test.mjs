@@ -11,7 +11,7 @@ import { Hand } from "../../dist/hand.js";
 import { HelperProcess } from "../../dist/helper.js";
 import { programKey } from "../../dist/programs.js";
 import { settingsPath, writePermissions } from "../../dist/settings.js";
-import { callTool } from "../../dist/tools.js";
+import { callTool, TOOLS } from "../../dist/tools.js";
 import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();
@@ -165,7 +165,7 @@ describe("on real windows", { concurrency: kinds.length }, () => {
       test("never reads or fills a password field", async () => {
         window.place("bottom");
         const from = window.log().length;
-        const answer = await callTool({ hand }, "computer_look", { window: ref, all: true });
+        const answer = await callTool(TOOLS, { hand }, "computer_look", { window: ref, all: true });
         assert.match(answer.text, /field "Password" \(password, never read or filled\)/);
         assert.doesNotMatch(answer.text, /hunter2/);
         const { records } = hand;

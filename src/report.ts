@@ -21,13 +21,14 @@ const EVIDENCE: Record<Evidence, string> = {
 
 /** What the agent can do instead, by the reason of the refusal. */
 const INSTEAD: Record<Refusal, string> = {
-  not_allowed: "ask the user; only they can change this, with `pure-computer allow` in their own terminal.",
+  not_allowed: "ask the user; only they can change this.",
   invalid: "correct the call.",
   stale: "look at the window again and use the new ref.",
   disabled: "see what the window still needs before this can be used.",
   password: "ask the user to fill it in; do not ask them to tell you the password.",
   needs_foreground: "ask the user to do this step, then look again. pure-computer does not take the foreground.",
   irreversible: "if the user has asked for exactly this, repeat the step with `irreversible: true`; otherwise ask them first.",
+  denied: "do not try it in another way; ask the user what they want instead.",
   state_unknown: "ask the user to bring the window into view, then look again.",
   cancelled: "",
   helper: "look at the window again before anything else.",
@@ -51,7 +52,7 @@ export function actionReport(record: ActionRecord): string {
   if (record.note) lines.push(`   ${record.note}`);
   if (record.outcome === "not_confirmed") lines.push("   next: look before repeating it; it may have worked.");
   if (asked.do === "set" && record.before) lines.push(`   replaced: ${quote(record.before)}`);
-  if (asked.irreversible) lines.push("   marked as possibly irreversible by the caller");
+  if (asked.irreversible) lines.push("   marked as possibly irreversible, and allowed");
   if (effects.cameToFront) lines.push("   the program came to the front by itself; the user may have noticed");
   lines.push(...mentions("   opened", effects.opened), ...mentions("   closed", effects.closed));
   if (effects.changes.length) lines.push("   window changes:", ...marked(effects.changes));
@@ -69,8 +70,8 @@ export function stepsReport(records: readonly ActionRecord[], asked: number): st
 const flags = (listed: Listed) =>
   [listed.info.minimised ? "minimised" : listed.info.hidden ? "covered" : ""].filter(Boolean).map((flag) => ` (${flag})`);
 
-/** The list of windows. Titles only where looking is allowed. */
-export function windowsReport(windows: readonly Listed[], query?: string): string {
+/** The list of windows. Titles only where looking is allowed. `allow` says how the user can allow a program. */
+export function windowsReport(windows: readonly Listed[], allow: string, query?: string): string {
   const wanted = query?.toLowerCase();
   const allowed = windows.filter(({ verdict }) => verdict.level === "look" || verdict.level === "act");
   const lines = allowed
@@ -92,7 +93,7 @@ export function windowsReport(windows: readonly Listed[], query?: string): strin
   }
   const rest = [...others.keys()].filter((line) => !wanted || line.toLowerCase().includes(wanted)).sort();
   if (rest.length) lines.push("Other programs with open windows:", ...rest.map((line) => `  ${line}`));
-  if (rest.some((line) => line.endsWith("not allowed yet"))) lines.push('The user can allow one in their own terminal: pure-computer allow "<path>"');
+  if (rest.some((line) => line.endsWith("not allowed yet"))) lines.push(allow);
   return lines.join("\n");
 }
 

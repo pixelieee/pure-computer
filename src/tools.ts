@@ -5,15 +5,15 @@ import { type Step, VERBS } from "./record.js";
 import { lookReport, stepsReport, windowsReport } from "./report.js";
 import { NotRoutine } from "./routine.js";
 import { ROUTINE_TOOL } from "./routine-tool.js";
-import { BadInput, flag, type Input, only, type Session, text, type Tool, type ToolAnswer } from "./tool.js";
+import { BadInput, type Desk, flag, type Input, only, text, type Tool, type ToolAnswer } from "./tool.js";
 
 const KEYS = ["Enter", "Escape", "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown", "Backspace", "Delete"];
 const DIRECTIONS = ["up", "down", "left", "right"];
 
-function toStep(value: unknown): Step {
+function toStep(value: unknown, hostAsks: boolean): Step {
   if (typeof value !== "object" || value === null || Array.isArray(value)) throw new BadInput("Every step must be an object.");
   const input = value as Input;
-  only(input, ["do", "element", "value", "irreversible"]);
+  only(input, ["do", "element", "value", ...(hostAsks ? [] : ["irreversible"])]);
   const verb = VERBS.find((candidate) => candidate === input.do);
   if (!verb) throw new BadInput(`\`do\` must be one of ${VERBS.join(", ")}.`);
   const step: Step = { do: verb, element: text(input, "element", true), value: text(input, "value") };
@@ -29,7 +29,13 @@ function toStep(value: unknown): Step {
 
 const MAX_STEPS = 20;
 
-export const TOOLS: readonly Tool[] = [
+const IRREVERSIBLE = {
+  type: "boolean",
+  description: "Set to true only when the user has asked for exactly this step and it may not be possible to undo it: delete, send, pay, publish.",
+};
+
+/** The tools for windows. Where a host asks the user itself, `computer_act` has no `irreversible`. */
+export const windowTools = (hostAsks: boolean): readonly Tool<Desk>[] => [
   {
     name: "computer_windows",
     description: "List the open windows on the user's desktop, with what the user allows in each program: look, act or never.",
@@ -38,9 +44,23 @@ export const TOOLS: readonly Tool[] = [
       additionalProperties: false,
       properties: { query: { type: "string", description: "Only windows whose title or program contains this." } },
     },
-    async run({ hand }, input) {
+    async run({ hand, allow }, input) {
       only(input, ["query"]);
-      return { text: windowsReport(await hand.windows(), text(input, "query")) };
+      return { text: windowsReport(await hand.windows(), allow, text(input, "query")) };
+    },
+  },
+  {
+    name: "computer_open",
+    description: "Give the windows of a program that the user allows, and start it, without arguments, when it is not open.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["program"],
+      properties: { program: { type: "string", description: "The full path of the program." } },
+    },
+    async run({ hand, allow }, input, signal) {
+      only(input, ["program"]);
+      return { text: windowsReport(await hand.open(text(input, "program", true), signal), allow) };
     },
   },
   {
@@ -97,11 +117,7 @@ export const TOOLS: readonly Tool[] = [
                 type: "string",
                 description: `set: the text. select: the entry of a combo. scroll: ${DIRECTIONS.join(", ")}. key: ${KEYS.join(", ")}.`,
               },
-              irreversible: {
-                type: "boolean",
-                description:
-                  "Set to true only when the user has asked for exactly this step and it may not be possible to undo it: delete, send, pay, publish.",
-              },
+              ...(hostAsks ? {} : { irreversible: IRREVERSIBLE }),
             },
           },
         },
@@ -111,17 +127,25 @@ export const TOOLS: readonly Tool[] = [
       only(input, ["steps"]);
       if (!Array.isArray(input.steps) || input.steps.length < 1 || input.steps.length > MAX_STEPS)
         throw new BadInput(`\`steps\` must be a list of 1 to ${MAX_STEPS} steps.`);
-      const steps = input.steps.map(toStep); // All are checked before the first is done.
+      const steps = input.steps.map((step) => toStep(step, hostAsks)); // All are checked before the first is done.
       const records = await hand.act(steps, signal);
       return { text: stepsReport(records, steps.length), isError: records.at(-1)?.outcome === "refused" };
     },
   },
-  ROUTINE_TOOL,
 ];
 
+/** What the MCP server offers: the tools for windows, and routines. */
+export const TOOLS: readonly Tool[] = [...windowTools(false), ROUTINE_TOOL];
+
 /** Runs a tool. Expected failures become an answer that says what to do; undefined means there is no such tool. */
-export async function callTool(session: Session, name: string, input: Input, signal?: AbortSignal): Promise<ToolAnswer | undefined> {
-  const tool = TOOLS.find((candidate) => candidate.name === name);
+export async function callTool<S>(
+  tools: readonly Tool<S>[],
+  session: S,
+  name: string,
+  input: Input,
+  signal?: AbortSignal,
+): Promise<ToolAnswer | undefined> {
+  const tool = tools.find((candidate) => candidate.name === name);
   if (!tool) return undefined;
   try {
     return await tool.run(session, input, signal);
