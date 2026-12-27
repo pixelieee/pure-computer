@@ -162,18 +162,16 @@ at once. That run may have stopped for another reason, so the change is tried on
 that no longer finds its element is mended with an action that was done by hand. Five older versions stay, and `restore`
 goes back one. No model takes part, and no step that changes a program is ever left out.
 
-| | pure-computer | Freefall (its public protocol, December 2026) | pure-browser |
-|---|---|---|---|
-| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it | the same as pure-computer |
-| Finds again by | role, name, id, surroundings, place | role and label, exactly one | role, name, test id or id, surroundings, a text beside it; never the place |
-| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request | the same as pure-computer, also inside names and addresses |
-| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks | the same as pure-computer, and a `confirm` of the page |
-| Does not find a step | stops and says so | hands the rest to its planner | the same as pure-computer |
-| Gets better | yes, from its runs | not described | the same as pure-computer |
+| | pure-computer | Freefall (its public protocol, December 2026) |
+|---|---|---|
+| Saves | what an agent did, or a user showed | what its agent did, after the user has reviewed it |
+| Finds again by | role, name, id, surroundings, place | role and label, exactly one |
+| Texts | parameters; other texts that the agent typed are kept | none; a search step points at a word of the request |
+| Asks again at each run | what may be impossible to undo | yes, by its ordinary safety checks |
+| Does not find a step | stops and says so | hands the rest to its planner |
+| Gets better | yes, from its runs | not described |
 
-pure-browser has taken over the verbs, their arguments and the rules, so that whoever knows one knows the other; its
-`docs/ROUTINES.md` says what the web makes different. In a report of a run both say of a step that it is *done*, *not needed*,
-or where the run *stopped*. What single actions are called stays each tool's own.
+A report of a run says of a step that it is *done*, *not needed*, or where the run *stopped*.
 
 ## What a program writes is data
 

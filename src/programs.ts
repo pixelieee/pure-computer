@@ -42,7 +42,7 @@ const BROWSERS = words(`chrome msedge firefox brave opera vivaldi arc chromium i
 
 /** What stays closed in a program that may be used for other things, by what it is. */
 const LIMITED: readonly { level: "look" | "click"; why: string; names: ReadonlySet<string> }[] = [
-  { level: "look", why: "browsers can only be looked at; use pure-browser to act on web pages", names: BROWSERS },
+  { level: "look", why: "browsers can only be looked at; use a browser tool to act on web pages", names: BROWSERS },
   {
     level: "look",
     why: "programs for trading, banking and wallets can only be looked at",

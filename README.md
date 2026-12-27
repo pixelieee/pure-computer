@@ -4,7 +4,7 @@
 
 pure-computer lets an agent read and use ordinary Windows programs while you go on working. It does not move your
 pointer, take the keyboard focus, bring windows to the front or open lists over what you are reading. What cannot be
-done that way is refused, with a reason. It is the sibling of pure-browser, which does the same for web pages.
+done that way is refused, with a reason.
 
 ```
 > computer_act {"steps": [{"do": "set", "element": "e2", "value": "Ada"}, {"do": "press", "element": "e16"}]}
@@ -38,7 +38,7 @@ looking only, `deny` never, `forget` takes it off the list, `list` shows it. A c
 `~/.pure-computer/pure-computer-programs.json`.
 
 No list opens these: terminals and shells, password managers, security and sign-in dialogs, programs with
-administrator rights, Pure Studio, Claude, Codex and other agent apps, and windows that show pure-computer's own list.
+administrator rights, Claude, Codex and other agent apps, and windows that show pure-computer's own list.
 Browsers can only be looked at, and so can programs for trading, banking and wallets. In code editors, such as VS Code and
 JetBrains', agents can click but not type. File Explorer and the settings of Windows can be allowed; `allow` and a host then
 say how far they reach. These lists go by names, so a program that is not on them is treated like any other. Password fields are never read or filled. Names like Delete, Send or Pay, in English
@@ -61,7 +61,7 @@ it), or **refused** (nothing was sent).
 
 ## In a host
 
-An app that has agents of its own, such as Pure Studio, runs the hand in its own process. The host decides, not the agent:
+An app that has agents of its own runs the hand in its own process. The host decides, not the agent:
 
 ```js
 import { createHand, createTools } from "pure-computer"; // starts nothing

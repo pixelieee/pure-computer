@@ -1,4 +1,4 @@
-// The library: a hand for the user's desktop programs that a host, such as Pure Studio, runs in its own process.
+// The library: a hand for the user's desktop programs that a host runs in its own process.
 // Importing it does nothing. The host decides about programs and risky steps, and shows what is done; the agent cannot.
 import type { Tell } from "./events.js";
 import { Hand } from "./hand.js";
