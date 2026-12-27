@@ -5,8 +5,9 @@ agent ──MCP──▶ mcp ─▶ tools ─▶ hand ─▶ act ─▶ helper �
                                 │       ├ programs, settings   may it?        Main     the pipe
                                 │       ├ risk                 can it be undone?  Win  windows
                                 ├ refs  └ view                 what changed?  Tree     controls
-                                └ record ─▶ report ─▶ agent                   Act      one action
-user ──terminal──▶ main ─▶ cli ─▶ settings                                    Picture  one picture
+                                └ record ─▶ report ─▶ agent                   Menu     closed menus
+user ──terminal──▶ main ─▶ cli ─▶ settings                                    Act      one action
+                                                                              Picture  one picture
 ```
 
 | Module | Its one job |
@@ -41,7 +42,11 @@ nothing: only a value that changed to the wanted one confirms, and a box whose l
 
 1. **UI Automation**, with its habit of giving the focus switched off (`AutoSetFocus = 0`).
 2. **A notice to a classic control**: the one a press or a choice sends to its program. Buttons take this way first,
-   because a UI Automation call lasts as long as the dialog it opens and blocks reading the program until then.
+   because a UI Automation call lasts as long as the dialog it opens and blocks reading the program until then. So do
+   text fields, tabs and lists: UI Automation changes what they show, but the program does not learn of it. Notepad
+   would close without asking to save, and a dialog would keep showing the page of the tab before.
+   An entry of a classic menu is chosen by its notice too, so the menu never opens. Its state is asked for first, as
+   when it opens.
 3. **A plain key to a classic control**, without a click before it.
 4. Otherwise refused. Posted clicks, setting the focus and Ctrl as a plain key are not in the code, and a test keeps them
    out: they activate the window or type stray letters. `docs/probe` has the measurements.

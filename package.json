@@ -11,7 +11,8 @@
     "check": "biome check && npm run build",
     "format": "biome format --write",
     "test": "npm run build && node --test --test-timeout=30000 \"test/*.test.mjs\"",
-    "test:native": "npm run build && node scripts/test-native.mjs"
+    "test:native": "npm run build && node scripts/test-native.mjs",
+    "test:everyday": "npm run build && node scripts/test-native.mjs everyday"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",

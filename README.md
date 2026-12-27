@@ -76,15 +76,36 @@ themselves logged; no report claimed more than they did. Times are medians for t
 All windows were covered completely. Minimised, WinForms and WPF do the same, without pictures. Electron does the same too,
 but most of it is not confirmed, and changing a box a second time is refused because its state cannot be seen.
 
+Programs that come with Windows 11 26300, on the same invisible desktop, 10 tries each. A try counts when something else
+in the program, or a file on the disk, shows it. No report claimed more than that.
+
+| Program | Look | Used 10/10, with the median for a step |
+|---|---|---|
+| Notepad, the classic one | 0.02 s | set the text 0.05 s, menu Save 0.24 s, other menu entries 0.14 s, a dialog from a menu 0.26 s, scroll |
+| Open dialog (the Explorer's file view) | 0.10 s | select a file 0.20 s, open a file by its name 0.33 s |
+| Character Map | 0.03 s | box 0.09 s, combo 0.08 s, field 0.07 s, button 0.23 s; not its grid of characters |
+| IExpress wizard | 0.04 s | radio 0.08 s, Next and Back 0.20 s |
+| Region settings | 0.04 s | combo 0.09 s, tab 0.08 s; nothing was applied |
+| System Information | 0.11 s | field 0.21 s, tree 0.17 s and 0.28 s, keys 0.46 s, scroll 0.41 s |
+
+Only the scrolling and the combo in Character Map were judged by reading the element itself. `npm run test:everyday --
+notepad` repeats a row; the other names are files, charmap, iexpress, region and msinfo32.
+
 An Electron window that was out of sight since it started describes nothing until it has been in sight once.
 
 ## Limits
 
 - No shortcuts, dragging, right click, hover or typing at the caret: they need the foreground.
-- Programs that draw everything themselves describe no controls; a picture is all there is.
+- Programs that draw everything themselves describe no controls; a picture is all there is. The same goes for single
+  controls, such as the grid in Character Map.
+- Menus work without opening them only in classic windows. In WinForms' newer menus, WPF and Electron only the user can.
+- A list with some hundred rows takes about 2 s to read, and each step reads it twice.
+- Programs that ask for administrator rights stay closed, such as the ODBC settings, Registry Editor and Computer
+  Management.
 - "Irreversible" is a guess from names. A harmless name can hide anything.
 - An update can move a program to a new path; then you allow it again.
-- Not tried yet: Office, WinUI, real everyday programs, several screens, other display scaling.
+- Not tried yet: Office, Store apps and WinUI, the Explorer's own window, the old Media Player (it was never set up on
+  the test computer), several screens, other display scaling, minimised everyday programs.
 
 `npm test` runs everywhere, without a window. `npm run test:native` needs Windows and shows nothing on your screen; set
 `DESKHAND_ELECTRON` to an electron.exe for its Electron part. [ARCHITECTURE.md](ARCHITECTURE.md) says how it is built.
