@@ -18,6 +18,7 @@ function people(options = {}) {
   ];
   const book = desk(parts, options);
   const { helper, session } = book;
+  helper.windows[0].title = "My book - Notes";
   const nodes = () => helper.trees.a1;
   helper.onAct = ({ node: n, do: verb, value }) => {
     const target = Object.values(helper.trees)
@@ -41,7 +42,7 @@ function people(options = {}) {
   const tool = async (args) => callTool(session, "computer_routine", args);
   /** The same program after it was started again: other handles, other element numbers. */
   const restart = (change = (parts) => parts) => {
-    helper.windows = [win({ pid: 77, started: "900", title: "Another book" })];
+    helper.windows = [win({ pid: 77, started: "900", title: "Another book - Notes" })];
     helper.trees = { a1: change([{ ...helper.trees.a1[0], name: "Another book" }, ...parts].map((part) => ({ ...part, n: part.n + 5000 }))) };
     helper.sent = [];
   };
@@ -187,7 +188,7 @@ test("only what was confirmed can be saved, and wrong arguments are said", async
   assert.equal(readdirSync(book.folder).length, 2);
 });
 
-test("a dialog is found again by having opened, whatever it is called", async () => {
+test("a dialog is found again by its title, and another one that comes instead is not answered", async () => {
   const book = people();
   await book.act("Options...", { do: "press" });
   const dialog = (await book.hand.windows()).find(({ info }) => info.id === "b2");
@@ -197,7 +198,19 @@ test("a dialog is found again by having opened, whatever it is called", async ()
   book.restart();
   assert.match((await book.tool({ do: "run", name: "options" })).text, /done, 2 steps[\s\S]*opened w\d+ "Options"/);
 
-  book.helper.windows.push(win({ id: "c3", pid: 77, started: "900", title: "Third book" }));
+  const { onAct } = book.helper;
+  book.helper.onAct = (request) => {
+    const result = onAct(request);
+    if (book.helper.windows[1]) book.helper.windows[1].title = "Something went wrong";
+    return result;
+  };
+  const other = await book.tool({ do: "run", name: "options" });
+  assert.match(other.text, /stopped at step 2 of 2[\s\S]*No window like "Options" is open. There is "Something went wrong" instead/);
+  assert.equal(book.helper.windows.length, 2, "its OK was not pressed");
+  book.helper.windows.pop();
+  book.helper.onAct = onAct;
+
+  book.helper.windows.push(win({ id: "c3", pid: 77, started: "900", title: "Third book - Notes" }));
   book.helper.trees.c3 = structuredClone(book.helper.trees.a1);
   assert.match((await book.tool({ do: "run", name: "options" })).text, /several windows. Name one in `window`/);
   const ref = (await book.hand.windows())[0].ref;

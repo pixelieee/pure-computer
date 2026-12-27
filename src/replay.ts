@@ -48,6 +48,12 @@ class Stopped extends Error {
   }
 }
 
+/** Whether only the document differs, as in `a.txt - Notepad` and `*b.txt - Notepad`. */
+function sameKind(one: string, other: string): boolean {
+  const [a, b] = [one, other].map((title) => title.split(/ [-–—] /));
+  return a!.length > 1 && b!.length > 1 && a!.at(-1) === b!.at(-1);
+}
+
 /** Runs the plan once. Every end is a result; only faults of deskhand itself are thrown. */
 export async function replay(context: ReplayContext, plan: Plan, options: ReplayOptions): Promise<Replay> {
   const start = Date.now();
@@ -194,9 +200,14 @@ class Player {
     const free = open.filter((info) => ![...this.#bound.values()].some((other) => sameWindow(info, other)));
     const titled = free.filter((info) => info.title === title);
     if (titled.length === 1) return titled[0]!;
-    // Another title, such as that of another document: then it must be the only one that it can be.
-    const others = first ? free : free.filter((info) => !this.#atStart.some((old) => sameWindow(info, old)));
+    // Another document in the same kind of window. Any other title may be a question that nobody expected, and its OK
+    // must not be taken for the one of the plan.
+    const candidates = first ? free : free.filter((info) => !this.#atStart.some((old) => sameWindow(info, old)));
+    const others = candidates.filter((info) => sameKind(info.title, title));
     if (others.length === 1 && !titled.length) return others[0]!;
-    return first ? "The program has several windows. Name one in `window`." : `No window like ${quote(title)} has opened.`;
+    if (first && free.length > 1) return "The program has several windows. Name one in `window`.";
+    const instead = candidates.length ? ` There is ${candidates.map((info) => quote(info.title)).join(", ")} instead.` : "";
+    const next = first ? " If that is the right one, name it in `window`." : "";
+    return `No window like ${quote(title)} is open.${instead}${next}`;
   }
 }
