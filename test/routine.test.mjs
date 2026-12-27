@@ -244,6 +244,14 @@ test("a change that a run does not confirm is dropped, and the version before is
   assert.match((await run("D")).text, /did not confirm version 2, so the one before is back/);
   add.name = "Add";
   assert.match((await book.tool({ do: "show", name: "add-person" })).text, /version 1/);
+
+  // The change was not at fault that time, so it gets a second chance, but no third.
+  await run("E");
+  assert.match((await run("F")).text, /The next run tries:/);
+  add.name = "Insert";
+  assert.match((await run("G")).text, /did not confirm version 2/);
+  add.name = "Add";
+  for (const who of ["H", "I", "J"]) assert.doesNotMatch((await run(who)).text, /The next run tries:/);
 });
 
 test("an id that is new at every start is forgotten; scrolling that is not needed is left out", async () => {

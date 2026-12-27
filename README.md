@@ -152,8 +152,10 @@ keyboard. Then repeated with other values in programs that were started anew:
 | The same, another dialog of Notepad in the way | stopped at step 1 | no file changed |
 | IExpress: four pages of its wizard | 5/5 | the page it ends on |
 | Test windows in WinForms, WPF and Electron | 2/2 each | the window's own log |
-| WinForms, WPF: the button has another name | stopped at that step | nothing was pressed |
+| WinForms, WPF: the button has another name | stopped at that step; done after `mend` | nothing was pressed; then the log |
 | WinForms: a dialog opens in the middle | stopped at the next step | nothing behind it was touched |
+
+With use the lessons in the test windows went from 12 to 9 looks in WinForms, 11 to 7 in WPF and 6 to 5 in Electron.
 
 An Electron window that was out of sight since it started describes nothing until it has been in sight once.
 

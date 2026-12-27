@@ -89,7 +89,7 @@ export interface Routine {
   trial?: Version;
   /** Older versions, the newest last. */
   before: Version[];
-  /** Keys of changes that did not hold, or that were taken back. */
+  /** Keys of changes that did not hold or were taken back, one entry for each time. */
   refuted: string[];
   runs: Run[];
 }

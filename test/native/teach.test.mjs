@@ -153,6 +153,43 @@ for (const kind of kinds) {
       });
     });
 
+    test("gets shorter with use, is mended by doing a step once by hand, and can go back", async (t) => {
+      const values = { "text-field": "Grace" };
+      const run = (relabelled, then = () => {}) =>
+        withWindow(kind, async (window, routines) => {
+          if (relabelled) await window.order("relabel");
+          const { replay } = await routines.run(kind, { values, irreversible: [] });
+          await then(routines, replay);
+          return { ...replay, pressed: await window.logged(/^click/) };
+        });
+      const runs = [];
+      for (let i = 0; i < 5; i++) runs.push(await run(false));
+      assert.ok(runs.every(({ stop, pressed }) => !stop && pressed));
+      t.diagnostic(`looks ${runs.map(({ looks }) => looks).join(", ")}; ms ${runs.map(({ ms }) => ms).join(", ")}`);
+      assert.ok(runs[4].looks < runs[0].looks, "it looks less often");
+      if (kind === "electron") return;
+
+      const files = new RoutineFiles(folder);
+      const learned = files.read(kind).current.number;
+      const last = steps.length;
+      const stopped = await run(true, async (routines, replay) => {
+        const { hand } = routines;
+        const { ref } = (await hand.windows()).find(({ info }) => info.pid && info.title.startsWith("deskhand-test"));
+        const { view } = await hand.look(ref, { find: "Bitte klicken" });
+        assert.equal(replay.stop?.step, last);
+        const [record] = await hand.act([{ do: "press", element: view.lines[0].split(" ")[0] }]);
+        routines.mend(kind, last, record.number);
+      });
+      assert.equal(stopped.stop.why, "not_found");
+      const mended = await run(true);
+      assert.ok(!mended.stop && mended.pressed, JSON.stringify(mended.stop));
+      assert.ok(files.read(kind).current.number > learned, "the mended version is kept, because a run confirmed it");
+      new Routines(undefined, files).restore(kind);
+      assert.equal(files.read(kind).current.number, learned);
+      const back = await run(false);
+      assert.ok(!back.stop && back.pressed, JSON.stringify(back.stop));
+    });
+
     test("never records a password, and stops for the user there", async () => {
       await withWindow(kind, async (window, routines) => {
         const lines = await teach(window, routines, `${kind}-secret`, program, [secret, acts.at(-1)]);

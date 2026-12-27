@@ -5,6 +5,8 @@ import { type ActStep, type Change, NotRoutine, type Plan, type Routine, type Ru
 
 /** So many runs in a row must agree before something is changed. */
 const RUNS = 2;
+/** A run can stop for reasons of its own, so one failure does not rule a change out. */
+const FAILURES = 2;
 const KEPT_VERSIONS = 5;
 const KEPT_RUNS = 10;
 
@@ -48,7 +50,9 @@ const RULES: readonly Rule[] = [
   },
 ];
 
-/** The next version, when the last runs agree on something that was not refuted before. */
+const ruledOut = (routine: Routine, key: string) => routine.refuted.filter((other) => other === key).length >= FAILURES;
+
+/** The next version, when the last runs agree on something that is not ruled out. */
 function improved(routine: Routine): Version | undefined {
   const runs = routine.runs.slice(-RUNS);
   if (runs.length < RUNS || !runs.every((run) => run.done)) return undefined;
@@ -59,7 +63,7 @@ function improved(routine: Routine): Version | undefined {
     const seen = runs.map((run) => run.steps.find((other) => other.step === i));
     for (const rule of RULES) {
       const key = `${rule.key}:${i + 1}`;
-      if (routine.refuted.includes(key) || !rule.applies(step) || !seen.every((run) => run && rule.shows(run))) continue;
+      if (ruledOut(routine, key) || !rule.applies(step) || !seen.every((run) => run && rule.shows(run))) continue;
       rule.change(step);
       changes.push({ key, text: `step ${i + 1}: ${rule.text}` });
     }
@@ -117,7 +121,8 @@ export function overwrite(routine: Routine, plan: Plan, text: string): void {
 export function restore(routine: Routine): Version {
   const version = routine.before.pop();
   if (!version) throw new NotRoutine("There is no older version of this routine.");
-  routine.refuted.push(...[routine.current, routine.trial].flatMap((undone) => undone?.changes.map((change) => change.key) ?? []));
+  const undone = [routine.current, routine.trial].flatMap((later) => later?.changes.map((change) => change.key) ?? []);
+  for (let i = 0; i < FAILURES; i++) routine.refuted.push(...undone);
   routine.current = version;
   delete routine.trial;
   routine.runs = [];

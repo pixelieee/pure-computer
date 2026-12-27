@@ -102,9 +102,9 @@ judged again. A password field becomes a step for the user, where the run stops.
 **Improvement.** Each run notes for each step whether the id was still right, whether anything but the element changed,
 and whether a scroll was needed. When two runs in a row agree, a new version leaves out the look after a step, the
 scroll, or the id. The next run tries it. Only a run that gets to the end keeps it; otherwise the version before is back
-at once and that change is not tried again. A step that no longer finds its element is mended with an action that was done
-by hand. Five older versions stay, and `restore` goes back one. No model takes part, and no step that changes a program is
-ever left out.
+at once. That run may have stopped for another reason, so the change is tried once more, but not a third time. A step
+that no longer finds its element is mended with an action that was done by hand. Five older versions stay, and `restore`
+goes back one. No model takes part, and no step that changes a program is ever left out.
 
 | | deskhand | Freefall (its public protocol, December 2026) | webhand |
 |---|---|---|---|
