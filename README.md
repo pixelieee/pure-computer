@@ -183,3 +183,7 @@ An Electron window that was out of sight since it started describes nothing unti
 
 `npm test` runs everywhere, without a window. `npm run test:native` needs Windows and shows nothing on your screen; set
 `DESKHAND_ELECTRON` to an electron.exe for its Electron part. [ARCHITECTURE.md](ARCHITECTURE.md) says how it is built.
+
+## License
+
+[MIT](LICENSE).

@@ -1,6 +1,7 @@
 {
   "name": "deskhand",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "A hand on the desktop for local agents: background actions on Windows programs, each with an honest report.",
   "private": true,
   "type": "module",
