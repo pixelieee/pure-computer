@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!docs", "!helper", "!test/native/electron-app", "!**/*.md", "!package-lock.json", "!package.json"]
+    "includes": ["**", "!**/dist", "!docs", "!helper", "!test/native/electron-app", "!**/*.md", "!**/package-lock.json", "!**/package.json"]
   },
   "formatter": {
     "enabled": true,

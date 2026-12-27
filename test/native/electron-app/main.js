@@ -21,6 +21,7 @@ async function user(win, id, text) {
 }
 const write = (n, d) => fs.appendFileSync(log, Date.now() + "|" + n + "|" + String(d).replace(/[\r\n|]+/g, "~") + "\n");
 ipcMain.on("log", (_e, n, d) => write(n, d));
+const empty = process.argv.includes("--empty");
 app.whenReady().then(() => {
   const win = new BrowserWindow({
     x,
@@ -35,11 +36,16 @@ app.whenReady().then(() => {
   });
   win.on("focus", () => write("winfocus", 1));
   win.on("blur", () => write("winblur", 1));
-  win.loadFile(path.join(__dirname, "index.html"));
-  win.once("ready-to-show", () => {
+  const load = () => win.loadFile(path.join(__dirname, "index.html"));
+  const ready = () => {
     win.showInactive();
     write("ready", process.pid);
-  });
+  };
+  if (empty) ready();
+  else {
+    load();
+    win.once("ready-to-show", ready);
+  }
   let last = "";
   setInterval(() => {
     let c;
@@ -53,6 +59,7 @@ app.whenReady().then(() => {
     const [n, who, id, text = ""] = c.slice(0, -1).split(" ");
     if (who === "user" && id === "hurry") return void Promise.all([user(win, "field", text), user(win, "btn", "")]).then(() => write("ack", n));
     if (who === "user") return void user(win, id, text).then(() => write("ack", n));
+    if (who === "load") return void load().then(() => write("ack", n));
     win.webContents.send("cmd", c.slice(0, -1));
   }, 15);
 });

@@ -29,7 +29,13 @@ let failed = false;
 for (const file of kind ? [`${kind}.mjs`] : ["native.test.mjs", "teach.test.mjs", "library.test.mjs", "pictures.test.mjs"]) {
   const run = spawnSync(
     join(out, "desk.exe"),
-    [kind === "speed" || kind === "hurry" ? "900" : "300", process.execPath, join(source, file), ...rest],
+    [
+      kind === "speed" || kind === "hurry" ? "900" : "300",
+      process.execPath,
+      ...(file.endsWith(".test.mjs") ? ["--test-reporter=spec"] : []),
+      join(source, file),
+      ...rest,
+    ],
     {
       stdio: ["ignore", "inherit", "inherit"],
       windowsHide: true,

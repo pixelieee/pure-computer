@@ -199,14 +199,13 @@ describe("on real windows", { concurrency: kinds.length }, () => {
       });
 
       if (kind === "electron") {
-        test("a window that was out of sight since it started is said to be undescribed", async () => {
-          const other = new TestWindow(kind, kinds.length);
+        test("a window that has not described its content yet is said to be undescribed", async () => {
+          const other = new TestWindow(kind, kinds.indexOf(kind), true); // Further to the right a small screen ends.
           try {
             await other.logged(/^ready/, 0, 15_000);
-            other.place("min");
             const entry = (await hand.windows()).find(({ info }) => info.pid === other.child.pid);
             assert.equal((await hand.look(entry.ref)).undescribed, true);
-            other.place("top");
+            await other.order("load");
             let look;
             for (let i = 0; i < 20 && look?.undescribed !== false; i++) look = await hand.look(entry.ref);
             assert.equal(look.undescribed, false);

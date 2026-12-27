@@ -1,0 +1,1 @@
+{ "name": "electron-for-the-native-tests", "private": true, "devDependencies": { "electron": "45.8.2" } }

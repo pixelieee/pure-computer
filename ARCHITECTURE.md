@@ -189,6 +189,26 @@ A report of a run says of a step that it is *done*, *not needed*, or where the r
 Names, titles and values are quoted, or stand between marks with a random id. They never decide a permission, except to
 take one away.
 
+## Where the tests run
+
+`npm test` needs no window and runs anywhere. The native tests use windows of our own on a desktop that nobody sees
+(`test/native/desk.cs`), so they can run on a computer while somebody works at it.
+
+Every pull request runs all of them on GitHub's `windows-latest`. Looked up there by a run, in December 2026:
+
+| | |
+|---|---|
+| System | Windows Server 2025, build 26100 |
+| Desktop | one that can be used: the session at the console, `WinSta0\Default`, with the input, and Explorer |
+| Screen | one, 1024x768 at 100 %; sizes up to 1920x1080, and there a scaling up to 175 % |
+| `SendInput`, `SetForegroundWindow` | work |
+| Windows.Graphics.Capture | works |
+| Rights | everything runs as an administrator |
+
+pure-computer refuses programs with administrator rights, there too. So `desk` gives these rights up for what it starts:
+a restricted token, medium integrity, and a default access list with the user in it. Without that list the command
+cannot open the console and the desktop that are made for it, and ends with 0xC0000142.
+
 ## Later, on purpose not here
 
 - **Foreground for short steps** (shortcuts, dragging, rich text), with the user's consent for each use. It is not built

@@ -30,15 +30,18 @@ export function assertTestDesktop() {
 
 export class TestWindow {
   #orders = 0;
-  /** `column` keeps the windows of tests that run side by side from covering each other. */
-  constructor(kind, column = 0) {
+  /**
+   * `column` keeps the windows of tests that run side by side from covering each other. `empty`, for Electron only: the
+   * window has no page until it is ordered to `load` it.
+   */
+  constructor(kind, column = 0, empty = false) {
     this.kind = kind;
     this.dir = mkdtempSync(join(tmpdir(), "pure-computer-test-"));
     mkdirSync(this.dir, { recursive: true });
     const box = `${20 + column * 480},100,460,640`;
     const [file, args] =
       kind === "electron"
-        ? [electron, [join(import.meta.dirname, "electron-app"), `--out=${this.dir}`, `--box=${box}`]]
+        ? [electron, [join(import.meta.dirname, "electron-app"), `--out=${this.dir}`, `--box=${box}`, ...(empty ? ["--empty"] : [])]]
         : [targets, [kind, this.dir, box]];
     this.child = spawn(file, args, { stdio: "ignore", windowsHide: false });
   }
