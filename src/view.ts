@@ -131,7 +131,7 @@ export function changes(before: Tree, after: Tree, ref: (node: TreeNode) => stri
   return lines.length > MAX_CHANGES ? [...lines.slice(0, MAX_CHANGES), `… ${lines.length - MAX_CHANGES} more changes`] : lines;
 }
 
-/** The names of the elements around a node, outermost first. */
+/** The names of the elements around a node, outermost first, without the window's title. */
 export function pathOf(nodes: readonly TreeNode[], node: TreeNode): string[] {
   const path: string[] = [];
   let depth = node.depth;
@@ -139,7 +139,7 @@ export function pathOf(nodes: readonly TreeNode[], node: TreeNode): string[] {
     const other = nodes[i]!;
     if (other.depth >= depth) continue;
     depth = other.depth;
-    if (other.name) path.unshift(other.name);
+    if (other.name && other.depth > 0) path.unshift(other.name);
   }
   return path;
 }

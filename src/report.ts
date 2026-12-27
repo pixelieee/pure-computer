@@ -34,7 +34,7 @@ const INSTEAD: Record<Refusal, string> = {
 };
 
 const mentions = (word: string, list: readonly WindowMention[]) =>
-  list.length ? [`${word}: ${list.map((item) => `${item.window} ${quote(item.title)}`).join(", ")}`] : [];
+  list.length ? [`${word}: ${list.map((item) => `${item.ref} ${quote(item.title)}`).join(", ")}`] : [];
 
 /** The report of one action. */
 export function actionReport(record: ActionRecord): string {

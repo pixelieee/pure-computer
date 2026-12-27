@@ -5,6 +5,8 @@ import { type Helper, HelperError, type Picture, type WindowInfo } from "./proto
 import { judge, type Permissions, type Verdict } from "./programs.js";
 import { type ActionRecord, Records, type Step } from "./record.js";
 import { Refs } from "./refs.js";
+import { type Replay, type ReplayOptions, replay } from "./replay.js";
+import type { Plan } from "./routine.js";
 import { type View, type ViewOptions, view } from "./view.js";
 
 /** A window as the agent may know it. */
@@ -36,6 +38,8 @@ export interface HandOptions {
   permissions(): Permissions;
   /** How long to wait for an effect, in ms. */
   settle?: number;
+  /** How long a routine waits for a window or an element to appear, in ms. */
+  patience?: number;
 }
 
 export class Hand {
@@ -43,10 +47,12 @@ export class Hand {
   readonly #refs = new Refs();
   readonly #context: ActContext;
   readonly #helper: Helper;
+  readonly #patience: number;
   #last: Promise<unknown> = Promise.resolve();
 
   constructor(options: HandOptions) {
     this.#helper = options.helper;
+    this.#patience = options.patience ?? 3000;
     this.#context = { helper: options.helper, refs: this.#refs, permissions: options.permissions, unsure: new Set(), settle: options.settle ?? 500 };
   }
 
@@ -98,6 +104,12 @@ export class Hand {
       }
       return done;
     });
+  }
+
+  /** Repeats a plan. What it does goes into the records like any other action. */
+  replay(plan: Plan, options: ReplayOptions, signal?: AbortSignal): Promise<Replay> {
+    const context = { ...this.#context, signal, patience: this.#patience, keep: this.records.add.bind(this.records) };
+    return this.#inOrder(() => replay(context, plan, options));
   }
 
   close(): void {

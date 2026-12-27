@@ -50,8 +50,10 @@ export interface ElementRecord {
   name: string;
   /** The program's own name for the control, when it has one. */
   id?: string;
-  /** Names of the elements around it, outermost first. */
+  /** Names of the elements around it, outermost first, without the window's title. */
   path: string[];
+  /** Which one it is among the elements with its role and name, from 1, and how many there are. */
+  place: { nth: number; of: number };
 }
 
 /** One action, done or refused. */
@@ -61,8 +63,8 @@ export interface ActionRecord {
   /** When it was asked for, ISO 8601. */
   at: string;
   asked: Step;
-  /** The program's path and the window's title; absent when the element was unknown. */
-  window?: { program: string; title: string };
+  /** The window's ref and title and the program's path; absent when the element was unknown. */
+  window?: WindowMention & { program: string };
   element?: ElementRecord;
   /** How it was sent: `accessibility`, `control message`, or `none`. */
   method: string;
@@ -79,7 +81,7 @@ export interface ActionRecord {
 
 /** A window by its ref and title. */
 export interface WindowMention {
-  window: string;
+  ref: string;
   title: string;
 }
 

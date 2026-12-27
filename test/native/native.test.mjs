@@ -165,7 +165,7 @@ describe("on real windows", { concurrency: kinds.length }, () => {
       test("never reads or fills a password field", async () => {
         window.place("bottom");
         const from = window.log().length;
-        const answer = await callTool(hand, "computer_look", { window: ref, all: true });
+        const answer = await callTool({ hand }, "computer_look", { window: ref, all: true });
         assert.match(answer.text, /field "Password" \(password, never read or filled\)/);
         assert.doesNotMatch(answer.text, /hunter2/);
         const { records } = hand;
@@ -268,7 +268,7 @@ describe("on real windows", { concurrency: kinds.length }, () => {
           assert.equal(opened.outcome, "confirmed");
           assert.equal(opened.effects.opened[0]?.title, "Really remove it?");
           table.push([kind, "covered", "press that opens a dialog", "1/1", "confirmed 1", opened.ms]);
-          const dialog = opened.effects.opened[0].window;
+          const dialog = opened.effects.opened[0].ref;
           const ok = (await hand.look(dialog, { find: "OK" })).view.lines[0].split(" ")[0];
           const [answer] = await hand.act([{ do: "press", element: ok }]);
           assert.equal(answer.refusal, "irreversible");

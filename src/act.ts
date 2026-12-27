@@ -1,8 +1,9 @@
 // One action from request to record: check everything, send once, look at what came of it. Whatever fails before the
 // helper sends is `refused`; whatever fails after it is `not_confirmed`, never a guess in either direction.
 import { type ActRequest, type Ability, type Helper, HelperError, type Tree, type TreeNode, type WindowInfo } from "./protocol.js";
+import { alike } from "./find.js";
 import { judge, type Permissions, SETTINGS_FILE } from "./programs.js";
-import type { ActionRecord, Effects, Evidence, Outcome, Refusal, Step, Verb } from "./record.js";
+import type { ActionRecord, Effects, ElementRecord, Evidence, Outcome, Refusal, Step, Verb } from "./record.js";
 import { type ElementRef, type Refs, sameWindow } from "./refs.js";
 import { risk } from "./risk.js";
 import { changes, closest, pathOf, quote } from "./view.js";
@@ -19,6 +20,19 @@ export interface ActContext {
 }
 
 type Draft = Omit<ActionRecord, "number">;
+
+/** The windows and the controls of one of them, read together. */
+export interface Reading {
+  windows: WindowInfo[];
+  tree: Tree;
+}
+
+export interface ActOptions {
+  /** A reading from right before; without it the window is read first. */
+  before?: Reading;
+  /** Does not read the window again when the effect was read back from the element. */
+  noLookAfter?: boolean;
+}
 
 /** Ends an action before anything was sent. */
 class Refused extends Error {
@@ -66,7 +80,7 @@ export const showsSettings = (tree: Tree): boolean =>
   tree.nodes.some((node) => `${node.name}\n${node.value ?? ""}`.toLowerCase().includes(SETTINGS_FILE));
 
 /** Does one step. Never throws: every end is a record. */
-export async function act(context: ActContext, step: Step): Promise<Draft> {
+export async function act(context: ActContext, step: Step, options: ActOptions = {}): Promise<Draft> {
   const start = Date.now();
   const draft: Draft = {
     at: new Date(start).toISOString(),
@@ -78,7 +92,7 @@ export async function act(context: ActContext, step: Step): Promise<Draft> {
     ms: 0,
   };
   try {
-    await run(context, step, draft);
+    await run(context, step, draft, options);
   } catch (error) {
     if (!(error instanceof Refused) && !(error instanceof HelperError)) throw error;
     draft.outcome = "refused";
@@ -91,18 +105,18 @@ export async function act(context: ActContext, step: Step): Promise<Draft> {
   return draft;
 }
 
-async function run(context: ActContext, step: Step, draft: Draft): Promise<void> {
+async function run(context: ActContext, step: Step, draft: Draft, options: ActOptions): Promise<void> {
   const { helper, refs } = context;
   const target = refs.find(step.element);
   if (!target) throw new Refused("stale", `No element was ever called ${step.element}.`);
-  const windows = await helper.request("windows", {});
+  const windows = options.before?.windows ?? (await helper.request("windows", {}));
   const window = windows.find((info) => sameWindow(info, target.window));
   if (!window) throw new Refused("stale", "Its window is closed.");
   if (target.generation !== helper.generation) throw new Refused("stale", "The helper was started anew since that look.");
   const verdict = judge(window, context.permissions());
   if (verdict.level !== "act") throw new Refused("not_allowed", `Not allowed in this program: ${verdict.why}.`);
 
-  const before = await helper.request("tree", { window: target.window });
+  const before = options.before?.tree ?? (await helper.request("tree", { window: target.window }));
   const node = check(context, step, target, window, before, draft);
   const request = toRequest(step, target, node, context.settle);
   if (context.signal?.aborted) throw new Refused("cancelled", "The call was cancelled.");
@@ -126,9 +140,17 @@ async function run(context: ActContext, step: Step, draft: Draft): Promise<void>
     draft.outcome = "not_confirmed";
     draft.note = error.message;
   }
-  if (draft.evidence !== "already_so") await observe(context, window, before, windows, draft);
+  if (draft.evidence !== "already_so" && !(options.noLookAfter && draft.evidence === "read_back"))
+    await observe(context, window, before, windows, draft);
   if (ABILITY[step.do] === "check") context.unsure[draft.outcome === "confirmed" ? "delete" : "add"](step.element);
   if (draft.outcome === "not_confirmed") draft.note = [draft.note, doubt(step, window, draft)].filter(Boolean).join(" ");
+}
+
+/** What is kept about an element, so that it can be found again. */
+export function elementRecord(tree: Tree, node: TreeNode, ref: string): ElementRecord {
+  const same = alike(tree.nodes, node.role, node.name);
+  const place = { nth: same.indexOf(node) + 1, of: same.length };
+  return { ref, role: node.role, name: node.name, id: node.id, path: pathOf(tree.nodes, node), place };
 }
 
 function settleOutcome(draft: Draft, outcome: Outcome, evidence: Evidence): void {
@@ -139,10 +161,10 @@ function settleOutcome(draft: Draft, outcome: Outcome, evidence: Evidence): void
 /** Everything that can be known before sending. Fills in the record's window and element; throws `Refused`. */
 function check(context: ActContext, step: Step, target: ElementRef, window: WindowInfo, tree: Tree, draft: Draft): TreeNode {
   if (showsSettings(tree)) throw new Refused("not_allowed", "The window shows deskhand's own settings.");
-  draft.window = { program: window.program, title: window.title };
+  draft.window = { ref: context.refs.window(window), title: window.title, program: window.program };
   const node = tree.nodes.find((candidate) => candidate.n === target.node);
   if (!node) throw new Refused("stale", "The element is no longer in the window.");
-  draft.element = { ref: target.ref, role: node.role, name: node.name, id: node.id, path: pathOf(tree.nodes, node) };
+  draft.element = elementRecord(tree, node, target.ref);
   if (node.role !== target.role || node.name !== target.name)
     throw new Refused("stale", `The element changed since you saw it: it was ${target.role} ${quote(target.name)}.`);
   if (node.password) throw new Refused("password", "This is a password field.");
@@ -183,7 +205,7 @@ async function observe(context: ActContext, window: WindowInfo, before: Tree, wi
   const deadline = Date.now() + (draft.outcome === "confirmed" ? 0 : context.settle * patience);
   const seen = async (): Promise<Pick<Effects, "changes" | "opened" | "closed">> => {
     const now = await helper.request("windows", {});
-    const mention = (info: WindowInfo) => ({ window: refs.window(info), title: info.title });
+    const mention = (info: WindowInfo) => ({ ref: refs.window(info), title: info.title });
     const missing = (from: readonly WindowInfo[], others: readonly WindowInfo[]) =>
       from.filter((info) => info.pid === window.pid && !others.some((other) => sameWindow(info, other))).map(mention);
     const closed = missing(windows, now);
