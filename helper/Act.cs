@@ -25,7 +25,7 @@ static class Act {
     { "Enter", 13 }, { "Escape", 27 }, { "PageUp", 33 }, { "PageDown", 34 }, { "End", 35 }, { "Home", 36 }, { "Left", 37 }, { "Up", 38 }, { "Right", 39 }, { "Down", 40 }, { "Backspace", 8 }, { "Delete", 46 } };
 
   /// Frameworks put the name of the classic control into one of their own, such as WindowsForms10.COMBOBOX.app.0.
-  static bool IsClassic(IntPtr control, string name) {
+  public static bool IsClassic(IntPtr control, string name) {
     foreach (var part in Win.Class(control).Split('.')) if (part.StartsWith(name, StringComparison.OrdinalIgnoreCase)) return true;
     return false;
   }
@@ -109,6 +109,9 @@ static class Act {
         var toggle = Pattern<IUIAutomationTogglePattern>(e, 10015);
         Func<string> read = () => { var s = toggle.CurrentToggleState; return s == ToggleState.ToggleState_On ? "on" : s == ToggleState.ToggleState_Off ? "off" : "mixed"; };
         if (read() == value) return new Done { Method = "none", Before = value, After = value, Reached = true, Already = true };
+        var control = e.CurrentNativeWindowHandle;
+        // The message that such a box has for this. Accessibility would wait, as above, for a dialog that the box opens.
+        if (control != IntPtr.Zero && control != window && IsClassic(control, "Button")) return Change(() => PostMessage(control, 0xF5, IntPtr.Zero, IntPtr.Zero), read, now => now == value, settle, "control message");
         var done = Change(() => toggle.Toggle(), read, now => now == value, settle);
         // A box with three states can need a second step. Only after the first one was seen: a blind second step could undo it.
         if (!done.Reached && done.After != done.Before) { var second = Change(() => toggle.Toggle(), read, now => now == value, settle); second.Before = done.Before; return second; }
