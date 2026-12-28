@@ -4,8 +4,8 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { LEVELS, type Level, type Permissions, programKey, SETTINGS_FILE } from "./programs.js";
 
-/** The folder for everything that deskhand keeps. `DESKHAND_HOME` moves it; tests use that. */
-const home = (env: NodeJS.ProcessEnv) => env.DESKHAND_HOME || join(homedir(), ".deskhand");
+/** The folder for everything that pure-computer keeps. `PURE_COMPUTER_HOME` moves it; tests use that. */
+const home = (env: NodeJS.ProcessEnv) => env.PURE_COMPUTER_HOME || join(homedir(), ".pure-computer");
 
 /** Where the list is kept. */
 export const settingsPath = (env: NodeJS.ProcessEnv = process.env): string => join(home(env), SETTINGS_FILE);

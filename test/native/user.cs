@@ -1,8 +1,9 @@
 // Plays the user in a classic program on the test desktop: posts the messages that a mouse and a keyboard would have
-// put into the program's queue. deskhand itself has nothing like it.
+// put into the program's queue. pure-computer itself has nothing like it.
 //   user.exe <pid> click <control> [x,y]     a control by its text, or by its class and number such as Edit:0
 //   user.exe <pid> type <control> <text>
 //   user.exe <pid> menu <letters>            Alt and a letter, then more letters
+// Several of them with the word `then` between them follow each other without a pause.
 using System; using System.Collections.Generic; using System.Linq; using System.Runtime.InteropServices; using System.Text; using System.Threading;
 static class User {
   delegate bool Each(IntPtr window, IntPtr data);
@@ -16,17 +17,20 @@ static class User {
   [DllImport("user32", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr window, StringBuilder text, int max);
   [DllImport("user32", CharSet = CharSet.Unicode, EntryPoint = "SendMessageW")] static extern IntPtr GetText(IntPtr window, int message, IntPtr max, StringBuilder text);
   [DllImport("user32", EntryPoint = "PostMessageW")] static extern bool Post(IntPtr window, int message, IntPtr w, IntPtr l);
-  [DllImport("user32")] static extern IntPtr GetThreadDesktop(int thread);
-  [DllImport("kernel32")] static extern int GetCurrentThreadId();
-  [DllImport("user32", CharSet = CharSet.Unicode)] static extern bool GetUserObjectInformation(IntPtr handle, int what, StringBuilder text, int size, out int need);
 
   static string Class(IntPtr w) { var s = new StringBuilder(256); GetClassName(w, s, 256); return s.ToString(); }
   static string Text(IntPtr w) { var s = new StringBuilder(512); GetText(w, 0xD, (IntPtr)512, s); return s.ToString().Replace("&", ""); }
 
-  static int Main(string[] a) {
-    int need; var desk = new StringBuilder(256);
-    GetUserObjectInformation(GetThreadDesktop(GetCurrentThreadId()), 2, desk, 512, out need);
-    if (desk.ToString() != "deskhand-test") { Console.WriteLine("not on the test desktop"); return 1; }
+  static int Main(string[] all) {
+    if (Place.Kind() == "not ours") { Console.WriteLine("not on the test desktop"); return 1; }
+    for (var rest = all.Skip(1); rest.Any(); rest = rest.SkipWhile(word => word != "then").Skip(1)) {
+      int failed = Act(new[] { all[0] }.Concat(rest.TakeWhile(word => word != "then")).ToArray());
+      if (failed != 0) return failed;
+    }
+    return 0;
+  }
+
+  static int Act(string[] a) {
     var windows = new List<IntPtr>();
     EnumWindows((w, x) => { int pid; GetWindowThreadProcessId(w, out pid); if (pid == int.Parse(a[0]) && IsWindowVisible(w) && IsWindowEnabled(w) && Text(w) != "") windows.Add(w); return true; }, IntPtr.Zero);
     if (windows.Count == 0) { Console.WriteLine("no window"); return 1; }

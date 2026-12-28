@@ -8,11 +8,11 @@ import { join } from "node:path";
 import { lesson } from "../../dist/lesson.js";
 import { RoutineFiles } from "../../dist/routine-file.js";
 import { Routines } from "../../dist/routines.js";
-import { callTool } from "../../dist/tools.js";
+import { callTool, TOOLS } from "../../dist/tools.js";
 import { ask } from "./windows.mjs";
 import { cleanUp, Driven, dist, folder, nap, notepad, system } from "./driven.mjs";
 
-const RUNS = Number(process.env.DESKHAND_REPEATS ?? 5);
+const RUNS = Number(process.env.PURE_COMPUTER_REPEATS ?? 5);
 const files = new RoutineFiles(join(folder, "routines"));
 let failed = false;
 const check = (what, good, more = "") => {
@@ -57,7 +57,7 @@ async function repeat(name, [path, ...args], parameters, { before = async () => 
     await driven.open();
     await before(driven);
     const session = { hand: driven.hand, routines: new Routines(driven.hand, files) };
-    const answer = await callTool(session, "computer_routine", { do: "run", name, parameters });
+    const answer = await callTool(TOOLS, session, "computer_routine", { do: "run", name, parameters });
     return { ...answer, worked: !answer.isError && (await worked(driven)) };
   } finally {
     await driven.close();

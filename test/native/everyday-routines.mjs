@@ -5,10 +5,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RoutineFiles } from "../../dist/routine-file.js";
 import { Routines } from "../../dist/routines.js";
-import { callTool } from "../../dist/tools.js";
+import { callTool, TOOLS } from "../../dist/tools.js";
 import { cleanUp, Driven, file, folder, notepad, system } from "./driven.mjs";
 
-const RUNS = Number(process.env.DESKHAND_REPEATS ?? 5);
+const RUNS = Number(process.env.PURE_COMPUTER_REPEATS ?? 5);
 const files = new RoutineFiles(join(folder, "routines"));
 
 const ROUTINES = {
@@ -76,7 +76,7 @@ for (const [name, routine] of Object.entries(ROUTINES)) {
     for (let i = 1; i <= RUNS; i++) {
       await session(async (driven, routines) => {
         const values = routine.values(i);
-        const { text, isError } = await callTool({ hand: driven.hand, routines }, "computer_routine", { do: "run", name, parameters: values });
+        const { text, isError } = await callTool(TOOLS, { hand: driven.hand, routines }, "computer_routine", { do: "run", name, parameters: values });
         const worked = !isError && (await routine.worked(driven, values));
         if (!worked) failed = true;
         const { runs, current } = files.read(name);

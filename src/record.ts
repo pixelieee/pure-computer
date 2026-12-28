@@ -28,19 +28,25 @@ export type Refusal =
   | "password"
   | "needs_foreground"
   | "irreversible"
+  | "denied"
   | "state_unknown"
   | "cancelled"
+  | "user_active"
   | "helper";
 
 /** One step as the agent asked for it. */
 export interface Step {
   do: Verb;
-  /** The element, as named by the last look: `e12`. */
+  /** The element, as named by the last look: `e12`. Or a point in a picture, `p2@120,45`: the control there is used, and
+   * the record names it. `press` there does what a click does: it also checks a box and selects an entry. */
   element: string;
   /** The text for `set`, the entry for `select` on a combo, the direction for `scroll`, the key for `key`. */
   value?: string;
-  /** The caller says that the user wants this although it may not be possible to undo it. */
+  /** The caller says that the user wants this although it may not be possible to undo it. Where a host asks the user, it
+   * does not count, and is set only after the user's yes. */
   irreversible?: boolean;
+  /** With the user's own mouse and keyboard, for what cannot be done in the background. They are asked before each one. */
+  foreground?: boolean;
 }
 
 /** The element an action was meant for, described so that it can be found again in another run. */
@@ -64,9 +70,9 @@ export interface ActionRecord {
   at: string;
   asked: Step;
   /** The window's ref and title and the program's path; absent when the element was unknown. */
-  window?: WindowMention & { program: string };
+  window?: WindowMention & { program: string; name?: string };
   element?: ElementRecord;
-  /** How it was sent: `accessibility`, `control message`, or `none`. */
+  /** How it was sent: `accessibility`, `control message`, `mouse`, `keyboard`, or `none`. */
   method: string;
   outcome: Outcome;
   evidence: Evidence;
@@ -77,6 +83,8 @@ export interface ActionRecord {
   after?: string;
   effects: Effects;
   ms: number;
+  /** What the user said about this step in a lesson. */
+  comment?: string;
 }
 
 /** A window by its ref and title. */
@@ -92,7 +100,7 @@ export interface Effects {
   /** Windows of the same program that appeared or went away. */
   opened: WindowMention[];
   closed: WindowMention[];
-  /** The program put itself in front. deskhand never asks for that. */
+  /** The program is in front now and was not before. pure-computer never asks for that in the background. */
   cameToFront: boolean;
 }
 

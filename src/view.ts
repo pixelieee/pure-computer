@@ -1,5 +1,5 @@
 // Turns the controls of a window into lines for the agent, and compares two readings of the same window.
-import type { Tree, TreeNode } from "./protocol.js";
+import type { Box, Tree, TreeNode } from "./protocol.js";
 
 const MAX_NAME = 200;
 const MAX_VALUE = 600;
@@ -35,18 +35,21 @@ export function describe(node: TreeNode): string {
   const state = [
     node.password && "password, never read or filled",
     node.disabled && "disabled",
-    node.richText && "rich text: only the user can type here",
+    node.richText && "rich text: not in the background",
     node.checked,
     node.selected && "selected",
     node.expanded !== undefined && !node.dropdown && (node.expanded ? "open" : "closed"),
-    node.dropdown && !node.can.includes("select") && !node.menu && "opens a list: only the user can",
+    node.dropdown && !node.can.includes("select") && !node.menu && "opens a list: not in the background",
   ].filter(Boolean);
   if (state.length) parts.push(`(${state.join(", ")})`);
   return parts.join(" ");
 }
 
-/** Whether an agent could name the element in an action. Being scrolled into view alone does not count. */
-const actionable = (node: TreeNode) => node.can.some((ability) => ability !== "show") || (node.offscreen === true && node.can.includes("show"));
+/** Whether an agent could name the element in an action, in the background or not. Being scrolled into view alone does not count. */
+const actionable = (node: TreeNode) =>
+  node.can.some((ability) => ability !== "show") ||
+  (node.offscreen === true && node.can.includes("show")) ||
+  ((node.richText || (node.dropdown && !node.menu)) === true && !node.disabled);
 
 /** The nodes worth a line, each with its depth among the others. */
 function* shown(nodes: readonly TreeNode[]): Generator<{ node: TreeNode; depth: number }> {
@@ -74,6 +77,10 @@ export interface ViewOptions {
   /** Also what is scrolled out of view. */
   all?: boolean;
   limit?: number;
+  /** Where a control is in the picture that goes with the lines; undefined when it is not in it. */
+  place?(box: Box): { x: number; y: number } | undefined;
+  /** Only what is in the picture. */
+  placed?: boolean;
 }
 
 export interface View {
@@ -91,12 +98,18 @@ export function view(tree: Tree, ref: (node: TreeNode) => string, options: ViewO
   const result: View = { lines: [], outOfView: 0, inMenus: 0, tooMany: 0 };
   for (const { node, depth } of shown(tree.nodes)) {
     const text = describe(node);
+    const at = node.box && options.place?.(node.box);
+    if (options.placed && !at) continue;
     if (find !== undefined && !text.toLowerCase().includes(find)) continue;
     if (node.inMenu && !options.all && find === undefined) result.inMenus++;
     // In a minimised window everything counts as out of view, so it says nothing there.
     else if (node.offscreen && !tree.minimised && !options.all && find === undefined) result.outOfView++;
     else if (result.lines.length >= (options.limit ?? 250)) result.tooMany++;
-    else result.lines.push(`${find === undefined ? "  ".repeat(Math.min(depth, 12)) : ""}${actionable(node) ? `${ref(node)} ` : ""}${text}`);
+    else {
+      const known = actionable(node);
+      const place = known && at ? ` @${at.x},${at.y}` : "";
+      result.lines.push(`${find === undefined ? "  ".repeat(Math.min(depth, 12)) : ""}${known ? `${ref(node)} ` : ""}${text}${place}`);
+    }
   }
   return result;
 }

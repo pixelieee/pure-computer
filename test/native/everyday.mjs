@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanUp, Driven, dist, file, folder, nap, notepad, system } from "./driven.mjs";
 
-const REPEATS = Number(process.env.DESKHAND_REPEATS ?? 10);
+const REPEATS = Number(process.env.PURE_COMPUTER_REPEATS ?? 10);
 
 /** Each action: the step for try `i`, where its element is, and what in the program shows that it worked. */
 const PROGRAMS = {

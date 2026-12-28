@@ -29,6 +29,9 @@ const plain = (text: string) =>
 
 const riskyWord = (text: string): string | undefined => ENGLISH.exec(plain(text))?.[0] ?? CHINESE.exec(plain(text))?.[0];
 
+/** Keys that only move, mark, close a menu or take a letter back. */
+const MOVES = /^(Shift\+)?(Up|Down|Left|Right|Home|End|PageUp|PageDown|Escape|Tab|Backspace)$/;
+
 /** A window with fewer controls than this is taken for a dialog, whose text tells what its OK means. */
 const DIALOG = 40;
 
@@ -36,7 +39,8 @@ const DIALOG = 40;
 export function risk(verb: Verb, value: string | undefined, node: TreeNode, title: string, nodes: readonly TreeNode[]): string | undefined {
   if (verb === "key") {
     if (value === "Enter") return "the Enter key can submit a form or send a message";
-    return value === "Delete" ? "the Delete key can delete what is selected" : undefined;
+    if (value === "Delete") return "the Delete key can delete what is selected";
+    return MOVES.test(value ?? "") ? undefined : `nobody can tell from its name what the key ${value} does here`;
   }
   if (verb !== "press") return undefined;
   const label = node.name.trim();

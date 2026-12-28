@@ -13,12 +13,12 @@ import { lesson } from "../../dist/lesson.js";
 import { programKey } from "../../dist/programs.js";
 import { RoutineFiles } from "../../dist/routine-file.js";
 import { Routines } from "../../dist/routines.js";
-import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
+import { assertTestDesktop, electron, hurry, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();
 const root = resolve(import.meta.dirname, "..", "..");
 const allowed = new Map(programs.map((path) => [programKey(path), "act"]));
-const folder = mkdtempSync(join(tmpdir(), "deskhand-teach-"));
+const folder = mkdtempSync(join(tmpdir(), "pure-computer-teach-"));
 after(() => rmSync(folder, { recursive: true, force: true }));
 const nap = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -70,7 +70,7 @@ const KINDS = {
 async function withWindow(kind, use) {
   const window = new TestWindow(kind);
   const hand = new Hand({
-    helper: new HelperProcess({ command: join(root, "dist", "helper", "deskhand-helper.exe") }),
+    helper: new HelperProcess({ command: join(root, "dist", "helper", "pure-computer-helper.exe") }),
     permissions: () => allowed,
     patience: 1500,
   });
@@ -93,7 +93,7 @@ async function teach(window, routines, name, program, acts) {
   const end = new Promise((done) => {
     finish = done;
   });
-  const done = lesson(routines, name, program, { print: (text) => lines.push(text), ended: () => end, pause: 100 });
+  const done = lesson(routines, name, program, { print: (text) => lines.push(text), ended: () => end }, 100);
   const quiet = async () => {
     for (let calm = 0, seen = -1; calm < 8; calm = lines.length === seen ? calm + 1 : 0, seen = lines.length) await nap(100);
   };
@@ -108,7 +108,7 @@ async function teach(window, routines, name, program, acts) {
 }
 
 const kinds = Object.keys(KINDS).filter(
-  (kind) => (kind !== "electron" || electron) && (!process.env.DESKHAND_KIND || kind === process.env.DESKHAND_KIND),
+  (kind) => (kind !== "electron" || electron) && (!process.env.PURE_COMPUTER_KIND || kind === process.env.PURE_COMPUTER_KIND),
 );
 for (const kind of kinds) {
   const { program, acts, steps, logs, secret } = KINDS[kind];
@@ -119,6 +119,27 @@ for (const kind of kinds) {
       assert.equal(seen.length, steps.length, lines.join("\n"));
       for (const [i, step] of steps.entries()) assert.match(seen[i], step);
       assert.ok(!JSON.stringify([lines, new RoutineFiles(folder).read(kind)]).includes("Ada"), "the text that was typed is nowhere");
+    });
+
+    test("a text and at once a press are both written down, also while a long window is read", async () => {
+      await withWindow(kind, async (window, { hand }) => {
+        await window.order("rows 400");
+        const teacher = hand.teacher(program);
+        await teacher.start();
+        const seen = [];
+        let on = true;
+        const recording = (async () => {
+          while (on) seen.push(...(await teacher.poll()).records.map(({ asked }) => asked.do));
+        })();
+        for (const [i, text] of ["Ada", "Bo", "Cy"].entries()) {
+          await hurry(window, text);
+          for (let wait = 0; wait < 100 && seen.length < 2 * (i + 1); wait++) await nap(100);
+          await nap(1500); // Until a reading has shown that nothing more came.
+        }
+        on = false;
+        await recording;
+        assert.deepEqual(seen, ["set", "press", "set", "press", "set", "press"]);
+      });
     });
 
     test("is repeated in a new window with another value, and where the window has moved", async () => {
@@ -166,7 +187,8 @@ for (const kind of kinds) {
       for (let i = 0; i < 5; i++) runs.push(await run(false));
       assert.ok(runs.every(({ stop, pressed }) => !stop && pressed));
       t.diagnostic(`looks ${runs.map(({ looks }) => looks).join(", ")}; ms ${runs.map(({ ms }) => ms).join(", ")}`);
-      assert.ok(runs[4].looks < runs[0].looks, "it looks less often");
+      // Without what was learned each step looks before and after. The runs in the test before count as well.
+      assert.ok(runs[4].looks < 2 * steps.length, "it looks less often");
       if (kind === "electron") return;
 
       const files = new RoutineFiles(folder);
@@ -174,7 +196,7 @@ for (const kind of kinds) {
       const last = steps.length;
       const stopped = await run(true, async (routines, replay) => {
         const { hand } = routines;
-        const { ref } = (await hand.windows()).find(({ info }) => info.pid && info.title.startsWith("deskhand-test"));
+        const { ref } = (await hand.windows()).find(({ info }) => info.pid && info.title.startsWith("pure-computer-test"));
         const { view } = await hand.look(ref, { find: "Bitte klicken" });
         assert.equal(replay.stop?.step, last);
         const [record] = await hand.act([{ do: "press", element: view.lines[0].split(" ")[0] }]);
@@ -188,6 +210,25 @@ for (const kind of kinds) {
       assert.equal(files.read(kind).current.number, learned);
       const back = await run(false);
       assert.ok(!back.stop && back.pressed, JSON.stringify(back.stop));
+    });
+
+    test("leaves a step with a comment alone, and goes on after somebody did it", async () => {
+      await withWindow(kind, async (window, routines) => {
+        const { hand } = routines;
+        routines.comment(kind, 2, "check it only for {text-field}");
+        const values = { "text-field": "Grace" };
+        const { replay } = await routines.run(kind, { values, irreversible: [] });
+        assert.deepEqual([replay.stop?.why, replay.stop?.step], ["comment", 2]);
+        assert.match(replay.stop.note, /"check it only for Grace"/);
+        assert.ok(!(await window.logged(/^check/, 0, 300)), "the run did not touch it");
+        const { ref } = (await hand.windows()).find(({ info }) => info.pid === window.child.pid);
+        const { view } = await hand.look(ref, { find: "Check me" });
+        await hand.act([{ do: "check", element: view.lines[0].split(" ")[0] }]);
+        const rest = await routines.run(kind, { values, irreversible: [], from: 3 });
+        assert.equal(rest.replay.stop, undefined, JSON.stringify(rest.replay.stop));
+        for (const log of logs) assert.ok(await window.logged(log), `the window logged ${log}`);
+        assert.ok(routines.get(kind).runs.at(-1).done, "both parts are one run that got to the end");
+      });
     });
 
     test("never records a password, and stops for the user there", async () => {

@@ -1,7 +1,8 @@
 // Watches the user do something in one program, and writes each step down as a record like those of an agent's own
 // actions. The helper says where something happened; two readings of the window say what it was. A text that the user
 // types is not kept: it becomes a parameter that has the name of its field.
-import { ABILITY, elementRecord } from "./act.js";
+import { ABILITY, elementRecord } from "./check.js";
+import { toComment } from "./comment.js";
 import { type Helper, HelperError, type Signal, type Tree, type TreeNode, type WindowInfo } from "./protocol.js";
 import { judge, type Permissions, programKey } from "./programs.js";
 import { type ActionRecord, Records, type Refusal, type Verb } from "./record.js";
@@ -43,6 +44,9 @@ export interface Shown {
   opened: string[];
 }
 
+/** How often a program that does not answer in time is asked. */
+const TRIES = 4;
+
 /** For how many polls after a press a window may open or close because of it. */
 const PATIENCE = 12;
 
@@ -52,6 +56,8 @@ export class Teacher {
   readonly #program: string;
   readonly #records = new Records(Number.POSITIVE_INFINITY);
   readonly #parameters: Record<string, string> = {};
+  /** What was typed for each parameter: only to keep it out of the comments. */
+  readonly #texts: Record<string, string> = {};
   #windows: Watched[] = [];
   #pid?: number;
   #generation = 0;
@@ -60,6 +66,12 @@ export class Teacher {
   #told = new Set<number>();
   #toldBefore = new Set<number>();
   readonly #passwords = new Set<number>();
+  /** The element that the user was heard at last, in this poll or the one before. */
+  #user?: number;
+  /** Fields whose text changed while the user was not in them any more, until it is known who did that. */
+  #early: number[] = [];
+  /** Fields that change without the user, as far as could be seen. */
+  readonly #doubted = new Set<number>();
 
   constructor(
     readonly context: TeachContext,
@@ -85,19 +97,34 @@ export class Teacher {
     const notes: string[] = [];
     const first = !this.#windows.length;
     const { opened, closed } = await this.#follow();
-    const { signals } = await this.context.helper.request("taught", {});
+    const { signals } = await this.#patiently(() => this.context.helper.request("taught", {}));
     if (this.context.helper.generation !== this.#generation) throw new NotRoutine("The helper stopped, so steps were missed. Show it again.");
     for (const window of this.#windows) window.now = await this.#read(window.info);
 
     const from = this.#records.all().length;
     this.#inUse((window) => window.last);
+    const waited = this.#early.splice(0);
+    let heard = false;
     for (const signal of signals) {
+      if (signal.away) {
+        const { n } = signal;
+        if (!this.#changed(n)) continue;
+        if (this.#user === undefined || this.#user === n) this.#early.push(n);
+        else notes.push(...this.#doubt(n));
+        continue;
+      }
+      // Who types and goes on comes here after the text; what a program changes by itself comes after the user.
+      for (const n of [...waited.splice(0), ...this.#early.splice(0)]) this.#before(n);
+      this.#user = signal.n;
+      heard = true;
       const seen = this.#seen(signal.n);
       if (signal.kind === "press") this.#sincePress = 0;
       if (seen) this.#understand(signal, seen);
       else if (signal.kind === "press") notes.push("Something was pressed that could not be named, so it is not part of the routine.");
     }
     this.#inUse((window) => window.now);
+    if (!heard) this.#user = undefined;
+    for (const n of waited) if (!this.#early.includes(n) && !this.#toldBefore.has(n)) notes.push(...this.#doubt(n));
     if (this.#sincePress++ >= PATIENCE && !first)
       for (const [what, infos] of [
         ["opened", opened],
@@ -113,6 +140,23 @@ export class Teacher {
     this.#toldBefore = this.#told;
     this.#told = new Set();
     return { records: this.#records.all().slice(from), notes, opened: first ? [] : opened.map((info) => info.title) };
+  }
+
+  /** How many steps were seen; the last one has this number. */
+  get count(): number {
+    return this.#records.all().length;
+  }
+
+  /**
+   * Puts a comment on a step, by its number, in the place of the one that it has; an empty text takes it away. Throws
+   * `NotRoutine` when there is no such step or the text looks like a secret.
+   */
+  comment(step: number, text: string): void {
+    const record = this.#records.all()[step - 1];
+    if (!record) throw new NotRoutine(`There is no step ${step}.`);
+    const comment = toComment(text, this.#texts);
+    if (comment) record.comment = comment;
+    else delete record.comment;
   }
 
   /** What was shown as a plan. Throws when there is nothing that can be repeated. */
@@ -148,10 +192,41 @@ export class Teacher {
     return { opened, closed };
   }
 
+  /** A text that was typed before the user went on. */
+  #before(n: number): void {
+    const seen = this.#seen(n);
+    if (seen && !this.#doubted.has(n) && seen.node.can.includes("set")) this.#understand({ kind: "text", n }, seen);
+  }
+
+  /** Whether a text is another one now. Browser engines tell of every field when they begin to describe a page. */
+  #changed(n: number): boolean {
+    const { was, now } = this.#seen(n) ?? {};
+    return Boolean(was && now && was.value !== now.value);
+  }
+
+  /** What to say of a text when nobody knows who changed it: nothing when it was only cleared, or was said already. */
+  #doubt(n: number): string[] {
+    const { node, now } = this.#seen(n) ?? {};
+    if (!node?.can.includes("set") || !now?.value || this.#doubted.has(n)) return [];
+    this.#doubted.add(n);
+    return [`The text of ${node.role} ${quote(node.name)} changed, and it was not seen by whom. If you typed it, begin again and go more slowly.`];
+  }
+
+  /** A program with a long list can be busy for some seconds. That must not end the lesson. */
+  async #patiently<T>(request: () => Promise<T>): Promise<T> {
+    for (let left = TRIES - 1; ; left--) {
+      try {
+        return await request();
+      } catch (error) {
+        if (!(error instanceof HelperError && error.code === "busy" && left)) throw error;
+      }
+    }
+  }
+
   /** Undefined when the window is gone. */
   async #read({ id, pid, started }: WindowInfo): Promise<Tree | undefined> {
     try {
-      return await this.context.helper.request("tree", { window: { id, pid, started } });
+      return await this.#patiently(() => this.context.helper.request("tree", { window: { id, pid, started } }));
     } catch (error) {
       if (error instanceof HelperError && error.code === "gone") return undefined;
       throw error;
@@ -222,8 +297,13 @@ export class Teacher {
   #typed(seen: Seen): void {
     const last = this.#records.all().at(-1);
     this.#told.add(seen.node.n);
+    const text = (seen.now ?? seen.node).value ?? "";
     // Still the same text, letter by letter.
-    if (last?.asked.do === "set" && last.element?.ref === this.#ref(seen)) return;
+    if (last?.asked.do === "set" && last.element?.ref === this.#ref(seen)) {
+      const same = Object.keys(this.#parameters).find((name) => this.#parameters[name] === last.asked.value);
+      if (same !== undefined) this.#texts[same] = text;
+      return;
+    }
     if (!seen.node.can.includes("set")) return this.#write(seen, "set");
     const plain =
       seen.node.name
@@ -235,6 +315,7 @@ export class Teacher {
     let name = plain;
     for (let i = 2; this.#parameters[name] !== undefined; i++) name = `${plain}-${i}`;
     this.#parameters[name] = `{${name}}`;
+    this.#texts[name] = text;
     this.#write(seen, "set", { value: this.#parameters[name] });
   }
 
