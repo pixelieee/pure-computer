@@ -1,5 +1,5 @@
-// The finished tool against real windows. Each action is judged by what the window logged, not by deskhand's report,
-// and a report that says more than the log is a failure. Prints a table with the numbers.
+// The finished tool against real windows. Each action is judged by what the window logged, not by pure-computer's
+// report, and a report that says more than the log is a failure. Prints a table with the numbers.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -11,12 +11,12 @@ import { Hand } from "../../dist/hand.js";
 import { HelperProcess } from "../../dist/helper.js";
 import { programKey } from "../../dist/programs.js";
 import { settingsPath, writePermissions } from "../../dist/settings.js";
-import { callTool } from "../../dist/tools.js";
+import { callTool, TOOLS } from "../../dist/tools.js";
 import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();
-const REPEATS = Number(process.env.DESKHAND_REPEATS ?? 2);
-const command = join(resolve(import.meta.dirname, "..", ".."), "dist", "helper", "deskhand-helper.exe");
+const REPEATS = Number(process.env.PURE_COMPUTER_REPEATS ?? 2);
+const command = join(resolve(import.meta.dirname, "..", ".."), "dist", "helper", "pure-computer-helper.exe");
 const allowed = new Map(programs.map((path) => [programKey(path), "act"]));
 const table = [];
 const median = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
@@ -69,7 +69,7 @@ const ACTIONS = [
 ];
 
 const kinds = ["winforms", "wpf", ...(electron ? ["electron"] : [])].filter(
-  (kind) => !process.env.DESKHAND_KIND || kind === process.env.DESKHAND_KIND,
+  (kind) => !process.env.PURE_COMPUTER_KIND || kind === process.env.PURE_COMPUTER_KIND,
 );
 describe("on real windows", { concurrency: kinds.length }, () => {
   for (const kind of kinds) {
@@ -127,9 +127,8 @@ describe("on real windows", { concurrency: kinds.length }, () => {
             let note = "";
             if (kind === "electron" && action.find === "Rich box") {
               const { view } = await hand.look(ref, { find: "Rich box" });
-              assert.match(view.lines[0], /^field "Rich box" .*rich text: only the user can type here/);
-              if (action.name === "set rich text")
-                table.push([kind, state, action.name, "", "not offered", "", "rich text: only the user can type here"]);
+              assert.match(view.lines[0], /^e\d+ field "Rich box" .*rich text: not in the background/);
+              if (action.name === "set rich text") table.push([kind, state, action.name, "", "not offered", "", "rich text: not in the background"]);
               continue;
             }
             const element = await find(action.find);
@@ -165,7 +164,7 @@ describe("on real windows", { concurrency: kinds.length }, () => {
       test("never reads or fills a password field", async () => {
         window.place("bottom");
         const from = window.log().length;
-        const answer = await callTool({ hand }, "computer_look", { window: ref, all: true });
+        const answer = await callTool(TOOLS, { hand }, "computer_look", { window: ref, all: true });
         assert.match(answer.text, /field "Password" \(password, never read or filled\)/);
         assert.doesNotMatch(answer.text, /hunter2/);
         const { records } = hand;
@@ -199,14 +198,13 @@ describe("on real windows", { concurrency: kinds.length }, () => {
       });
 
       if (kind === "electron") {
-        test("a window that was out of sight since it started is said to be undescribed", async () => {
-          const other = new TestWindow(kind, kinds.length);
+        test("a window that has not described its content yet is said to be undescribed", async () => {
+          const other = new TestWindow(kind, kinds.indexOf(kind), true); // Further to the right a small screen ends.
           try {
             await other.logged(/^ready/, 0, 15_000);
-            other.place("min");
             const entry = (await hand.windows()).find(({ info }) => info.pid === other.child.pid);
             assert.equal((await hand.look(entry.ref)).undescribed, true);
-            other.place("top");
+            await other.order("load");
             let look;
             for (let i = 0; i < 20 && look?.undescribed !== false; i++) look = await hand.look(entry.ref);
             assert.equal(look.undescribed, false);
@@ -224,8 +222,8 @@ describe("on real windows", { concurrency: kinds.length }, () => {
 
       if (kind === "winforms") {
         test("works as an MCP client starts it", async () => {
-          const home = mkdtempSync(join(tmpdir(), "deskhand-home-"));
-          const env = { ...process.env, DESKHAND_HOME: home };
+          const home = mkdtempSync(join(tmpdir(), "pure-computer-home-"));
+          const env = { ...process.env, PURE_COMPUTER_HOME: home };
           const server = spawn(process.execPath, [join(command, "..", "..", "main.js"), "mcp"], {
             env,
             stdio: ["pipe", "pipe", "inherit"],
@@ -237,10 +235,10 @@ describe("on real windows", { concurrency: kinds.length }, () => {
             return JSON.parse((await lines.next()).value).result;
           };
           const tool = async (name, args) => (await call("tools/call", { name, arguments: args })).content[0].text;
-          assert.equal((await call("initialize", { protocolVersion: "2025-06-18" })).serverInfo.name, "deskhand");
+          assert.equal((await call("initialize", { protocolVersion: "2025-06-18" })).serverInfo.name, "pure-computer");
           assert.match(await tool("computer_windows", {}), /targets\.exe": not allowed yet/);
           writePermissions(settingsPath(env), allowed);
-          const listed = /^(w\d+) "targets.exe" "deskhand-test winforms": act/m.exec(await tool("computer_windows", {}));
+          const listed = /^(w\d+) "targets.exe" "pure-computer-test winforms": act/m.exec(await tool("computer_windows", {}));
           const field = /^(e\d+) field "Text field"/m.exec(await tool("computer_look", { window: listed[1] }));
           const from = window.log().length;
           assert.match(await tool("computer_act", { steps: [{ do: "set", element: field[1], value: "over mcp" }] }), /confirmed, read back/);

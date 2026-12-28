@@ -24,6 +24,7 @@ static class Win {
   [DllImport("user32", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr window, StringBuilder text, int max);
   [DllImport("user32", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder text, int max);
   [DllImport("dwmapi")] static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
+  [DllImport("dwmapi")] static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out Rect value, int size);
   [DllImport("kernel32")] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
   [DllImport("kernel32")] static extern bool CloseHandle(IntPtr handle);
   [DllImport("kernel32", CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder text, ref int size);
@@ -41,6 +42,13 @@ static class Win {
   /// The engine behind Chrome and Electron stops updating a window that nobody can see.
   public static bool PausesWhenHidden(IntPtr window) { return Class(window).StartsWith("Chrome_WidgetWin", StringComparison.Ordinal); }
 
+  /// The part of a window that is drawn, on the screen. Windows adds an invisible edge around it to grab it by.
+  public static Rect Frame(IntPtr window) {
+    Rect frame;
+    if (DwmGetWindowAttribute(window, 9, out frame, 16) != 0) GetWindowRect(window, out frame);
+    return frame;
+  }
+
   /// The process that owns the content. Store apps share one frame program; the app itself is behind a child window.
   static int Owner(IntPtr window) {
     int pid;
@@ -51,7 +59,7 @@ static class Win {
     return inner; // 0: not known, and a window of an unknown program is refused.
   }
 
-  class Owned { public string Path = "", Started = "", Original = ""; public bool Elevated = true; }
+  class Owned { public string Path = "", Started = "", Original = "", Name = ""; public bool Elevated = true; }
 
   static Owned Describe(int pid) {
     var owned = new Owned();
@@ -70,7 +78,11 @@ static class Win {
         CloseHandle(token);
       }
     } finally { CloseHandle(process); }
-    try { owned.Original = FileVersionInfo.GetVersionInfo(owned.Path).OriginalFilename ?? ""; } catch (Exception) { }
+    try {
+      var version = FileVersionInfo.GetVersionInfo(owned.Path);
+      owned.Original = version.OriginalFilename ?? "";
+      owned.Name = (version.FileDescription ?? "").Trim();
+    } catch (Exception) { }
     return owned;
   }
 
@@ -88,10 +100,12 @@ static class Win {
     Owned owned;
     if (!known.TryGetValue(pid, out owned)) known[pid] = owned = Describe(pid);
     var name = Class(window);
+    var frame = Frame(window);
+    var box = new Dictionary<string, object> { { "x", frame.L }, { "y", frame.T }, { "width", frame.R - frame.L }, { "height", frame.B - frame.T } };
     return new Dictionary<string, object> {
-      { "id", window.ToInt64().ToString("x") }, { "pid", pid }, { "started", owned.Started }, { "program", owned.Path }, { "originalName", owned.Original },
+      { "id", window.ToInt64().ToString("x") }, { "pid", pid }, { "started", owned.Started }, { "program", owned.Path }, { "originalName", owned.Original }, { "name", owned.Name },
       { "title", Title(window) }, { "kind", Terminals.Contains(name) ? "terminal" : Credentials.Contains(name) ? "credentials" : "normal" },
-      { "elevated", owned.Elevated }, { "minimised", IsIconic(window) }, { "hidden", Hidden(window) }, { "pausesWhenHidden", PausesWhenHidden(window) } };
+      { "elevated", owned.Elevated }, { "box", box }, { "minimised", IsIconic(window) }, { "hidden", Hidden(window) }, { "pausesWhenHidden", PausesWhenHidden(window) } };
   }
 
   /// Whether a top-level window is one for the user, and not an unnamed part of another such as an open list.

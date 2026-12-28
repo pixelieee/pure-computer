@@ -176,6 +176,40 @@ test("steps stop after the first that is not confirmed, and a cancelled call sen
   );
 });
 
+test("the window is read once the program is at rest, and once for each step of a list", async () => {
+  const status = node("text", "Page 1");
+  const { hand, helper, ref } = desk([node("button", "Next", { can: ["press"] }), status]);
+  const element = await ref("Next");
+  let page = 1;
+  helper.onCalm = async () => {
+    status.name = `Page ${++page}`; // What a press leads to shows only after a while.
+  };
+  helper.looks = 0;
+  const records = await hand.act(Array(3).fill({ do: "press", element }));
+  assert.deepEqual(
+    records.map(({ effects }) => effects.changes),
+    [['~ text "Page 2"'], ['~ text "Page 3"'], ['~ text "Page 4"']],
+  );
+  assert.equal(helper.looks, 4); // Before the first step, and after each.
+});
+
+test("a reading of one window is not taken for another one in a list of steps", async () => {
+  const { hand, helper, ref } = desk([node("button", "Next", { can: ["press"] }), node("text", "Ready")]);
+  helper.windows.push(win({ id: "b2", title: "Tools" }));
+  helper.trees.b2 = [node("window", "Tools", { depth: 0 }), node("button", "Brush", { can: ["press"] })];
+  helper.onAct = ({ window }) => {
+    helper.trees[window.id].push(node("text", `Line ${helper.sent.length}`));
+    return {};
+  };
+  const next = await ref("Next");
+  const brush = (await hand.look("w2", { find: "Brush" })).view.lines[0].split(" ")[0];
+  const records = await hand.act([next, brush, next].map((element) => ({ do: "press", element })));
+  assert.deepEqual(
+    records.map(({ outcome }) => outcome),
+    ["confirmed", "confirmed", "confirmed"],
+  );
+});
+
 test("a program that comes to the front by itself is reported", async () => {
   const { act, helper } = desk([node("button", "Next", { can: ["press"] })]);
   helper.onAct = () => ({ cameToFront: true });

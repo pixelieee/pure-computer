@@ -30,6 +30,7 @@ const isTarget = (value: unknown) =>
 
 const isStep = (value: unknown, windows: number) =>
   isFields(value) &&
+  (value.comment === undefined || isText(value.comment)) &&
   (value.kind === "user"
     ? isText(value.why)
     : value.kind === "act" &&

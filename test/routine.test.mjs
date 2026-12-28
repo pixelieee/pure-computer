@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { callTool } from "../dist/tools.js";
+import { callTool, TOOLS } from "../dist/tools.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
 /** A made-up address book: a name, a button that adds it to the list, and one that opens a dialog. */
@@ -39,7 +39,7 @@ function people(options = {}) {
     if (target.name === "OK") helper.windows.pop();
     return {};
   };
-  const tool = async (args) => callTool(session, "computer_routine", args);
+  const tool = async (args) => callTool(TOOLS, session, "computer_routine", args);
   /** The same program after it was started again: other handles, other element numbers. */
   const restart = (change = (parts) => parts) => {
     helper.windows = [win({ pid: 77, started: "900", title: "Another book - Notes" })];

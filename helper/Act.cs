@@ -1,10 +1,9 @@
-// One action on one element, without the pointer, the keyboard focus or the foreground.
+// One action on one element, without the pointer, the keyboard focus or the foreground; `Lent` does those that need them.
 // Every check comes before Program.Sending(); after it the caller has to assume that the program was changed.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using System.Threading;
 using System.Threading.Tasks;
 using UIA;
 
@@ -45,7 +44,7 @@ static class Act {
     return pattern;
   }
 
-  class Done { public string Method, Before, After; public bool Reached, Already, Unheard; }
+  public class Done { public string Method, Before, After; public bool Reached, Already, Unheard, NotGivenBack; }
 
   public static object Run(IntPtr window, Dictionary<string, object> request) {
     var known = Tree.Find(window, Program.Number(request, "node", -1));
@@ -63,13 +62,18 @@ static class Act {
     Win.GetWindowThreadProcessId(Win.GetForegroundWindow(), out front);
     var watch = Stopwatch.StartNew();
     string what = Program.Text(request, "do");
+    bool lent = Program.Flag(request, "foreground");
+    if (e == null && lent) throw new Fail("unavailable", "An entry of a closed menu can only be pressed in the background.");
     if (e == null && what != "press") throw new Fail("unavailable", "A menu entry can only be pressed.");
+    Stir.Listen(window);
+    Stir.Forget();
     Done done;
     if (e == null) { Menu.Choose(window, known.Entry); done = new Done { Method = "control message" }; }
+    else if (lent) done = Lent.Perform(window, target, e, what, Program.Text(request, "value"), settle);
     else done = Perform(window, e, role, what, Program.Text(request, "value"), settle);
     int now;
     Win.GetWindowThreadProcessId(Win.GetForegroundWindow(), out now);
-    var result = new Dictionary<string, object> { { "method", done.Method }, { "reached", done.Reached }, { "already", done.Already }, { "unheard", done.Unheard }, { "cameToFront", now == target && front != target }, { "ms", watch.ElapsedMilliseconds } };
+    var result = new Dictionary<string, object> { { "method", done.Method }, { "reached", done.Reached }, { "already", done.Already }, { "unheard", done.Unheard }, { "notGivenBack", done.NotGivenBack }, { "cameToFront", now == target && front != target }, { "ms", watch.ElapsedMilliseconds } };
     if (done.Before != null) result["before"] = done.Before;
     if (done.After != null) result["after"] = done.After;
     return result;
@@ -160,16 +164,20 @@ static class Act {
   static void Write(IntPtr control, string text) {
     IntPtr ignored;
     SendNumber(control, 0xB1, IntPtr.Zero, new IntPtr(-1), 2, CallMs, out ignored);
+    Program.Sending(); // A busy program can take its time for the line before.
     SendText(control, 0xC2, new IntPtr(1), text.Replace("\r\n", "\n").Replace("\n", "\r\n"), 2, CallMs, out ignored);
   }
 
-  static bool Same(string a, string b) { return Plain(a) == Plain(b); }
+  public static bool Same(string a, string b) { return Plain(a) == Plain(b); }
   static string Plain(string text) { return text.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd('\n'); }
 
   static void Send(Action call) {
     Program.Sending();
     var task = Task.Run(call);
-    try { task.Wait(CallMs); } catch (AggregateException error) { throw new Fail("internal", "The program reported a problem: " + error.InnerException.Message.Trim()); }
+    try { task.Wait(CallMs); } catch (AggregateException error) {
+      if (error.InnerException is Fail) throw error.InnerException;
+      throw new Fail("internal", "The program reported a problem: " + error.InnerException.Message.Trim());
+    }
   }
 
   static Done Change(Action call, Func<string> read, Func<string, bool> reached, int settle, string method = "accessibility") {
@@ -179,8 +187,8 @@ static class Act {
     for (;;) {
       try { done.After = read(); } catch (COMException) { return done; } // The element went away with the change.
       done.Reached = reached(done.After);
-      if (done.Reached || watch.ElapsedMilliseconds >= settle) return done;
-      Thread.Sleep(15);
+      if (done.Reached || watch.ElapsedMilliseconds >= settle || Program.Stopped) return done;
+      Stir.Next(15);
     }
   }
 

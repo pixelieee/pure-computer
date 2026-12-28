@@ -1,8 +1,10 @@
 // Repeats a plan: finds each window and each element again, does the step like any other action, and stops at the first
 // one that is not found or not confirmed. A plan is no permission: every step goes through the same checks as before.
-import { type ActContext, type ActOptions, act, type Reading } from "./act.js";
+import { type ActOptions, act } from "./act.js";
+import type { ActContext, Reading } from "./check.js";
+import { fillComment } from "./comment.js";
 import { type Found, find } from "./find.js";
-import { judge, programKey } from "./programs.js";
+import { judge, mayAct, programKey } from "./programs.js";
 import type { Helper, TreeNode, WindowInfo } from "./protocol.js";
 import type { ActionRecord, Step } from "./record.js";
 import { sameWindow } from "./refs.js";
@@ -22,7 +24,7 @@ export interface ReplayOptions {
 
 /** Why a run ended before its last step, and at which one, from 1. */
 export type Stop =
-  | { why: "not_found" | "window" | "user" | "irreversible" | "cancelled"; step: number; note: string }
+  | { why: "not_found" | "window" | "user" | "comment" | "irreversible" | "cancelled"; step: number; note: string }
   | { why: "action"; step: number; record: ActionRecord };
 
 export interface Replay {
@@ -54,7 +56,7 @@ function sameKind(one: string, other: string): boolean {
   return a!.length > 1 && b!.length > 1 && a!.at(-1) === b!.at(-1);
 }
 
-/** Runs the plan once. Every end is a result; only faults of deskhand itself are thrown. */
+/** Runs the plan once. Every end is a result; only faults of pure-computer itself are thrown. */
 export async function replay(context: ReplayContext, plan: Plan, options: ReplayOptions): Promise<Replay> {
   const start = Date.now();
   const result: Replay = { done: [], learned: [], looks: 0, ms: 0 };
@@ -88,6 +90,7 @@ class Player {
       get generation() {
         return helper.generation;
       },
+      stop: () => helper.stop(),
       close: () => helper.close(),
     };
     this.#context = { ...context, helper: counting };
@@ -98,7 +101,7 @@ class Player {
     const from = options.from ?? 1;
     // Asked before the first step, so that nothing is left half done.
     const unasked = plan.steps.findIndex(
-      (step, i) => i + 1 >= from && step.kind === "act" && step.irreversible && !options.irreversible.includes(i + 1),
+      (step, i) => i + 1 >= from && step.kind === "act" && !step.comment && step.irreversible && !options.irreversible.includes(i + 1),
     );
     if (unasked >= 0)
       throw new Stopped({ why: "irreversible", step: unasked + 1, note: "This step may not be possible to undo. Nothing was done in this run." });
@@ -106,6 +109,10 @@ class Player {
     if (!this.#atStart.length) throw new Stopped({ why: "window", step: from, note: await this.#whyNone() });
     for (let i = from - 1; i < plan.steps.length; i++) {
       const step = plan.steps[i]!;
+      if (step.comment) {
+        const note = `Not done, because its comment says how: ${quote(fillComment(step.comment, options.values), 1000)}`;
+        throw new Stopped({ why: "comment", step: i + 1, note });
+      }
       if (step.kind === "user") throw new Stopped({ why: "user", step: i + 1, note: `Only the user can do this step: ${step.why}.` });
       if (step.onlyIfNeeded && (await this.#nextIsThere(i))) result.done.push({ step: i + 1 });
       else await this.#do(i, step);
@@ -120,9 +127,13 @@ class Player {
     if (this.options.irreversible.includes(i + 1)) asked.irreversible = true;
     const next = this.plan.steps[i + 1];
     const early =
-      (step.do === "scroll" || step.do === "show") && next?.kind === "act" && next.window === step.window && this.#find(reading, next).kind === "one";
+      (step.do === "scroll" || step.do === "show") &&
+      next?.kind === "act" &&
+      !next.comment &&
+      next.window === step.window &&
+      this.#find(reading, next).kind === "one";
     const options: ActOptions = { before: reading, noLookAfter: step.noLookAfter };
-    const record = this.#context.keep(await act(this.#context, asked, options));
+    const record = this.#context.keep((await act(this.#context, asked, options)).draft);
     this.result.done.push({ step: i + 1, record });
     if (record.outcome !== "confirmed") throw new Stopped({ why: "action", step: i + 1, record });
     const { opened, closed } = record.effects;
@@ -133,13 +144,13 @@ class Player {
   /** Waits until the step's element is there, exactly once. */
   async #locate(i: number, step: ActStep): Promise<{ reading: Reading; window: WindowInfo; node: TreeNode }> {
     for (const deadline = Date.now() + this.#context.patience; ; await new Promise((resolve) => setTimeout(resolve, 100))) {
-      if (this.#context.signal?.aborted) throw new Stopped({ why: "cancelled", step: i + 1, note: "The call was cancelled." });
+      if (this.#context.signal.aborted) throw new Stopped({ why: "cancelled", step: i + 1, note: "The call was cancelled." });
       const windows = await this.#open();
       const window = this.#bind(step.window, windows);
       let missing: Stop;
       if (typeof window === "string") missing = { why: "window", step: i + 1, note: window };
       else {
-        const reading: Reading = { windows, tree: await this.#read(window) };
+        const reading: Reading = { windows, window, tree: await this.#read(window) };
         const found = this.#find(reading, step);
         if (found.kind === "one") {
           this.#bound.set(step.window, window);
@@ -159,10 +170,10 @@ class Player {
   /** Whether the step after `i` finds its element already, so that this one need not bring it into view. */
   async #nextIsThere(i: number): Promise<boolean> {
     const next = this.plan.steps[i + 1];
-    if (next?.kind !== "act") return false;
+    if (next?.kind !== "act" || next.comment) return false;
     const windows = await this.#open();
     const window = this.#bind(next.window, windows);
-    return typeof window !== "string" && this.#find({ windows, tree: await this.#read(window) }, next).kind === "one";
+    return typeof window !== "string" && this.#find({ windows, window, tree: await this.#read(window) }, next).kind === "one";
   }
 
   #find(reading: Reading, step: ActStep): Found {
@@ -177,7 +188,7 @@ class Player {
   async #open(): Promise<WindowInfo[]> {
     const permissions = this.#context.permissions();
     const windows = await this.#context.helper.request("windows", {});
-    return windows.filter((info) => programKey(info.program) === this.plan.program && judge(info, permissions).level === "act");
+    return windows.filter((info) => programKey(info.program) === this.plan.program && mayAct(judge(info, permissions)));
   }
 
   async #whyNone(): Promise<string> {

@@ -13,7 +13,7 @@ assertTestDesktop();
 export const dist = resolve(import.meta.dirname, "..", "..", "dist");
 export const system = join(process.env.SystemRoot ?? "C:\\Windows", "System32");
 /** A scratch folder with some small files. */
-export const folder = mkdtempSync(join(tmpdir(), "deskhand-everyday-"));
+export const folder = mkdtempSync(join(tmpdir(), "pure-computer-everyday-"));
 export const file = join(folder, "note1.txt");
 export const nap = (ms) => new Promise((done) => setTimeout(done, ms));
 for (let i = 0; i < 12; i++) writeFileSync(join(folder, `note${i}.txt`), `file ${i}\n`);
@@ -36,7 +36,7 @@ export class Driven {
     this.path = path;
     this.child = spawn(path, args, { stdio: "ignore", windowsHide: false, cwd: folder });
     this.hand = new Hand({
-      helper: new HelperProcess({ command: join(dist, "helper", "deskhand-helper.exe") }),
+      helper: new HelperProcess({ command: join(dist, "helper", "pure-computer-helper.exe") }),
       permissions: () => new Map([[programKey(path), "act"]]),
     });
   }

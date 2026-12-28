@@ -16,10 +16,12 @@ export const win = (over = {}) => ({
   started: "100",
   program: NOTES,
   originalName: "notes.exe",
+  name: "Notes",
   title: "My notes",
   kind: "normal",
   elevated: false,
   minimised: false,
+  box: { x: 50, y: 40, width: 400, height: 300 },
   hidden: false,
   pausesWhenHidden: false,
   ...over,
@@ -33,6 +35,11 @@ export class FakeHelper {
   /** Every `act` that arrived, in order. */
   sent = [];
   closed = false;
+  stopped = 0;
+  /** How often a window was read. */
+  looks = 0;
+  /** Windows that were put in front. */
+  shown = [];
   /** Windows that are listened to, and what will be heard from them. */
   watched = [];
   signals = [];
@@ -41,7 +48,9 @@ export class FakeHelper {
     this.trees = trees;
     /** What an action does. Gives a part of the result, or throws a HelperError. */
     this.onAct = () => ({});
-    this.onPicture = () => ({ png: "cGljdHVyZQ==", width: 10, height: 10 });
+    /** The program comes to rest. */
+    this.onCalm = () => new Promise((done) => setTimeout(done, 1));
+    this.onPicture = () => ({ data: "cGljdHVyZQ==", width: 10, height: 10, stamp: "1" });
   }
 
   async request(op, input) {
@@ -53,16 +62,23 @@ export class FakeHelper {
         return structuredClone(this.windows);
       case "tree":
         known();
+        this.looks++;
         return structuredClone({
           nodes: this.trees[input.window.id],
           cut: false,
           undescribed: this.undescribed === true,
           minimised: this.windows.find((info) => info.id === input.window.id).minimised,
         });
+      case "start":
+        await this.onStart(input.program);
+        return true;
       case "act":
         known();
         this.sent.push(input);
         return { method: "accessibility", reached: false, already: false, unheard: false, cameToFront: false, ms: 1, ...(await this.onAct(input)) };
+      case "calm":
+        await this.onCalm(input);
+        return true;
       case "watch":
         known();
         this.watched.push(input.window.id);
@@ -70,10 +86,18 @@ export class FakeHelper {
       case "taught":
         return { signals: this.signals.splice(0) };
       case "picture":
-        return this.onPicture();
+        known();
+        return this.onPicture(input);
+      case "show":
+        this.shown.push(input.window.id);
+        return true;
       default:
         throw new Error(op);
     }
+  }
+
+  stop() {
+    this.stopped++;
   }
 
   close() {
@@ -81,14 +105,14 @@ export class FakeHelper {
   }
 }
 
-/** A desktop with one window of a program that may be acted on. */
-export function desk(nodes, { info = {}, level = "act" } = {}) {
+/** A desktop with one window of a program that may be acted on. `ask`, `lend` and `tell` are what a host would give. */
+export function desk(nodes, { info = {}, level = "act", ask, lend, tell } = {}) {
   const helper = new FakeHelper([win(info)], { a1: [node("window", "My notes", { depth: 0 }), ...nodes] });
   const permissions = new Map(level ? [[NOTES.toLowerCase(), level]] : []);
-  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20 });
-  const folder = mkdtempSync(join(tmpdir(), "deskhand-routines-"));
+  const hand = new Hand({ helper, permissions: () => permissions, settle: 5, patience: 20, ask, lend, tell });
+  const folder = mkdtempSync(join(tmpdir(), "pure-computer-routines-"));
   after(() => rmSync(folder, { recursive: true, force: true }));
-  const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)) };
+  const session = { hand, routines: new Routines(hand, new RoutineFiles(folder)), allow: "Ask the user." };
   /** Looks, and gives the ref of the element with this name. */
   const ref = async (name) => {
     const listed = await hand.windows();

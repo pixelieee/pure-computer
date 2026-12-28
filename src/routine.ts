@@ -19,10 +19,16 @@ export interface Target {
   anyName?: true;
 }
 
-/** One step. A `user` step is one that only the user can do, such as filling in a password. */
-export type RoutineStep = ActStep | { kind: "user"; why: string };
+/** Every step can have a comment. */
+interface Commented {
+  /** How the step is to be done, such as "take the newest one". A run leaves such a step to the agent. */
+  comment?: string;
+}
 
-export interface ActStep {
+/** One step. A `user` step is one that only the user can do, such as filling in a password. */
+export type RoutineStep = ActStep | ({ kind: "user"; why: string } & Commented);
+
+export interface ActStep extends Commented {
   kind: "act";
   do: Verb;
   /** Position in the plan's `windows`. */
@@ -106,6 +112,18 @@ export const toTarget = (element: ElementRecord, fill: (text: string) => Slot): 
   place: element.place,
 });
 
+/** The parameters that a run cannot do without. A step with a comment is not done by the run, so only its comment counts. */
+export function needed({ parameters, steps }: Plan): string[] {
+  const used = new Set(
+    steps.flatMap((step) => {
+      const { comment } = step;
+      if (comment !== undefined) return parameters.filter((name) => comment.includes(`{${name}}`));
+      return step.kind === "act" ? [step.target.name, step.value].flatMap((slot) => (slot?.kind === "parameter" ? [slot.parameter] : [])) : [];
+    }),
+  );
+  return parameters.filter((parameter) => used.has(parameter));
+}
+
 /**
  * Makes a plan from records. `parameters` names texts that were used and that will differ from run to run: a value or
  * an element's name that is exactly such a text becomes a parameter.
@@ -124,12 +142,13 @@ export function toPlan(records: readonly ActionRecord[], parameters: Readonly<Re
   let program: string | undefined;
   records.forEach((record, i) => {
     const { asked, element, window } = record;
+    const comment = record.comment === undefined ? {} : { comment: record.comment };
     if (record.refusal === "password") {
-      steps.push({ kind: "user", why: `fill in the password field ${JSON.stringify(element?.name ?? "")}` });
+      steps.push({ kind: "user", why: `fill in the password field ${JSON.stringify(element?.name ?? "")}`, ...comment });
       return;
     }
     if (record.refusal === "needs_foreground" && element) {
-      steps.push({ kind: "user", why: `${asked.do} on ${element.role} ${JSON.stringify(element.name)}` });
+      steps.push({ kind: "user", why: `${asked.do} on ${element.role} ${JSON.stringify(element.name)}`, ...comment });
       return;
     }
     if (record.outcome !== "confirmed") throw new NotRoutine(`Action ${record.number} was not confirmed. A routine can only hold what worked.`);
@@ -147,6 +166,7 @@ export function toPlan(records: readonly ActionRecord[], parameters: Readonly<Re
       target: toTarget(element, fill),
       ...(asked.value === undefined ? {} : { value: fill(asked.value) }),
       ...(asked.irreversible ? { irreversible: true as const } : {}),
+      ...comment,
     });
   });
   if (program === undefined) throw new NotRoutine("There is no confirmed action to save.");

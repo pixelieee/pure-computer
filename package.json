@@ -1,13 +1,15 @@
 {
-  "name": "deskhand",
+  "name": "pure-computer",
   "version": "0.1.0",
-  "description": "A hand on the desktop for local agents: background actions on Windows programs, each with an honest report.",
+  "description": "Computer use for local agents: background actions on Windows programs, each with an honest report.",
   "private": true,
   "type": "module",
-  "bin": { "deskhand": "dist/main.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "bin": { "pure-computer": "dist/main.js" },
   "files": ["dist"],
   "scripts": {
     "build": "tsc -p . && node scripts/build-helper.mjs",
+    "build:host": "npm run build && node scripts/build-host.mjs",
     "check": "biome check && npm run build",
     "format": "biome format --write",
     "test": "npm run build && node --test --test-timeout=30000 \"test/*.test.mjs\"",

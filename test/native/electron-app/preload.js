@@ -36,7 +36,9 @@ addEventListener("DOMContentLoaded", () => {
       scroll.scrollTop = 0;
       getSelection().removeAllRanges();
       if (document.activeElement) document.activeElement.blur();
-    } else if (what === "color") strip.style.background = "#" + v;
+    } else if (what === "rows")
+      scroll.innerHTML = Array.from({ length: Number(v) }, (_, i) => `<div>Row ${i}</div>`).join("");
+    else if (what === "color") strip.style.background = "#" + v;
     else if (what === "query") {
       if (scroll.scrollTop) log("scroll", Math.round(scroll.scrollTop));
       document.onselectionchange();

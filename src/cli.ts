@@ -2,8 +2,8 @@
 import { existsSync, realpathSync } from "node:fs";
 import { isAbsolute } from "node:path/win32";
 import type { Hand } from "./hand.js";
-import { lesson } from "./lesson.js";
-import { isBrowser, type Level, programKey, refusedProgram } from "./programs.js";
+import { lesson, type Person } from "./lesson.js";
+import { judgeProgram, mayAct, programKey } from "./programs.js";
 import { windowsReport } from "./report.js";
 import type { Routines } from "./routines.js";
 import { readPermissions, writePermissions } from "./settings.js";
@@ -13,25 +13,28 @@ export interface CliContext {
   print(text: string): void;
   /** Asks the person at the terminal. Undefined when nobody is there: then nothing can be allowed. */
   ask?(question: string): Promise<string>;
-  /** Settles when the person at the terminal ends a lesson, with whether to save it. Undefined when nobody is there. */
-  ended?(): Promise<boolean>;
+  /** The person at the terminal, for a lesson. Undefined when nobody is there. */
+  person?(): Person & { close(): void };
   hand(): Hand;
   routines(hand: Hand): Routines;
   serve(hand: Hand): Promise<void>;
 }
 
-const HELP = `deskhand: background work in the user's desktop programs, for local agents
+/** How the user allows a program when there is no host but a terminal. */
+export const HOW_TO_ALLOW = 'The user can allow one in their own terminal: pure-computer allow "<path>"';
 
-  deskhand windows              open windows and what is allowed in them
-  deskhand allow <path>         let agents look at a program and act in it
-  deskhand allow <path> --look  let agents look at it only
-  deskhand deny <path>          never, even if something asks for it
-  deskhand forget <path>        take it off the list
-  deskhand list                 the list
-  deskhand teach <name> <path>  show a routine once: records what you do in this program until you press Enter here
-  deskhand mcp                  serve the four tools to an MCP client on stdin and stdout
+const HELP = `pure-computer: background work in the user's desktop programs, for local agents
 
-<path> is the full path of the program, as \`deskhand windows\` shows it.`;
+  pure-computer windows              open windows and what is allowed in them
+  pure-computer allow <path>         let agents look at a program and act in it
+  pure-computer allow <path> --look  let agents look at it only
+  pure-computer deny <path>          never, even if something asks for it
+  pure-computer forget <path>        take it off the list
+  pure-computer list                 the list
+  pure-computer teach <name> <path>  show a routine once: records what you do in this program until you press Enter here
+  pure-computer mcp                  serve the tools to an MCP client on stdin and stdout
+
+<path> is the full path of the program, as \`pure-computer windows\` shows it.`;
 
 /** Runs one command and gives the exit code. */
 export async function runCli(args: readonly string[], context: CliContext): Promise<number> {
@@ -52,7 +55,7 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
       const hand = context.hand();
       try {
         if (command === "mcp") await context.serve(hand);
-        else print(windowsReport(await hand.windows()));
+        else print(windowsReport(await hand.windows(), HOW_TO_ALLOW));
       } finally {
         hand.close();
       }
@@ -60,12 +63,14 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
     }
     case "teach": {
       const [name, path] = rest;
-      if (!name || !path || rest.length > 2) return fail('Give a name and one program: deskhand teach <name> "<path>"');
-      if (!context.ended) return fail("Only a person at a terminal can teach.");
+      if (!name || !path || rest.length > 2) return fail('Give a name and one program: pure-computer teach <name> "<path>"');
+      if (!context.person) return fail("Only a person at a terminal can teach.");
       const hand = context.hand();
+      const person = context.person();
       try {
-        await lesson(context.routines(hand), name, path, { print, ended: context.ended });
+        await lesson(context.routines(hand), name, path, person);
       } finally {
+        person.close();
         hand.close();
       }
       return 0;
@@ -80,22 +85,23 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
     case "forget": {
       const look = command === "allow" && rest.includes("--look");
       const paths = rest.filter((word) => !(look && word === "--look"));
-      if (paths.length !== 1 || paths[0]!.startsWith("--")) return fail(`Give one program: deskhand ${command} "<path>"`);
+      if (paths.length !== 1 || paths[0]!.startsWith("--")) return fail(`Give one program: pure-computer ${command} "<path>"`);
       let path = paths[0]!;
       if (!isAbsolute(path)) return fail("Give the full path of the program, not only its name.");
       if (command !== "forget" && !existsSync(path)) return fail("There is no such program.");
       if (existsSync(path)) path = realpathSync.native(path);
       const list = readPermissions(file);
       if (command === "allow") {
-        const refused = refusedProgram(path);
-        if (refused) return fail(`This cannot be allowed: ${refused}.`);
-        const level: Level = look || isBrowser(path) ? "look" : "act";
+        const { level, why, warning } = judgeProgram({ program: path }, new Map([[programKey(path), look ? "look" : "act"]]));
+        if (level === "never") return fail(`This cannot be allowed: ${why}.`);
         if (!context.ask) return fail("Only a person at a terminal can allow a program.");
         const what = level === "look" ? "read the windows of" : "read the windows of, and act in,";
-        const answer = await context.ask(`Agents will be able to ${what}\n  ${path}\nType yes to allow it: `);
+        const limit = !look && why ? `${why}\n` : "";
+        const answer = await context.ask(
+          `Agents will be able to ${what}\n  ${path}\n${limit}${warning ? `Careful: ${warning}\n` : ""}Type yes to allow it: `,
+        );
         if (answer.trim().toLowerCase() !== "yes") return fail("Not allowed. Nothing was changed.");
-        list.set(programKey(path), level);
-        if (!look && level === "look") print("This is a browser: agents can only look at it. Use webhand to act on web pages.");
+        list.set(programKey(path), mayAct({ level }) ? "act" : "look");
       } else if (command === "deny") list.set(programKey(path), "never");
       else if (!list.delete(programKey(path))) return fail("This program is not on the list.");
       writePermissions(file, list);
@@ -103,6 +109,6 @@ export async function runCli(args: readonly string[], context: CliContext): Prom
       return 0;
     }
     default:
-      return fail(`Unknown command ${JSON.stringify(command)}. See \`deskhand help\`.`);
+      return fail(`Unknown command ${JSON.stringify(command)}. See \`pure-computer help\`.`);
   }
 }

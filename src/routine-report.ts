@@ -35,7 +35,10 @@ export function routineReport(routine: Routine): string {
   const done = runs.filter((run) => run.done).length;
   return [
     head(routine),
-    ...current.plan.steps.map((step, i) => stepLine(step, i, current.plan)),
+    ...current.plan.steps.flatMap((step, i) => [
+      stepLine(step, i, current.plan),
+      ...(step.comment ? [`   comment: ${quote(step.comment, 1000)}`] : []),
+    ]),
     ...(runs.length ? [`Of the last ${runs.length} runs ${done} got to the end.`] : []),
     ...(current.changes.length ? ["This version differs from the one before:", ...indented(current.changes)] : []),
     ...(trial ? ["The next run tries:", ...indented(trial.changes)] : []),
@@ -70,13 +73,15 @@ export function runReport({ routine, version, replay, learned }: RunReport, opti
     // The report of an action begins with its number in the session.
     const what =
       stop.why === "action" ? `Action ${actionReport(stop.record)}` : `${stepLine(steps[stop.step - 1]!, stop.step - 1, version.plan)}: ${stop.note}`;
-    lines.push(what, ...after(stop.why, stop.step, routine.name, options));
+    lines.push(what, ...after(stop.why, stop.step, routine.name, options, steps));
   }
   return [...lines, ...learnedLines(learned)].join("\n");
 }
 
 /** What to do after a stop. */
-function after(why: string, step: number, name: string, options: ReplayOptions): string[] {
+function after(why: string, step: number, name: string, options: ReplayOptions, steps: readonly RoutineStep[]): string[] {
+  const next = step === steps.length ? ". That was the last step." : `, then run it again with \`from: ${step + 1}\`.`;
+  const saved = steps[step - 1];
   const goOn = `run it again with \`from: ${step}\``;
   switch (why) {
     case "irreversible":
@@ -84,7 +89,13 @@ function after(why: string, step: number, name: string, options: ReplayOptions):
         `next: if the user has asked for exactly this, ${options.from ? goOn : "run it again"} with \`irreversible: [${step}]\`; otherwise ask them first.`,
       ];
     case "user":
-      return [`next: ask the user to do it, then ${goOn.replace(`${step}`, `${step + 1}`)}.`];
+      return [`next: ask the user to do it${next}`];
+    case "comment": {
+      const undo = saved?.kind === "act" && saved.irreversible;
+      return [
+        `next: do this step by hand as the comment says${next} The line above is what the step was when it was saved.${undo ? " It may not be possible to undo, so ask the user first unless they have asked for exactly this." : ""}`,
+      ];
+    }
     case "not_found":
       return [
         `next: look at the window. If another element does this step now, use it with computer_act, teach the routine with \`mend\` (name ${name}, step ${step}, action: its number), and ${goOn.replace(`${step}`, `${step + 1}`)}.`,
