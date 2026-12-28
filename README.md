@@ -253,3 +253,7 @@ An Electron window that was out of sight since it started describes nothing unti
 Changed on 2026-12-27: deskhand is called pure-computer now, and nothing looks for the old names. To do once, if it was
 used here: rename `~/.deskhand` to `~/.pure-computer` and in it `deskhand-programs.json` to `pure-computer-programs.json`,
 and rename the MCP entry and the `DESKHAND_*` variables.
+
+## License
+
+[MIT](LICENSE).

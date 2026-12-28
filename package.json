@@ -1,6 +1,7 @@
 {
   "name": "pure-computer",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Computer use for local agents: background actions on Windows programs, each with an honest report.",
   "private": true,
   "type": "module",
