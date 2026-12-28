@@ -4,6 +4,7 @@
 // last input, so the pointer is moved by nothing. That carries the mark of pure-computer, which does not take it for the user's.
 // Only on a machine that is thrown away.
 using System;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -29,16 +30,23 @@ static class Hands {
   static void Send(Input input) { if (SendInput(1, new[] { input }, Marshal.SizeOf(typeof(Input))) != 1) throw new System.ComponentModel.Win32Exception(); }
   static void Pointer(int flags, int x, int y) { Send(new Input { what = new Either { mouse = new Mouse { flags = flags, x = x, y = y } } }); }
 
-  static int Front(int program) {
+  static IntPtr WindowOf(int program) {
     int pid;
     var found = IntPtr.Zero;
     EnumWindows((window, data) => { GetWindowThreadProcessId(window, out pid); if (pid != program || !IsWindowVisible(window)) return true; found = window; return false; }, IntPtr.Zero);
-    for (int i = 0; i < 50 && GetForegroundWindow() != found; i++) {
+    return found;
+  }
+
+  /// A program that has just started may not show its window yet, or be too busy to take its place at once.
+  static int Front(int program) {
+    for (var watch = Stopwatch.StartNew(); watch.ElapsedMilliseconds < 5000; Thread.Sleep(5)) {
+      var found = WindowOf(program);
+      if (found == IntPtr.Zero) continue;
+      if (GetForegroundWindow() == found) return 0;
       Send(new Input { what = new Either { mouse = new Mouse { flags = 1, extra = new IntPtr(0x70757265) } } });
       SetForegroundWindow(found);
-      Thread.Sleep(5);
     }
-    return GetForegroundWindow() == found ? 0 : 1;
+    return 1;
   }
 
   static int Main(string[] args) {
