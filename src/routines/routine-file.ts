@@ -2,7 +2,7 @@
 // error, not a guess.
 import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { VERBS } from "./record.js";
+import { VERBS } from "../hand/record.js";
 import { NotRoutine, type Routine } from "./routine.js";
 
 const NAME = /^[a-z0-9][a-z0-9-]{0,39}$/;

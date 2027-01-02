@@ -2,7 +2,7 @@
 // The folder has no dependencies and can be copied anywhere; the host imports its index.js. `npm run build:host` builds
 // everything that it is made of first.
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, posix, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const from = join(root, "dist");
@@ -14,9 +14,11 @@ mkdirSync(join(to, "helper"), { recursive: true });
 function copy(ending) {
   const files = new Set([`index${ending}`]);
   for (const file of files) {
+    mkdirSync(dirname(join(to, file)), { recursive: true });
     copyFileSync(join(from, file), join(to, file));
     const text = readFileSync(join(from, file), "utf8");
-    for (const [, name] of text.matchAll(/(?:from |import |import\()"\.\/([\w-]+)\.js"/g)) files.add(name + ending);
+    for (const [, name] of text.matchAll(/(?:from |import |import\()"(\.\.?\/[\w./-]+)\.js"/g))
+      files.add(posix.join(posix.dirname(file), name) + ending);
   }
   return files.size;
 }

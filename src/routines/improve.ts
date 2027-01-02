@@ -1,6 +1,6 @@
 // Makes a routine shorter and surer from the records of its runs. A change is first a trial: the next run uses it, and
 // only a run that gets to the end keeps it. The version before stays and can be brought back.
-import type { ActionRecord } from "./record.js";
+import type { ActionRecord } from "../hand/record.js";
 import {
   type ActStep,
   type Change,
@@ -13,7 +13,7 @@ import {
   toTarget,
   type Version,
 } from "./routine.js";
-import { quote } from "./view.js";
+import { quote } from "../hand/view.js";
 
 /** So many runs in a row must agree before something is changed. */
 const RUNS = 2;

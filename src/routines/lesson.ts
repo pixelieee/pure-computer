@@ -1,10 +1,10 @@
 // The lesson at the terminal: says plainly that it is recording, prints each step as it is seen, takes comments on them,
 // and ends when the user presses a key in this terminal.
-import type { ActionRecord } from "./record.js";
+import type { ActionRecord } from "../hand/record.js";
 import { NotRoutine } from "./routine.js";
 import { routineReport } from "./routine-report.js";
 import type { Routines } from "./routines.js";
-import { quote } from "./view.js";
+import { quote } from "../hand/view.js";
 
 /** Who shows the steps. */
 export interface Person {

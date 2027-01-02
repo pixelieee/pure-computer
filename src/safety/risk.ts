@@ -1,7 +1,7 @@
 // Finds actions that may not be possible to undo, by the words on the control. A guess from names: it asks once too
 // often rather than once too seldom, and it cannot see what a harmless name hides.
-import type { TreeNode } from "./protocol.js";
-import type { Verb } from "./record.js";
+import type { TreeNode } from "../hand/protocol.js";
+import type { Verb } from "../hand/record.js";
 
 const ENGLISH = new RegExp(
   `\\b(${[

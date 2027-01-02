@@ -3,7 +3,7 @@
 import { clearLine, createInterface, cursorTo, type Interface } from "node:readline";
 import { createInterface as createAsker } from "node:readline/promises";
 import type { ReadStream, WriteStream } from "node:tty";
-import type { Person } from "./lesson.js";
+import type { Person } from "../routines/lesson.js";
 
 export async function ask(question: string, input: ReadStream, output: WriteStream): Promise<string> {
   const terminal = createAsker({ input, output });

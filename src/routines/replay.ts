@@ -1,15 +1,15 @@
 // Repeats a plan: finds each window and each element again, does the step like any other action, and stops at the first
 // one that is not found or not confirmed. A plan is no permission: every step goes through the same checks as before.
-import { type ActOptions, act } from "./act.js";
-import type { ActContext, Reading } from "./check.js";
+import { type ActOptions, act } from "../hand/act.js";
+import type { ActContext, Reading } from "../hand/check.js";
 import { fillComment } from "./comment.js";
-import { type Found, find } from "./find.js";
-import { judge, mayAct, programKey } from "./programs.js";
-import type { Helper, TreeNode, WindowInfo } from "./protocol.js";
-import type { ActionRecord, Step } from "./record.js";
-import { sameWindow } from "./refs.js";
+import { type Found, find } from "../hand/find.js";
+import { judge, mayAct, programKey } from "../safety/programs.js";
+import type { Helper, TreeNode, WindowInfo } from "../hand/protocol.js";
+import type { ActionRecord, Step } from "../hand/record.js";
+import { sameWindow } from "../hand/refs.js";
 import type { ActStep, Plan, Slot, StepRun } from "./routine.js";
-import { quote } from "./view.js";
+import { quote } from "../hand/view.js";
 
 export interface ReplayOptions {
   /** What the parameters are this time. */

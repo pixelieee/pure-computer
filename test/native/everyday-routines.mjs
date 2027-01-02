@@ -3,9 +3,9 @@
 // that the program shows in the end.   npm run test:everyday-routines
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { RoutineFiles } from "../../dist/routine-file.js";
-import { Routines } from "../../dist/routines.js";
-import { callTool, TOOLS } from "../../dist/tools.js";
+import { RoutineFiles } from "../../dist/routines/routine-file.js";
+import { Routines } from "../../dist/routines/routines.js";
+import { callTool, TOOLS } from "../../dist/server/tools.js";
 import { cleanUp, Driven, file, folder, notepad, system } from "./driven.mjs";
 
 const RUNS = Number(process.env.PURE_COMPUTER_REPEATS ?? 5);

@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { PassThrough } from "node:stream";
 import { test } from "node:test";
-import { serveMcp } from "../dist/mcp.js";
-import { HelperError } from "../dist/protocol.js";
-import { callTool, TOOLS } from "../dist/tools.js";
+import { serveMcp } from "../dist/server/mcp.js";
+import { HelperError } from "../dist/hand/protocol.js";
+import { callTool, TOOLS } from "../dist/server/tools.js";
 import { desk, node, win } from "./fixtures/fake.mjs";
 
 test("windows: titles only where looking is allowed", async () => {

@@ -4,7 +4,7 @@ import { once } from "node:events";
 import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import { setImmediate as turn } from "node:timers/promises";
-import { person } from "../dist/terminal.js";
+import { person } from "../dist/server/terminal.js";
 
 /** What the terminal does with these keys. A function among them gets the person. Undefined closes the terminal. */
 async function press(...keys) {

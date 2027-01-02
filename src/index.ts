@@ -1,20 +1,20 @@
 // The library: a hand for the user's desktop programs that a host runs in its own process.
 // Importing it does nothing. The host decides about programs and risky steps, and shows what is done; the agent cannot.
-import type { Tell } from "./events.js";
-import { Hand } from "./hand.js";
+import type { Tell } from "./hand/events.js";
+import { Hand } from "./hand/hand.js";
 import { startHelper } from "./helper.js";
-import type { Permissions } from "./programs.js";
-import type { Ask } from "./question.js";
-import type { Desk, Input, ToolAnswer } from "./tool.js";
-import { callTool, windowTools } from "./tools.js";
+import type { Permissions } from "./safety/programs.js";
+import type { Ask } from "./safety/question.js";
+import type { Desk, Input, ToolAnswer } from "./server/tool.js";
+import { callTool, windowTools } from "./server/tools.js";
 
-export type { HandEvent, Spot, Tell, UsedWindow } from "./events.js";
-export { type Hand, type Listed, type LivePicture, type Look, type LookOptions, NotShown, type Picture } from "./hand.js";
-export { judgeProgram, type Level, type Permissions, programKey, type Verdict } from "./programs.js";
-export { type Box, HelperError, type WindowInfo } from "./protocol.js";
-export type { Ask, Question } from "./question.js";
-export type { ActionRecord, Effects, Outcome, Refusal, Step, Verb } from "./record.js";
-export type { ToolAnswer } from "./tool.js";
+export type { HandEvent, Spot, Tell, UsedWindow } from "./hand/events.js";
+export { type Hand, type Listed, type LivePicture, type Look, type LookOptions, NotShown, type Picture } from "./hand/hand.js";
+export { judgeProgram, type Level, type Permissions, programKey, type Verdict } from "./safety/programs.js";
+export { type Box, HelperError, type WindowInfo } from "./hand/protocol.js";
+export type { Ask, Question } from "./safety/question.js";
+export type { ActionRecord, Effects, Outcome, Refusal, Step, Verb } from "./hand/record.js";
+export type { ToolAnswer } from "./server/tool.js";
 
 export interface HostOptions {
   /** What the user allows, by `programKey` of the program's path. Asked for before every use, so a change counts at once. */

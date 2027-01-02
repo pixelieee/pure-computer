@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createTools } from "../dist/index.js";
-import { HelperError } from "../dist/protocol.js";
+import { HelperError } from "../dist/hand/protocol.js";
 import { desk, node } from "./fixtures/fake.mjs";
 
 const box = { x: 10, y: 20, width: 100, height: 30 };

@@ -4,12 +4,12 @@ import type { Tell } from "./events.js";
 import { alike } from "./find.js";
 import { unlendable } from "./lent.js";
 import { NoSuchPlace, type Pictures, type Taken, unmoved } from "./pictures.js";
-import { judge, mayAct, type Permissions, SETTINGS_FILE } from "./programs.js";
+import { judge, mayAct, type Permissions, SETTINGS_FILE } from "../safety/programs.js";
 import type { Ability, Helper, Tree, TreeNode, WindowInfo, WindowKey } from "./protocol.js";
-import { type Ask, toQuestion } from "./question.js";
+import { type Ask, toQuestion } from "../safety/question.js";
 import type { ActionRecord, ElementRecord, Refusal, Step, Verb } from "./record.js";
 import { type ElementRef, type Refs, sameWindow } from "./refs.js";
-import { risk } from "./risk.js";
+import { risk } from "../safety/risk.js";
 import { closest, pathOf, quote } from "./view.js";
 
 export interface ActContext {

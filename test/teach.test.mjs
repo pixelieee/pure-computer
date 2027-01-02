@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runCli } from "../dist/cli.js";
-import { lesson } from "../dist/lesson.js";
-import { HelperError } from "../dist/protocol.js";
+import { lesson } from "../dist/routines/lesson.js";
+import { HelperError } from "../dist/hand/protocol.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
 /** A window with one of each control, and a user who is heard by the helper. */

@@ -1,8 +1,8 @@
 // The fourth tool: what was done in this session, and routines made of it. Its description, the check of its arguments,
 // and what it answers.
-import { actionReport } from "./report.js";
+import { actionReport } from "../server/report.js";
 import { routineList, routineReport, runReport } from "./routine-report.js";
-import { BadInput, type Input, number, numbers, only, type Session, text, texts, type Tool, type ToolAnswer } from "./tool.js";
+import { BadInput, type Input, number, numbers, only, type Session, text, texts, type Tool, type ToolAnswer } from "../server/tool.js";
 
 const say = (text: string): ToolAnswer => ({ text });
 

@@ -2,10 +2,10 @@
 import { basename } from "node:path/win32";
 import type { Learned } from "./improve.js";
 import type { ReplayOptions } from "./replay.js";
-import { actionReport } from "./report.js";
+import { actionReport } from "../server/report.js";
 import type { Change, Plan, Routine, RoutineStep, Slot } from "./routine.js";
 import type { RunReport } from "./routines.js";
-import { quote } from "./view.js";
+import { quote } from "../hand/view.js";
 
 const slot = (value: Slot) => (value.kind === "text" ? quote(value.text) : `{${value.parameter}}`);
 

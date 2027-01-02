@@ -4,9 +4,9 @@ import { spawn } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { Hand } from "../../dist/hand.js";
+import { Hand } from "../../dist/hand/hand.js";
 import { HelperProcess } from "../../dist/helper.js";
-import { programKey } from "../../dist/programs.js";
+import { programKey } from "../../dist/safety/programs.js";
 import { assertTestDesktop } from "./windows.mjs";
 
 assertTestDesktop();

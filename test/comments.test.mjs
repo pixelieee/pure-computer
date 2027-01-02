@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { lesson } from "../dist/lesson.js";
-import { callTool, TOOLS } from "../dist/tools.js";
+import { lesson } from "../dist/routines/lesson.js";
+import { callTool, TOOLS } from "../dist/server/tools.js";
 import { desk, NOTES, node } from "./fixtures/fake.mjs";
 
 /** A window with a title, a list whose newest entry is another one each time, and a button. */

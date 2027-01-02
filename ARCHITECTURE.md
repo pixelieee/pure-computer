@@ -21,6 +21,16 @@ user ──terminal──▶ main ─▶ cli ─▶ settings                    
                                                                               Notices  heard by Stir and Watch
 ```
 
+The names stand for the files in `src`:
+
+| Folder | What is in it |
+|---|---|
+| `src` | The ways in (`index`, `main`, `cli`), and `helper`, which finds the program built beside it. |
+| `src/hand` | A session with the desktop: finding, acting, and saying what came of it. |
+| `src/safety` | What may be done at all, and what the user is asked. |
+| `src/server` | The tools and the text for the agent, MCP, the person at the terminal. |
+| `src/routines` | Routines and teaching. |
+
 | Module | Its one job |
 |---|---|
 | `record` | The types of an action and its result, and the session's records in memory. |

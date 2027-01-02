@@ -1,12 +1,12 @@
 // The commands the user types: allow, deny or forget a program, see the list and the windows, or serve MCP.
 import { existsSync, realpathSync } from "node:fs";
 import { isAbsolute } from "node:path/win32";
-import type { Hand } from "./hand.js";
-import { lesson, type Person } from "./lesson.js";
-import { judgeProgram, mayAct, programKey } from "./programs.js";
-import { windowsReport } from "./report.js";
-import type { Routines } from "./routines.js";
-import { readPermissions, writePermissions } from "./settings.js";
+import type { Hand } from "./hand/hand.js";
+import { lesson, type Person } from "./routines/lesson.js";
+import { judgeProgram, mayAct, programKey } from "./safety/programs.js";
+import { windowsReport } from "./server/report.js";
+import type { Routines } from "./routines/routines.js";
+import { readPermissions, writePermissions } from "./safety/settings.js";
 
 export interface CliContext {
   file: string;

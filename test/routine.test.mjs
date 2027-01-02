@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { callTool, TOOLS } from "../dist/tools.js";
+import { callTool, TOOLS } from "../dist/server/tools.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
 /** A made-up address book: a name, a button that adds it to the list, and one that opens a dialog. */
