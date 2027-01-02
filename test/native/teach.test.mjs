@@ -7,12 +7,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { after, describe, test } from "node:test";
-import { Hand } from "../../dist/hand.js";
+import { Hand } from "../../dist/hand/hand.js";
 import { HelperProcess } from "../../dist/helper.js";
-import { lesson } from "../../dist/lesson.js";
-import { programKey } from "../../dist/programs.js";
-import { RoutineFiles } from "../../dist/routine-file.js";
-import { Routines } from "../../dist/routines.js";
+import { lesson } from "../../dist/routines/lesson.js";
+import { programKey } from "../../dist/safety/programs.js";
+import { RoutineFiles } from "../../dist/routines/routine-file.js";
+import { Routines } from "../../dist/routines/routines.js";
 import { assertTestDesktop, electron, hurry, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();

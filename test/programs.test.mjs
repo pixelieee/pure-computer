@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { runCli } from "../dist/cli.js";
-import { judge, programKey } from "../dist/programs.js";
-import { readPermissions, settingsPath, writePermissions } from "../dist/settings.js";
+import { judge, programKey } from "../dist/safety/programs.js";
+import { readPermissions, settingsPath, writePermissions } from "../dist/safety/settings.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
 const folder = mkdtempSync(join(tmpdir(), "pure-computer-unit-"));

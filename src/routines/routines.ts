@@ -1,10 +1,10 @@
 // What can be done with routines: make one from what was done, repeat it, mend a step, go back a version. Joins the
 // session, the files and what is learned from runs.
-import type { Hand } from "./hand.js";
+import type { Hand } from "../hand/hand.js";
 import { isDeepStrictEqual } from "node:util";
 import { toComment } from "./comment.js";
 import { comment, type Learned, learn, mend, overwrite, restore, versionToRun } from "./improve.js";
-import type { ActionRecord } from "./record.js";
+import type { ActionRecord } from "../hand/record.js";
 import type { Replay, ReplayOptions } from "./replay.js";
 import { NotRoutine, needed, type Plan, type Routine, toPlan, type Version } from "./routine.js";
 import type { RoutineFiles } from "./routine-file.js";

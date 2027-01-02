@@ -5,10 +5,10 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { lesson } from "../../dist/lesson.js";
-import { RoutineFiles } from "../../dist/routine-file.js";
-import { Routines } from "../../dist/routines.js";
-import { callTool, TOOLS } from "../../dist/tools.js";
+import { lesson } from "../../dist/routines/lesson.js";
+import { RoutineFiles } from "../../dist/routines/routine-file.js";
+import { Routines } from "../../dist/routines/routines.js";
+import { callTool, TOOLS } from "../../dist/server/tools.js";
 import { ask } from "./windows.mjs";
 import { cleanUp, Driven, dist, folder, nap, notepad, system } from "./driven.mjs";
 

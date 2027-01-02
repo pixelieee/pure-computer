@@ -5,13 +5,13 @@ import { type ActContext, type Draft, mayBeOld, type Reading, showsSettings } fr
 import type { Tell, UsedWindow } from "./events.js";
 import { FULL, inPicture, NoSuchPlace, Pictures, SMALL, toWindow, unmoved } from "./pictures.js";
 import { type Box, type Drawn, type Helper, HelperError, type WindowInfo } from "./protocol.js";
-import { judge, judgeProgram, mayLook, type Permissions, programKey, type Verdict } from "./programs.js";
-import type { Ask } from "./question.js";
+import { judge, judgeProgram, mayLook, type Permissions, programKey, type Verdict } from "../safety/programs.js";
+import type { Ask } from "../safety/question.js";
 import { type ActionRecord, Records, type Step } from "./record.js";
 import { Refs } from "./refs.js";
-import { type Replay, type ReplayOptions, replay } from "./replay.js";
-import type { Plan } from "./routine.js";
-import { Teacher } from "./teach.js";
+import { type Replay, type ReplayOptions, replay } from "../routines/replay.js";
+import type { Plan } from "../routines/routine.js";
+import { Teacher } from "../routines/teach.js";
 import { type View, type ViewOptions, view } from "./view.js";
 
 /** A window as the agent may know it. */

@@ -1,11 +1,11 @@
 // The tools an agent gets: their descriptions, the check of their arguments, and what they answer.
-import { type LookOptions, NotShown } from "./hand.js";
-import { KEYS_HELP } from "./lent.js";
-import { HelperError } from "./protocol.js";
-import { type Step, VERBS } from "./record.js";
+import { type LookOptions, NotShown } from "../hand/hand.js";
+import { KEYS_HELP } from "../hand/lent.js";
+import { HelperError } from "../hand/protocol.js";
+import { type Step, VERBS } from "../hand/record.js";
 import { lookReport, stepsReport, windowsReport } from "./report.js";
-import { NotRoutine } from "./routine.js";
-import { ROUTINE_TOOL } from "./routine-tool.js";
+import { NotRoutine } from "../routines/routine.js";
+import { ROUTINE_TOOL } from "../routines/routine-tool.js";
 import { BadInput, type Desk, flag, type Input, only, text, type Tool, type ToolAnswer } from "./tool.js";
 
 const KEYS = ["Enter", "Escape", "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown", "Backspace", "Delete"];

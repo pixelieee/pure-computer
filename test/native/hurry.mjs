@@ -3,8 +3,8 @@
 // that the lesson wrote down. `node scripts/test-native.mjs hurry` prints the table; PURE_COMPUTER_REPEATS sets the tries,
 // PURE_COMPUTER_KIND leaves one kind of window.
 import { startHelper } from "../../dist/helper.js";
-import { Hand } from "../../dist/hand.js";
-import { programKey } from "../../dist/programs.js";
+import { Hand } from "../../dist/hand/hand.js";
+import { programKey } from "../../dist/safety/programs.js";
 import { assertTestDesktop, electron, hurry, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();

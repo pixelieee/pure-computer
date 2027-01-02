@@ -1,7 +1,7 @@
 // What a routine is: steps that were done or shown once, with what is needed to find their elements again. This file
 // makes one from the records of a session; it holds no position on the screen and nothing about password fields.
-import { programKey } from "./programs.js";
-import type { ActionRecord, ElementRecord, Verb } from "./record.js";
+import { programKey } from "../safety/programs.js";
+import type { ActionRecord, ElementRecord, Verb } from "../hand/record.js";
 
 /** A text that is always the same, or one that the caller gives at every run. */
 export type Slot = { kind: "text"; text: string } | { kind: "parameter"; parameter: string };

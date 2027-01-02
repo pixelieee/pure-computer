@@ -1,7 +1,7 @@
 // Finds an element again in another run, by what it is: role and name first, then id, the names around it, and its
 // place among elements that are alike. It finds exactly one or none; a guess could press the wrong button.
 import type { TreeNode } from "./protocol.js";
-import type { Target } from "./routine.js";
+import type { Target } from "../routines/routine.js";
 import { pathOf } from "./view.js";
 
 export type Found = { kind: "one"; node: TreeNode } | { kind: "none" } | { kind: "several"; count: number };

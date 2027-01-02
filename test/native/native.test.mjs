@@ -7,11 +7,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { after, before, describe, test } from "node:test";
-import { Hand } from "../../dist/hand.js";
+import { Hand } from "../../dist/hand/hand.js";
 import { HelperProcess } from "../../dist/helper.js";
-import { programKey } from "../../dist/programs.js";
-import { settingsPath, writePermissions } from "../../dist/settings.js";
-import { callTool, TOOLS } from "../../dist/tools.js";
+import { programKey } from "../../dist/safety/programs.js";
+import { settingsPath, writePermissions } from "../../dist/safety/settings.js";
+import { callTool, TOOLS } from "../../dist/server/tools.js";
 import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();

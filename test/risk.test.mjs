@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { risk } from "../dist/risk.js";
+import { risk } from "../dist/safety/risk.js";
 import { node } from "./fixtures/fake.mjs";
 
 const press = (name, over = {}, title = "Window", nodes = []) => risk("press", undefined, node("button", name, over), title, nodes);

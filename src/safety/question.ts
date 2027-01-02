@@ -1,8 +1,8 @@
 // What a host shows its user before a step that needs their word: which program, what the step does, and the text and
 // the receiver that are in the window by then. All of it but the verb was written by the program.
-import type { Tree, TreeNode, WindowInfo } from "./protocol.js";
-import type { Step } from "./record.js";
-import { quote } from "./view.js";
+import type { Tree, TreeNode, WindowInfo } from "../hand/protocol.js";
+import type { Step } from "../hand/record.js";
+import { quote } from "../hand/view.js";
 
 /** A step that waits for the user's word. */
 export interface Question {

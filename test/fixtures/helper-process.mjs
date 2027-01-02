@@ -1,6 +1,6 @@
 // Plays the native helper over the pipe. The request's node says how it behaves.
 import { createInterface } from "node:readline";
-import { PROTOCOL } from "../../dist/protocol.js";
+import { PROTOCOL } from "../../dist/hand/protocol.js";
 
 const later = new Map();
 const write = (message) => process.stdout.write(`${JSON.stringify(message)}\n`);

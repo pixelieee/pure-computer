@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHand, createTools } from "../dist/index.js";
-import { HelperError } from "../dist/protocol.js";
+import { HelperError } from "../dist/hand/protocol.js";
 import { desk, NOTES, node, win } from "./fixtures/fake.mjs";
 
 const send = () => node("button", "Send", { can: ["press"], box: { x: 10, y: 20, width: 100, height: 30 } });

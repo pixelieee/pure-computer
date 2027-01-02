@@ -5,7 +5,7 @@ import type { Spot } from "./events.js";
 import { doubt, observe, settleOutcome } from "./observe.js";
 import { place } from "./point.js";
 import { type ActRequest, HelperError, type TreeNode, type WindowInfo } from "./protocol.js";
-import { deed } from "./question.js";
+import { deed } from "../safety/question.js";
 import type { Refusal, Step } from "./record.js";
 import type { ElementRef } from "./refs.js";
 

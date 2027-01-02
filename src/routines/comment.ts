@@ -1,7 +1,7 @@
 // What the user says about a step, such as "take the newest one". It is an instruction to the agent: a run stops there. A
 // text that changes from run to run stands in it as the name of its parameter in braces.
 import { NotRoutine } from "./routine.js";
-import { secretText } from "./secrets.js";
+import { secretText } from "../safety/secrets.js";
 
 type Texts = Readonly<Record<string, string>>;
 

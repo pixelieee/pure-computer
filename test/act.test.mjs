@@ -1,7 +1,7 @@
 // What an action reports, and that nothing is sent when it is refused.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { HelperError } from "../dist/protocol.js";
+import { HelperError } from "../dist/hand/protocol.js";
 import { desk, node, win } from "./fixtures/fake.mjs";
 
 const field = () => node("field", "Title", { value: "old", can: ["set"] });

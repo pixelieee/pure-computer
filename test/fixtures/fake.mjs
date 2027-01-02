@@ -3,10 +3,10 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after } from "node:test";
-import { Hand } from "../../dist/hand.js";
-import { HelperError } from "../../dist/protocol.js";
-import { RoutineFiles } from "../../dist/routine-file.js";
-import { Routines } from "../../dist/routines.js";
+import { Hand } from "../../dist/hand/hand.js";
+import { HelperError } from "../../dist/hand/protocol.js";
+import { RoutineFiles } from "../../dist/routines/routine-file.js";
+import { Routines } from "../../dist/routines/routines.js";
 
 export const NOTES = "C:\\Apps\\Notes\\notes.exe";
 

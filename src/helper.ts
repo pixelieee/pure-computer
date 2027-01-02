@@ -4,7 +4,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { type Helper, type HelperCode, HelperError, type Op, PROTOCOL, type Requests } from "./protocol.js";
+import { type Helper, type HelperCode, HelperError, type Op, PROTOCOL, type Requests } from "./hand/protocol.js";
 
 interface Waiting {
   resolve(result: unknown): void;

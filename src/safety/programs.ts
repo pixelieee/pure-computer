@@ -1,6 +1,6 @@
 // Which programs pure-computer may look at or act on. The user's list decides, within limits that no list can lift.
 import { win32 } from "node:path";
-import type { WindowInfo } from "./protocol.js";
+import type { WindowInfo } from "../hand/protocol.js";
 
 /** What the user chose for a program. A program that is not in the list may not be touched. */
 export const LEVELS = ["look", "act", "never"] as const;

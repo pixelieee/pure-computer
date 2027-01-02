@@ -1,9 +1,9 @@
 // How long a step takes in our own test windows, and where the time goes. Not a test: it judges only that each action
 // arrived. `node scripts/test-native.mjs speed` prints the table; PURE_COMPUTER_REPEATS sets the runs of each row.
 import { join, resolve } from "node:path";
-import { Hand } from "../../dist/hand.js";
+import { Hand } from "../../dist/hand/hand.js";
 import { HelperProcess } from "../../dist/helper.js";
-import { programKey } from "../../dist/programs.js";
+import { programKey } from "../../dist/safety/programs.js";
 import { assertTestDesktop, electron, programs, TestWindow } from "./windows.mjs";
 
 assertTestDesktop();

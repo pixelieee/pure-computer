@@ -2,10 +2,10 @@
 // know, so that it cannot pass its words off as pure-computer's or the user's.
 import { randomBytes } from "node:crypto";
 import { basename } from "node:path/win32";
-import type { Listed, Look } from "./hand.js";
-import { mayLook } from "./programs.js";
-import type { ActionRecord, Evidence, Refusal, WindowMention } from "./record.js";
-import { quote } from "./view.js";
+import type { Listed, Look } from "../hand/hand.js";
+import { mayLook } from "../safety/programs.js";
+import type { ActionRecord, Evidence, Refusal, WindowMention } from "../hand/record.js";
+import { quote } from "../hand/view.js";
 
 /** Puts lines from a program between marks with a random id. */
 export function marked(lines: readonly string[]): string[] {

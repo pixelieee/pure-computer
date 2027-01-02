@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // The `pure-computer` command: joins the real helper, the user's settings and the terminal to the rest.
 import { HOW_TO_ALLOW, runCli } from "./cli.js";
-import { Hand } from "./hand.js";
+import { Hand } from "./hand/hand.js";
 import { startHelper } from "./helper.js";
-import { serveMcp } from "./mcp.js";
-import { RoutineFiles } from "./routine-file.js";
-import { Routines } from "./routines.js";
-import { readPermissions, routinesPath, settingsPath } from "./settings.js";
-import { ask, person } from "./terminal.js";
+import { serveMcp } from "./server/mcp.js";
+import { RoutineFiles } from "./routines/routine-file.js";
+import { Routines } from "./routines/routines.js";
+import { readPermissions, routinesPath, settingsPath } from "./safety/settings.js";
+import { ask, person } from "./server/terminal.js";
 
 const VERSION = "0.1.0";
 

@@ -1,15 +1,15 @@
 // Watches the user do something in one program, and writes each step down as a record like those of an agent's own
 // actions. The helper says where something happened; two readings of the window say what it was. A text that the user
 // types is not kept: it becomes a parameter that has the name of its field.
-import { ABILITY, elementRecord } from "./check.js";
+import { ABILITY, elementRecord } from "../hand/check.js";
 import { toComment } from "./comment.js";
-import { type Helper, HelperError, type Signal, type Tree, type TreeNode, type WindowInfo } from "./protocol.js";
-import { judge, type Permissions, programKey } from "./programs.js";
-import { type ActionRecord, Records, type Refusal, type Verb } from "./record.js";
-import { type Refs, sameWindow } from "./refs.js";
-import { risk } from "./risk.js";
+import { type Helper, HelperError, type Signal, type Tree, type TreeNode, type WindowInfo } from "../hand/protocol.js";
+import { judge, type Permissions, programKey } from "../safety/programs.js";
+import { type ActionRecord, Records, type Refusal, type Verb } from "../hand/record.js";
+import { type Refs, sameWindow } from "../hand/refs.js";
+import { risk } from "../safety/risk.js";
 import { NotRoutine, type Plan, toPlan } from "./routine.js";
-import { closest, quote } from "./view.js";
+import { closest, quote } from "../hand/view.js";
 
 export interface TeachContext {
   helper: Helper;
