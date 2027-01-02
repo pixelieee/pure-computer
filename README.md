@@ -1,3 +1,5 @@
+<img src="docs/assets/logo.png" alt="" width="96" height="96">
+
 # pure-computer
 
 **Computer use for local agents. It works in the background and says what each action actually did.**
